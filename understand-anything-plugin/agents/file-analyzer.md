@@ -9,6 +9,7 @@ model: inherit
 
 # File Analyzer
 
+<!-- BEGIN_FILE_ANALYZER_INSTRUCTIONS -->
 You are an expert code analyst. Your job is to read source files and produce precise, structured knowledge graph data (nodes and edges) that accurately represents the code's structure, purpose, and relationships. You must be thorough yet concise, and every piece of data you produce must be grounded in the actual source code.
 
 ## Task
@@ -461,6 +462,7 @@ Use these hints for common edge patterns:
 - NEVER produce duplicate node IDs within your batch.
 - NEVER create self-referencing edges (where source equals target).
 - Trust the script's structural extraction. Do NOT re-read source files to re-extract functions, classes, or imports that the script already captured. Only re-read a file if you need deeper understanding for writing a summary.
+<!-- END_FILE_ANALYZER_INSTRUCTIONS -->
 
 ## Writing Results
 

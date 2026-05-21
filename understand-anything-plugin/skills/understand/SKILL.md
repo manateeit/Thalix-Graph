@@ -1,7 +1,7 @@
 ---
 name: understand
 description: Analyze a codebase to produce an interactive knowledge graph for understanding architecture, components, and relationships
-argument-hint: ["[path] [--full|--auto-update|--no-auto-update|--review|--language <lang>]"]
+argument-hint: ["[path] [--full|--auto-update|--no-auto-update|--review|--language <lang>|--local]"]
 ---
 
 # /understand
@@ -16,6 +16,10 @@ Analyze the current codebase and produce a `knowledge-graph.json` file in `.unde
   - `--no-auto-update` — Disable automatic graph updates (writes `autoUpdate: false` to `.understand-anything/config.json`)
   - `--review` — Run full LLM graph-reviewer instead of inline deterministic validation
   - `--language <lang>` — Generate all textual content (summaries, descriptions, tags, titles, languageNotes, languageLesson) in the specified language. Accepts ISO 639-1 codes (`zh`, `ja`, `ko`, `en`, `es`, `fr`, `de`, etc.) or friendly names (`chinese`, `japanese`, `korean`, `english`, `spanish`, etc.). Locale variants supported: `zh-TW`, `zh-HK`, etc. Defaults to `en` (English). Stores preference in `.understand-anything/config.json` for consistency across incremental updates.
+  - `--local` — Route the high-volume `file-analyzer` phase to a local OpenAI-compatible model server (e.g. LM Studio) instead of Claude. Saves ~80–95% of token usage on large repos. Default endpoint: `http://localhost:1234/v1`. Falls back to Claude automatically if the server is unreachable or batches fail repeatedly. Per-batch fallback is granular — Claude only re-runs the batches the local model couldn't produce.
+  - `--local-base-url <url>` — Override the local server base URL. Only used with `--local`.
+  - `--local-file-model <model>` — Override the model used for file analysis (default: `qwen/qwen3-coder-next`). Only used with `--local`.
+  - `--local-concurrency <N>` — Override concurrent-batch limit against the local server (default: `2`). Only used with `--local`.
   - A directory path (e.g. `/path/to/repo` or `../other-project`) — Analyze the given directory instead of the current working directory
 
 ---
@@ -97,6 +101,11 @@ Determine whether to run a full analysis or incremental update.
    if [ ! -f "$PLUGIN_ROOT/packages/core/dist/index.js" ]; then
      cd "$PLUGIN_ROOT" && (pnpm install --frozen-lockfile 2>/dev/null || pnpm install) && pnpm --filter @understand-anything/core build
    fi
+
+   # If --local was requested, also ensure the @understand-anything/local CLI is built.
+   if echo "$ARGUMENTS" | grep -q -- "--local" && [ ! -f "$PLUGIN_ROOT/packages/local/dist/cli.js" ]; then
+     cd "$PLUGIN_ROOT" && (pnpm install --frozen-lockfile 2>/dev/null || pnpm install) && pnpm --filter @understand-anything/local build
+   fi
    ```
 
    If `pnpm` is missing, report to the user: "Install Node.js ≥ 22 and pnpm ≥ 10, then re-run `/understand`."
@@ -130,6 +139,25 @@ Determine whether to run a full analysis or incremental update.
       ```markdown
       > **Language directive**: Generate all textual content (summaries, descriptions, tags, titles, languageNotes, languageLesson) in **{language}**. Maintain technical accuracy while using natural, native-level phrasing in the target language. Keep technical terms in English when no standard translation exists (e.g., "middleware", "hook", "barrel").
       ```
+
+ 3.7. **Local-model configuration:**
+    - Parse `$ARGUMENTS` for `--local`. If NOT present, set `$LOCAL_MODE=off` and skip the rest of this step. If present, set `$LOCAL_MODE=requested` and continue.
+    - Parse optional CLI overrides: `--local-base-url <url>`, `--local-file-model <model>`, `--local-concurrency <N>`.
+    - Read `$PROJECT_ROOT/.understand-anything/config.json` if present. The relevant keys are `local.baseUrl`, `local.models.fileAnalyzer`, `local.concurrency`. Missing keys fall through to defaults.
+    - Resolve final values with this precedence (highest wins): CLI flags > env vars (`UA_LOCAL_MODEL_BASE_URL`, `UA_LOCAL_MODEL_FILE_ANALYZER`, `UA_LOCAL_CONCURRENCY`) > `config.json` > defaults (`http://localhost:1234/v1`, `qwen/qwen3-coder-next`, `2`).
+    - Store as `$LOCAL_BASE_URL`, `$LOCAL_FILE_MODEL`, `$LOCAL_CONCURRENCY` for use in Phase 2.
+    - **Health check** (1.5s timeout — the local server must be responsive, not just listening):
+      ```bash
+      if curl -fsS --max-time 1.5 "${LOCAL_BASE_URL}/models" >/dev/null 2>&1; then
+        LOCAL_MODE=active
+        echo "[understand] Local mode active: model=${LOCAL_FILE_MODEL} endpoint=${LOCAL_BASE_URL}"
+      else
+        LOCAL_MODE=off
+        echo "[understand] --local requested but ${LOCAL_BASE_URL} is unreachable. Falling back to Claude file-analyzer for this run."
+      fi
+      ```
+    - Persist intent to `.understand-anything/config.json`: merge `{"local": {"enabled": true, "baseUrl": "<resolved>", "models": {"fileAnalyzer": "<resolved>"}, "concurrency": <resolved>}}` so the next run remembers the user's preferences (still requires `--local` flag to actually engage — absence of the flag always means off).
+    - Do NOT persist the active/off state — re-check at every run.
 
  4. **Check for subdomain knowledge graphs to merge:**
    List all `*knowledge-graph*.json` files in `$PROJECT_ROOT/.understand-anything/` **excluding** `knowledge-graph.json` itself (e.g. `frontend-knowledge-graph.json`, `backend-knowledge-graph.json`). If any subdomain graphs exist, run the merge script bundled with this skill (located next to this SKILL.md file — use the skill directory path, not the project root):
@@ -255,6 +283,61 @@ If the scan result includes `filteredByIgnore > 0`, report:
 ---
 
 ## Phase 2 — ANALYZE
+
+### Local-mode dispatch (when `$LOCAL_MODE = active`)
+
+If `$LOCAL_MODE` is `active` (set in Phase 0 step 3.7), route the file-analyzer phase through the local model runner instead of dispatching Claude `file-analyzer` subagents. The runner produces the same `batch-<N>.json` files in the same intermediate directory, so the merge step and all downstream phases are unchanged. Per-batch fallback to Claude is granular — only the batches the local model failed get re-run by Claude.
+
+1. **Build the batches** using the same logic as the full-analysis path below (groups of 20–30 files; non-code grouping rules unchanged). Capture the full ordered batch list as `$BATCHES` with deterministic indices `0..N-1`.
+
+2. **Construct `batchImportData`** per batch from `$IMPORT_MAP`, exactly as the full-analysis path documents.
+
+3. **Write the manifest** to `$PROJECT_ROOT/.understand-anything/tmp/local-manifest.json`:
+   ```json
+   {
+     "projectName": "<projectName>",
+     "projectDescription": "<projectDescription>",
+     "languages": ["<lang>", "..."],
+     "languageDirective": "<the $LANGUAGE_DIRECTIVE markdown text, or null if default English>",
+     "batches": [
+       {
+         "batchIndex": 0,
+         "files": [
+           {"path": "src/index.ts", "language": "typescript", "sizeLines": 42, "fileCategory": "code"}
+         ],
+         "batchImportData": { "src/index.ts": ["src/foo.ts"] }
+       }
+     ]
+   }
+   ```
+
+4. **Invoke the local runner CLI.** Stream its stderr to the user so they see progress; capture exit code as `$LOCAL_EXIT`:
+   ```bash
+   node "$PLUGIN_ROOT/packages/local/dist/cli.js" file-analyzer \
+     --manifest "$PROJECT_ROOT/.understand-anything/tmp/local-manifest.json" \
+     --project-root "$PROJECT_ROOT" \
+     --plugin-root "$PLUGIN_ROOT" \
+     --base-url "$LOCAL_BASE_URL" \
+     --file-model "$LOCAL_FILE_MODEL" \
+     --concurrency "$LOCAL_CONCURRENCY"
+   LOCAL_EXIT=$?
+   ```
+   Exit-code contract: `0` = success (every batch produced); `2` = abort-threshold exceeded (more than 20% of files failed; remaining batches were skipped); `1` = hard error (manifest unreadable, etc.). Any non-zero code still leaves successfully-produced `batch-*.json` files in place.
+
+5. **Determine the fallback set.** List existing `batch-*.json` files under `$PROJECT_ROOT/.understand-anything/intermediate/`. Compare against the expected indices `0..N-1`. **Missing batches** = expected indices with no `batch-<N>.json` on disk.
+
+6. **Fallback dispatch (only if missing batches exist).**
+   - Report to the user: `Local runner produced X of N batches. Falling back to Claude file-analyzer for the remaining {missing.length} batch(es).` Surface a short excerpt from `$PROJECT_ROOT/.understand-anything/intermediate/local-progress.jsonl` (last few `status: "failed"` events) for context.
+   - For each missing batch index, dispatch the Claude `file-analyzer` subagent following the same dispatch protocol as the full-analysis path below (same `batchImportData`, same per-batch dispatch prompt — write to `batch-<batchIndex>.json`). Run up to 5 concurrently.
+
+7. **Token-savings report.** After all batches (local + fallback) are on disk, read `$PROJECT_ROOT/.understand-anything/local-run-report.json` if present and surface a one-line summary to the user:
+   `Local model handled {filesSucceeded}/{filesAttempted} files in {wallClockMs/1000}s; estimated Claude tokens saved: {estimatedClaudeTokensSaved}.`
+
+8. Continue with the **merge step** (`python <SKILL_DIR>/merge-batch-graphs.py $PROJECT_ROOT`) documented in the full-analysis path. The merge script is agnostic to who produced each batch file — local-runner output and Claude-subagent output use the same `{nodes, edges}` schema.
+
+**If `$LOCAL_MODE = off`** (either never requested, or requested but the health check failed in Phase 0), skip this section entirely and use the **Full analysis path** below as-is. No behavior change for non-local runs.
+
+---
 
 ### Full analysis path
 
