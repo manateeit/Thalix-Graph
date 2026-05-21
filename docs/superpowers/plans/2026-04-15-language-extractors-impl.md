@@ -4,7 +4,7 @@
 
 **Goal:** (1) Decouple AST extraction logic from TS/JS-specific node types so 8 additional code languages (Python, Go, Rust, Java, Ruby, PHP, C/C++, C#) get tree-sitter-powered structural analysis. Swift and Kotlin are excluded — no WASM grammar packages available. (2) Replace the file-analyzer agent's ad-hoc regex script generation with a deterministic, pre-built tree-sitter extraction script.
 
-**Architecture:** Introduce a `LanguageExtractor` interface that each language implements. `TreeSitterPlugin` delegates extraction to the registered extractor for the file's language. A bundled `extract-structure.mjs` script in `skills/understand/` uses `PluginRegistry` (which includes both `TreeSitterPlugin` and the non-code parsers) to provide deterministic structural extraction for the file-analyzer agent — replacing the current approach where the LLM writes throwaway regex scripts every run.
+**Architecture:** Introduce a `LanguageExtractor` interface that each language implements. `TreeSitterPlugin` delegates extraction to the registered extractor for the file's language. A bundled `extract-structure.mjs` script in `skills/thalix-graph/` uses `PluginRegistry` (which includes both `TreeSitterPlugin` and the non-code parsers) to provide deterministic structural extraction for the file-analyzer agent — replacing the current approach where the LLM writes throwaway regex scripts every run.
 
 **Tech Stack:** web-tree-sitter (WASM), TypeScript, Vitest
 
@@ -33,7 +33,7 @@ packages/core/src/plugins/
 packages/core/src/plugins/__tests__/
 └── extractors.test.ts        # Tests for all new extractors
 
-skills/understand/
+skills/thalix-graph/
 ├── extract-structure.mjs     # Pre-built tree-sitter extraction script (NEW)
 └── SKILL.md                  # Updated to reference extract-structure.mjs
 
@@ -228,7 +228,7 @@ The constructor should accept an optional `extractors` array and register them. 
 
 - [ ] **Step 3: Run existing tests to verify zero behavior change**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: All 426 tests pass (identical to before)
 
 - [ ] **Step 4: Commit**
@@ -282,7 +282,7 @@ export const DEFAULT_PLUGIN_CONFIG: PluginConfig = {
 - [ ] **Step 3: Run tests, commit**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 git add packages/core/src/plugins/registry.ts packages/core/src/plugins/discovery.ts
 git commit -m "feat: add extractCallGraph to PluginRegistry, derive DEFAULT_PLUGIN_CONFIG from configs"
 ```
@@ -409,7 +409,7 @@ Verify: 2 functions (helper, decorated_func), 1 class (DataProcessor with method
 
 - [ ] **Step 3: Run tests**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 
 - [ ] **Step 4: Commit**
 
@@ -695,7 +695,7 @@ When no extractors are provided, default to `builtinExtractors`.
 
 - [ ] **Step 3: Run full test suite**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: All tests pass (existing + new extractor tests)
 
 - [ ] **Step 4: Commit**
@@ -705,7 +705,7 @@ Expected: All tests pass (existing + new extractor tests)
 ### Task 13: Create bundled extract-structure.mjs script
 
 **Files:**
-- Create: `skills/understand/extract-structure.mjs`
+- Create: `skills/thalix-graph/extract-structure.mjs`
 
 **Context:** Currently the file-analyzer agent (Phase 1) instructs the LLM to write a throwaway regex-based Node.js/Python script every run. This is slow, non-deterministic, and ignores the tree-sitter infrastructure we just built. This task replaces that with a pre-built script that uses `PluginRegistry` (which routes to `TreeSitterPlugin` for code files and to the regex parsers for non-code files).
 
@@ -714,7 +714,7 @@ Expected: All tests pass (existing + new extractor tests)
 The script:
 1. Accepts input JSON path (arg 1) and output JSON path (arg 2)
 2. Input format matches what file-analyzer.md already specifies: `{ projectRoot, batchFiles: [{path, language, sizeLines, fileCategory}], batchImportData }`
-3. Resolves `@understand-anything/core` from the plugin's own `node_modules` using `createRequire` relative to the script's own location (two directories up to plugin root)
+3. Resolves `@thalix-graph/core` from the plugin's own `node_modules` using `createRequire` relative to the script's own location (two directories up to plugin root)
 4. Creates a `PluginRegistry` with `TreeSitterPlugin` (all builtin language configs) + all non-code parsers registered
 5. For each file: reads content, calls `registry.analyzeFile()`, formats output to match the existing script output schema (functions, classes, exports, sections, definitions, services, etc.)
 6. For code files with tree-sitter support: also extracts call graph via `plugin.extractCallGraph()`
@@ -733,7 +733,7 @@ const require = createRequire(resolve(pluginRoot, 'package.json'));
 
 let core;
 try {
-  core = await import(require.resolve('@understand-anything/core'));
+  core = await import(require.resolve('@thalix-graph/core'));
 } catch {
   // Fallback: direct path for installed plugin cache where pnpm symlinks may differ
   core = await import(resolve(pluginRoot, 'packages/core/dist/index.js'));
@@ -744,14 +744,14 @@ try {
 
 Create a small test input JSON with a TS file, a Python file, and a YAML file. Run:
 ```bash
-node skills/understand/extract-structure.mjs test-input.json test-output.json
+node skills/thalix-graph/extract-structure.mjs test-input.json test-output.json
 ```
 Verify the output contains structural data for all three.
 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add skills/understand/extract-structure.mjs
+git add skills/thalix-graph/extract-structure.mjs
 git commit -m "feat: add bundled tree-sitter extraction script for file-analyzer agent"
 ```
 
@@ -770,7 +770,7 @@ Delete the entire current Phase 1 (~150 lines of regex script generation instruc
 
 1. Tell the agent to prepare the input JSON file (same format as before):
    ```bash
-   cat > $PROJECT_ROOT/.understand-anything/tmp/ua-file-analyzer-input-<batchIndex>.json << 'ENDJSON'
+   cat > $PROJECT_ROOT/.thalix-graph/tmp/ua-file-analyzer-input-<batchIndex>.json << 'ENDJSON'
    {
      "projectRoot": "<project-root>",
      "batchFiles": [<this batch's files including fileCategory>],
@@ -782,8 +782,8 @@ Delete the entire current Phase 1 (~150 lines of regex script generation instruc
 2. Execute the bundled script:
    ```bash
    node <SKILL_DIR>/extract-structure.mjs \
-     $PROJECT_ROOT/.understand-anything/tmp/ua-file-analyzer-input-<batchIndex>.json \
-     $PROJECT_ROOT/.understand-anything/tmp/ua-file-extract-results-<batchIndex>.json
+     $PROJECT_ROOT/.thalix-graph/tmp/ua-file-analyzer-input-<batchIndex>.json \
+     $PROJECT_ROOT/.thalix-graph/tmp/ua-file-extract-results-<batchIndex>.json
    ```
 
 3. If the script exits non-zero, read stderr, diagnose and report the error. Do NOT fall back to writing a manual script — the bundled script is the sole extraction path.
@@ -808,7 +808,7 @@ Phase 2 of file-analyzer.md should NOT need changes — it reads the same JSON s
 - [ ] **Step 4: Commit**
 
 ```bash
-git add agents/file-analyzer.md skills/understand/SKILL.md
+git add agents/file-analyzer.md skills/thalix-graph/SKILL.md
 git commit -m "feat: file-analyzer uses bundled tree-sitter script instead of LLM-generated regex"
 ```
 
@@ -828,13 +828,13 @@ export { builtinExtractors } from "./plugins/extractors/index.js";
 - [ ] **Step 2: Build the full package**
 
 ```bash
-pnpm --filter @understand-anything/core build
+pnpm --filter @thalix-graph/core build
 ```
 
 - [ ] **Step 3: Run full test suite one final time**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 ```
 
 - [ ] **Step 4: Final commit**

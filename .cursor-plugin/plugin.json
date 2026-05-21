@@ -1,15 +1,15 @@
 {
-  "name": "understand-anything",
-  "displayName": "Understand Anything",
+  "name": "thalix-graph",
+  "displayName": "Thalix Graph",
   "description": "AI-powered codebase understanding — analyze, visualize, and explain any project",
-  "version": "2.7.4",
+  "version": "3.0.0",
   "author": {
-    "name": "Lum1104"
+    "name": "manateeit"
   },
-  "homepage": "https://github.com/Lum1104/Understand-Anything",
-  "repository": "https://github.com/Lum1104/Understand-Anything",
+  "homepage": "https://github.com/manateeit/Thalix-Graph",
+  "repository": "https://github.com/manateeit/Thalix-Graph",
   "license": "MIT",
   "keywords": ["codebase-analysis", "knowledge-graph", "architecture", "onboarding", "dashboard"],
-  "skills": "./understand-anything-plugin/skills/",
-  "agents": "./understand-anything-plugin/agents/"
+  "skills": "./thalix-graph-plugin/skills/",
+  "agents": "./thalix-graph-plugin/agents/"
 }

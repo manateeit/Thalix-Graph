@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Understand-Anything installer for Windows (PowerShell).
+  Thalix-Graph installer for Windows (PowerShell).
 
 .DESCRIPTION
   Clones the repo and creates skill symlinks/junctions for the chosen platform.
@@ -22,9 +22,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$RepoUrl    = if ($env:UA_REPO_URL) { $env:UA_REPO_URL } else { 'https://github.com/Lum1104/Understand-Anything.git' }
-$RepoDir    = if ($env:UA_DIR)      { $env:UA_DIR }      else { Join-Path $HOME '.understand-anything\repo' }
-$PluginLink = Join-Path $HOME '.understand-anything-plugin'
+$RepoUrl    = if ($env:UA_REPO_URL) { $env:UA_REPO_URL } else { 'https://github.com/manateeit/Thalix-Graph.git' }
+$RepoDir    = if ($env:UA_DIR)      { $env:UA_DIR }      else { Join-Path $HOME '.thalix-graph\repo' }
+$PluginLink = Join-Path $HOME '.thalix-graph-plugin'
 
 # Platform table — Target = skills directory; Style = "per-skill" | "folder"
 $Platforms = [ordered]@{
@@ -42,7 +42,7 @@ $Platforms = [ordered]@{
 
 function Show-Usage {
     @"
-Understand-Anything installer (Windows)
+Thalix-Graph installer (Windows)
 
 Usage:
   install.ps1 [<platform>]                Install for <platform> (or prompt if omitted)
@@ -55,7 +55,7 @@ $($Platforms.Keys -join ', ')
 
 Environment:
   UA_REPO_URL   Override clone URL
-  UA_DIR        Override clone destination (default: %USERPROFILE%\.understand-anything\repo)
+  UA_DIR        Override clone destination (default: %USERPROFILE%\.thalix-graph\repo)
 "@
 }
 
@@ -80,7 +80,7 @@ function Prompt-Platform {
     return $ids[$n - 1]
 }
 
-function Get-SkillsRoot { Join-Path $RepoDir 'understand-anything-plugin\skills' }
+function Get-SkillsRoot { Join-Path $RepoDir 'thalix-graph-plugin\skills' }
 
 function Clone-Or-Update {
     if (Test-Path (Join-Path $RepoDir '.git')) {
@@ -145,7 +145,7 @@ function Link-Skills([string]$Target, [string]$Style) {
             }
         }
         'folder' {
-            $link = Join-Path $Target 'understand-anything'
+            $link = Join-Path $Target 'thalix-graph'
             New-Junction $link $root
             Write-Host "  ✓ $link → $root"
         }
@@ -167,7 +167,7 @@ function Unlink-Skills([string]$Target, [string]$Style) {
                 # into our plugin tree so we can still clean up.
                 Get-ChildItem -LiteralPath $Target -Force | ForEach-Object {
                     if ($_.LinkType -eq 'Junction' -or $_.LinkType -eq 'SymbolicLink') {
-                        if ($_.Target -match 'understand-anything-plugin[\\/]+skills[\\/]+') {
+                        if ($_.Target -match 'thalix-graph-plugin[\\/]+skills[\\/]+') {
                             Remove-Reparse $_.FullName | Out-Null
                         }
                     }
@@ -175,7 +175,7 @@ function Unlink-Skills([string]$Target, [string]$Style) {
             }
         }
         'folder' {
-            Remove-Reparse (Join-Path $Target 'understand-anything') | Out-Null
+            Remove-Reparse (Join-Path $Target 'thalix-graph') | Out-Null
         }
     }
 }
@@ -184,7 +184,7 @@ function Link-Plugin-Root {
     if (Test-Path $PluginLink) {
         Write-Host "  • $PluginLink already exists, leaving as-is"
     } else {
-        $src = Join-Path $RepoDir 'understand-anything-plugin'
+        $src = Join-Path $RepoDir 'thalix-graph-plugin'
         New-Item -ItemType Junction -Path $PluginLink -Target $src | Out-Null
         Write-Host "  ✓ $PluginLink → $src"
     }
@@ -198,7 +198,7 @@ function Cmd-Install([string]$Id) {
     Write-Host '→ Linking universal plugin root'
     Link-Plugin-Root
 
-    Write-Host "`n✓ Installed Understand-Anything for $Id"
+    Write-Host "`n✓ Installed Thalix-Graph for $Id"
     Write-Host '  Restart your CLI or IDE to pick up the skills.'
     if ($Id -eq 'vscode') {
         Write-Host "`n  Tip: VS Code can also auto-discover the plugin by opening this repo"

@@ -13,8 +13,8 @@
 ### Task 1: Add GraphIssue type and sanitizeGraph (Tier 1)
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/schema.ts:95-99`
-- Test: `understand-anything-plugin/packages/core/src/__tests__/schema.test.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/schema.ts:95-99`
+- Test: `thalix-graph-plugin/packages/core/src/__tests__/schema.test.ts`
 
 **Step 1: Write the failing tests for sanitizeGraph**
 
@@ -88,7 +88,7 @@ describe("sanitizeGraph", () => {
 
 **Step 2: Run tests to verify they fail**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: FAIL — `sanitizeGraph` is not exported
 
 **Step 3: Add GraphIssue type and update ValidationResult**
@@ -183,13 +183,13 @@ import {
 
 **Step 6: Run tests to verify they pass**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: All sanitizeGraph tests PASS. Existing tests still PASS.
 
 **Step 7: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/schema.ts understand-anything-plugin/packages/core/src/__tests__/schema.test.ts
+git add thalix-graph-plugin/packages/core/src/schema.ts thalix-graph-plugin/packages/core/src/__tests__/schema.test.ts
 git commit -m "feat(core): add GraphIssue type and sanitizeGraph (Tier 1 silent fixes)"
 ```
 
@@ -198,8 +198,8 @@ git commit -m "feat(core): add GraphIssue type and sanitizeGraph (Tier 1 silent 
 ### Task 2: Add auto-fix maps and autoFixGraph (Tier 2)
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/schema.ts`
-- Test: `understand-anything-plugin/packages/core/src/__tests__/schema.test.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/schema.ts`
+- Test: `thalix-graph-plugin/packages/core/src/__tests__/schema.test.ts`
 
 **Step 1: Write the failing tests**
 
@@ -353,7 +353,7 @@ describe("autoFixGraph", () => {
 
 **Step 2: Run tests to verify they fail**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: FAIL — `autoFixGraph` is not exported
 
 **Step 3: Implement alias maps and autoFixGraph**
@@ -548,13 +548,13 @@ import {
 
 **Step 5: Run tests to verify they pass**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: All new autoFixGraph tests PASS. Existing tests still PASS.
 
 **Step 6: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/schema.ts understand-anything-plugin/packages/core/src/__tests__/schema.test.ts
+git add thalix-graph-plugin/packages/core/src/schema.ts thalix-graph-plugin/packages/core/src/__tests__/schema.test.ts
 git commit -m "feat(core): add autoFixGraph with complexity/direction aliases and default values (Tier 2)"
 ```
 
@@ -563,8 +563,8 @@ git commit -m "feat(core): add autoFixGraph with complexity/direction aliases an
 ### Task 3: Rewrite validateGraph to be permissive (Tier 3 + 4)
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/schema.ts:138-151`
-- Test: `understand-anything-plugin/packages/core/src/__tests__/schema.test.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/schema.ts:138-151`
+- Test: `thalix-graph-plugin/packages/core/src/__tests__/schema.test.ts`
 
 **Step 1: Write the failing tests for permissive validation**
 
@@ -698,7 +698,7 @@ describe("permissive validation", () => {
 
 **Step 2: Run tests to verify they fail**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: FAIL — `validateGraph` doesn't return `issues` or `fatal`
 
 **Step 3: Rewrite validateGraph**
@@ -859,13 +859,13 @@ export function validateGraph(data: unknown): ValidationResult {
 
 **Step 4: Run tests to verify new tests pass**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: New permissive tests PASS. Some old tests may now fail (expected — handled in Task 4).
 
 **Step 5: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/schema.ts understand-anything-plugin/packages/core/src/__tests__/schema.test.ts
+git add thalix-graph-plugin/packages/core/src/schema.ts thalix-graph-plugin/packages/core/src/__tests__/schema.test.ts
 git commit -m "feat(core): rewrite validateGraph for permissive per-item validation (Tier 3+4)"
 ```
 
@@ -874,7 +874,7 @@ git commit -m "feat(core): rewrite validateGraph for permissive per-item validat
 ### Task 4: Update existing tests for new permissive behavior
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/__tests__/schema.test.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/__tests__/schema.test.ts`
 
 The new permissive validation changes behavior for several existing tests. Here's what changes:
 
@@ -986,13 +986,13 @@ it("drops truly invalid edge types after normalization", () => {
 
 **Step 2: Run all tests**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: ALL tests PASS
 
 **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/__tests__/schema.test.ts
+git add thalix-graph-plugin/packages/core/src/__tests__/schema.test.ts
 git commit -m "test(core): update existing tests for permissive validation behavior"
 ```
 
@@ -1001,20 +1001,20 @@ git commit -m "test(core): update existing tests for permissive validation behav
 ### Task 5: Create WarningBanner dashboard component
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/components/WarningBanner.tsx`
+- Create: `thalix-graph-plugin/packages/dashboard/src/components/WarningBanner.tsx`
 
 **Step 1: Build core package for dashboard import**
 
-Run: `pnpm --filter @understand-anything/core build`
+Run: `pnpm --filter @thalix-graph/core build`
 Expected: Build succeeds with new exports
 
 **Step 2: Create WarningBanner component**
 
-Create `understand-anything-plugin/packages/dashboard/src/components/WarningBanner.tsx`:
+Create `thalix-graph-plugin/packages/dashboard/src/components/WarningBanner.tsx`:
 
 ```tsx
 import { useState } from "react";
-import type { GraphIssue } from "@understand-anything/core/schema";
+import type { GraphIssue } from "@thalix-graph/core/schema";
 
 interface WarningBannerProps {
   issues: GraphIssue[];
@@ -1145,7 +1145,7 @@ export default function WarningBanner({ issues }: WarningBannerProps) {
             These are LLM generation issues, not system bugs. Copy the issues
             above and ask your agent to fix them in the knowledge-graph.json, or
             re-run{" "}
-            <code className="text-gold-dim">/understand</code> for a fresh
+            <code className="text-gold-dim">/thalix-graph</code> for a fresh
             generation.
           </p>
         </div>
@@ -1157,13 +1157,13 @@ export default function WarningBanner({ issues }: WarningBannerProps) {
 
 **Step 3: Verify dashboard builds**
 
-Run: `pnpm --filter @understand-anything/dashboard build`
+Run: `pnpm --filter @thalix-graph/dashboard build`
 Expected: Build succeeds (component not yet wired, but should compile)
 
 **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/WarningBanner.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/WarningBanner.tsx
 git commit -m "feat(dashboard): add WarningBanner component for graph validation issues"
 ```
 
@@ -1172,7 +1172,7 @@ git commit -m "feat(dashboard): add WarningBanner component for graph validation
 ### Task 6: Wire WarningBanner into App.tsx
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/App.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/App.tsx`
 
 **Step 1: Update App.tsx**
 
@@ -1180,7 +1180,7 @@ Add import at top of file (after other component imports):
 
 ```typescript
 import WarningBanner from "./components/WarningBanner";
-import type { GraphIssue } from "@understand-anything/core/schema";
+import type { GraphIssue } from "@thalix-graph/core/schema";
 ```
 
 Add state for issues (after `loadError` state, line 26):
@@ -1203,8 +1203,8 @@ useEffect(() => {
         if (result.issues.length > 0) {
           const autoCorrected = result.issues.filter((i) => i.level === "auto-corrected");
           const dropped = result.issues.filter((i) => i.level === "dropped");
-          if (autoCorrected.length > 0) console.warn(`[understand-anything] Auto-corrected ${autoCorrected.length} graph issues`);
-          if (dropped.length > 0) console.error(`[understand-anything] Dropped ${dropped.length} broken graph items`);
+          if (autoCorrected.length > 0) console.warn(`[thalix-graph] Auto-corrected ${autoCorrected.length} graph issues`);
+          if (dropped.length > 0) console.error(`[thalix-graph] Dropped ${dropped.length} broken graph items`);
         }
       } else if (result.fatal) {
         console.error("Knowledge graph fatal error:", result.fatal);
@@ -1240,13 +1240,13 @@ Replace the error banner section (lines 213-218) with:
 
 **Step 2: Build and verify**
 
-Run: `pnpm --filter @understand-anything/core build && pnpm --filter @understand-anything/dashboard build`
+Run: `pnpm --filter @thalix-graph/core build && pnpm --filter @thalix-graph/dashboard build`
 Expected: Both builds succeed
 
 **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/App.tsx
+git add thalix-graph-plugin/packages/dashboard/src/App.tsx
 git commit -m "feat(dashboard): wire WarningBanner to display graph validation issues"
 ```
 
@@ -1256,12 +1256,12 @@ git commit -m "feat(dashboard): wire WarningBanner to display graph validation i
 
 **Step 1: Run all core tests**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: ALL tests pass
 
 **Step 2: Build full pipeline**
 
-Run: `pnpm --filter @understand-anything/core build && pnpm --filter @understand-anything/dashboard build`
+Run: `pnpm --filter @thalix-graph/core build && pnpm --filter @thalix-graph/dashboard build`
 Expected: Both builds succeed with no errors
 
 **Step 3: Lint**

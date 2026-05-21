@@ -1,8 +1,8 @@
-# Understand Anything — Phase 1 Implementation Plan
+# Thalix Graph — Phase 1 Implementation Plan
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Build the foundational MVP — a pnpm monorepo with a core analysis engine (LLM + tree-sitter), a `/understand` skill command, and a basic React dashboard with graph view and code viewer.
+**Goal:** Build the foundational MVP — a pnpm monorepo with a core analysis engine (LLM + tree-sitter), a `/thalix-graph` skill command, and a basic React dashboard with graph view and code viewer.
 
 **Architecture:** Monorepo with 3 packages (core, skill, dashboard) sharing a knowledge graph JSON schema. The core package handles analysis and persistence. The skill invokes core and launches the dashboard. The dashboard reads the JSON and renders a multi-panel workspace.
 
@@ -23,14 +23,14 @@
 
 ```json
 {
-  "name": "understand-anything",
+  "name": "thalix-graph",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.6.2",
   "scripts": {
     "build": "pnpm -r build",
     "test": "vitest",
-    "dev:dashboard": "pnpm --filter @understand-anything/dashboard dev",
+    "dev:dashboard": "pnpm --filter @thalix-graph/dashboard dev",
     "lint": "eslint ."
   },
   "devDependencies": {
@@ -75,7 +75,7 @@ packages:
 ```
 node_modules/
 dist/
-.understand-anything/
+.thalix-graph/
 *.tsbuildinfo
 .DS_Store
 ```
@@ -113,7 +113,7 @@ git commit -m "chore: scaffold monorepo root with pnpm workspaces"
 
 ```json
 {
-  "name": "@understand-anything/core",
+  "name": "@thalix-graph/core",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/index.js",
@@ -304,7 +304,7 @@ export * from "./types.js";
 
 **Step 5: Run pnpm install and build**
 
-Run: `cd /path/to/project && pnpm install && pnpm --filter @understand-anything/core build`
+Run: `cd /path/to/project && pnpm install && pnpm --filter @thalix-graph/core build`
 Expected: Compiles with no errors, `packages/core/dist/` created
 
 **Step 6: Write a type validation test**
@@ -378,7 +378,7 @@ describe("KnowledgeGraph types", () => {
 
 **Step 7: Run tests**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: All 3 tests PASS
 
 **Step 8: Commit**
@@ -449,7 +449,7 @@ describe("Persistence", () => {
     const graph = makeGraph();
     saveGraph(testDir, graph);
 
-    const filePath = join(testDir, ".understand-anything", "knowledge-graph.json");
+    const filePath = join(testDir, ".thalix-graph", "knowledge-graph.json");
     expect(existsSync(filePath)).toBe(true);
   });
 
@@ -477,7 +477,7 @@ describe("Persistence", () => {
     };
     saveMeta(testDir, meta);
 
-    const filePath = join(testDir, ".understand-anything", "meta.json");
+    const filePath = join(testDir, ".thalix-graph", "meta.json");
     expect(existsSync(filePath)).toBe(true);
   });
 
@@ -505,7 +505,7 @@ describe("Persistence", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: FAIL — module `./index.js` not found
 
 **Step 3: Implement persistence module**
@@ -517,7 +517,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import type { KnowledgeGraph, AnalysisMeta } from "../types.js";
 
-const UA_DIR = ".understand-anything";
+const UA_DIR = ".thalix-graph";
 const GRAPH_FILE = "knowledge-graph.json";
 const META_FILE = "meta.json";
 
@@ -565,7 +565,7 @@ export * from "./persistence/index.js";
 
 **Step 5: Run tests**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: All 6 persistence tests PASS + 3 type tests PASS = 9 total
 
 **Step 6: Commit**
@@ -585,7 +585,7 @@ git commit -m "feat(core): add JSON persistence for knowledge graph and meta"
 
 **Step 1: Install tree-sitter dependencies**
 
-Run: `pnpm --filter @understand-anything/core add tree-sitter tree-sitter-javascript tree-sitter-typescript`
+Run: `pnpm --filter @thalix-graph/core add tree-sitter tree-sitter-javascript tree-sitter-typescript`
 Expected: packages installed
 
 **Step 2: Write the failing test**
@@ -705,7 +705,7 @@ import * as path from "path";
 
 **Step 3: Run test to verify it fails**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: FAIL — module not found
 
 **Step 4: Implement the tree-sitter plugin**
@@ -999,7 +999,7 @@ export { TreeSitterPlugin } from "./plugins/tree-sitter-plugin.js";
 
 **Step 6: Run tests**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: All tree-sitter tests PASS. Some tests may need adjustment based on exact tree-sitter parse output — iterate until green.
 
 **Step 7: Commit**
@@ -1130,7 +1130,7 @@ describe("GraphBuilder", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: FAIL — module not found
 
 **Step 3: Implement GraphBuilder**
@@ -1323,7 +1323,7 @@ export class GraphBuilder {
 
 **Step 4: Run tests**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: All GraphBuilder tests PASS
 
 **Step 5: Create the LLM analyzer interface**
@@ -1600,7 +1600,7 @@ export type {
 
 **Step 8: Run all tests**
 
-Run: `pnpm --filter @understand-anything/core test`
+Run: `pnpm --filter @thalix-graph/core test`
 Expected: All tests PASS
 
 **Step 9: Commit**
@@ -1651,7 +1651,7 @@ Replace `packages/dashboard/src/index.css`:
 Add to `packages/dashboard/package.json` dependencies:
 
 ```json
-"@understand-anything/core": "workspace:*"
+"@thalix-graph/core": "workspace:*"
 ```
 
 Run: `pnpm install`
@@ -1662,7 +1662,7 @@ Create: `packages/dashboard/src/store.ts`
 
 ```typescript
 import { create } from "zustand";
-import type { KnowledgeGraph, GraphNode } from "@understand-anything/core";
+import type { KnowledgeGraph, GraphNode } from "@thalix-graph/core";
 
 interface DashboardStore {
   graph: KnowledgeGraph | null;
@@ -1816,7 +1816,7 @@ import type { Node, Edge, NodeMouseHandler } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { useDashboardStore } from "../store";
 import { CustomNode } from "./CustomNode";
-import type { KnowledgeGraph } from "@understand-anything/core";
+import type { KnowledgeGraph } from "@thalix-graph/core";
 
 const nodeTypes = { custom: CustomNode };
 
@@ -1883,7 +1883,7 @@ export function GraphView() {
   if (!graph) {
     return (
       <div className="flex items-center justify-center h-full text-gray-500">
-        No knowledge graph loaded. Run /understand first.
+        No knowledge graph loaded. Run /thalix-graph first.
       </div>
     );
   }
@@ -2167,10 +2167,10 @@ import { GraphView } from "./components/GraphView";
 import { CodeViewer } from "./components/CodeViewer";
 import { NodeInfo } from "./components/NodeInfo";
 import { useDashboardStore } from "./store";
-import type { KnowledgeGraph } from "@understand-anything/core";
+import type { KnowledgeGraph } from "@thalix-graph/core";
 
 // Load graph from a JSON file served at /knowledge-graph.json
-// In production, this comes from .understand-anything/knowledge-graph.json
+// In production, this comes from .thalix-graph/knowledge-graph.json
 async function loadGraphData(): Promise<KnowledgeGraph | null> {
   try {
     const response = await fetch("/knowledge-graph.json");
@@ -2240,7 +2240,7 @@ export default App;
 
 **Step 4: Run the dashboard**
 
-Run: `pnpm --filter @understand-anything/dashboard dev`
+Run: `pnpm --filter @thalix-graph/dashboard dev`
 Expected: Vite dev server starts at localhost:5173. Dashboard renders with "No knowledge graph loaded" message.
 
 **Step 5: Test with sample data**
@@ -2373,7 +2373,7 @@ git commit -m "feat(dashboard): add main layout with search bar, graph view, cod
 **Step 1: Create README.md**
 
 ```markdown
-# Understand Anything
+# Thalix Graph
 
 An open-source tool that combines LLM intelligence with static analysis to help anyone understand any codebase — from junior developers to product managers.
 
@@ -2392,7 +2392,7 @@ An open-source tool that combines LLM intelligence with static analysis to help 
 pnpm install
 
 # Build the core package
-pnpm --filter @understand-anything/core build
+pnpm --filter @thalix-graph/core build
 
 # Start the dashboard dev server
 pnpm dev:dashboard
@@ -2424,7 +2424,7 @@ MIT
 **Step 2: Create CLAUDE.md**
 
 ```markdown
-# Understand Anything
+# Thalix Graph
 
 ## Project Overview
 An open-source tool combining LLM intelligence + static analysis to produce interactive dashboards for understanding codebases.
@@ -2437,15 +2437,15 @@ An open-source tool combining LLM intelligence + static analysis to produce inte
 
 ## Key Commands
 - `pnpm install` — Install all dependencies
-- `pnpm --filter @understand-anything/core build` — Build the core package
-- `pnpm --filter @understand-anything/core test` — Run core tests
+- `pnpm --filter @thalix-graph/core build` — Build the core package
+- `pnpm --filter @thalix-graph/core test` — Run core tests
 - `pnpm dev:dashboard` — Start dashboard dev server
 
 ## Conventions
 - TypeScript strict mode everywhere
 - Vitest for testing
 - ESM modules (`"type": "module"`)
-- Knowledge graph JSON lives in `.understand-anything/` directory of analyzed projects
+- Knowledge graph JSON lives in `.thalix-graph/` directory of analyzed projects
 ```
 
 **Step 3: Commit**
@@ -2462,8 +2462,8 @@ git commit -m "docs: add README and CLAUDE.md with project overview and conventi
 After completing all 10 tasks:
 
 1. **`pnpm install`** — No errors
-2. **`pnpm --filter @understand-anything/core build`** — Compiles clean
-3. **`pnpm --filter @understand-anything/core test`** — All tests pass (types, persistence, tree-sitter, graph builder, LLM analyzer)
+2. **`pnpm --filter @thalix-graph/core build`** — Compiles clean
+3. **`pnpm --filter @thalix-graph/core test`** — All tests pass (types, persistence, tree-sitter, graph builder, LLM analyzer)
 4. **`pnpm dev:dashboard`** — Dashboard starts at localhost:5173
 5. **Dashboard with sample data** — Loads `knowledge-graph.json`, graph renders, nodes clickable, search works, code viewer shows node info
 6. **Git log** — Clean history with 10 logical commits

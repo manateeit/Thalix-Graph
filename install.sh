@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Understand-Anything installer (macOS / Linux)
+# Thalix-Graph installer (macOS / Linux)
 #
 # Usage:
 #   ./install.sh                       Prompt for platform
@@ -9,23 +9,23 @@
 #   ./install.sh --help
 #
 # Curl-pipe usage:
-#   curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash -s codex
+#   curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash -s codex
 #
 # Environment:
 #   UA_REPO_URL  Override clone URL (default: official GitHub repo)
-#   UA_DIR       Override clone destination (default: $HOME/.understand-anything/repo)
+#   UA_DIR       Override clone destination (default: $HOME/.thalix-graph/repo)
 
 set -euo pipefail
 
-REPO_URL="${UA_REPO_URL:-https://github.com/Lum1104/Understand-Anything.git}"
-REPO_DIR="${UA_DIR:-$HOME/.understand-anything/repo}"
-PLUGIN_LINK="$HOME/.understand-anything-plugin"
+REPO_URL="${UA_REPO_URL:-https://github.com/manateeit/Thalix-Graph.git}"
+REPO_DIR="${UA_DIR:-$HOME/.thalix-graph/repo}"
+PLUGIN_LINK="$HOME/.thalix-graph-plugin"
 
 # Platform table — id|skills-target-dir|style
 # style "per-skill": one symlink per skill into the target dir
 # style "folder":    one symlink for the whole skills/ dir into the target,
-#                    named "understand-anything"
+#                    named "thalix-graph"
 platforms_table() {
   cat <<EOF
 gemini|$HOME/.agents/skills|per-skill
@@ -98,7 +98,7 @@ clone_or_update() {
   fi
 }
 
-skills_root() { printf '%s\n' "$REPO_DIR/understand-anything-plugin/skills"; }
+skills_root() { printf '%s\n' "$REPO_DIR/thalix-graph-plugin/skills"; }
 
 list_skills() {
   local root
@@ -128,8 +128,8 @@ link_skills() {
       done < <(list_skills)
       ;;
     folder)
-      ln -sfn "$root" "$target/understand-anything"
-      printf '  ✓ %s → %s\n' "$target/understand-anything" "$root"
+      ln -sfn "$root" "$target/thalix-graph"
+      printf '  ✓ %s → %s\n' "$target/thalix-graph" "$root"
       ;;
     *)
       printf 'Unknown style: %s\n' "$style" >&2
@@ -155,13 +155,13 @@ unlink_skills() {
         for link in "$target"/*; do
           [[ -L "$link" ]] || continue
           resolved="$(readlink "$link" 2>/dev/null || true)"
-          [[ "$resolved" == *"/understand-anything-plugin/skills/"* ]] || continue
+          [[ "$resolved" == *"/thalix-graph-plugin/skills/"* ]] || continue
           rm -f "$link"
         done
       fi
       ;;
     folder)
-      [[ -L "$target/understand-anything" ]] && rm -f "$target/understand-anything"
+      [[ -L "$target/thalix-graph" ]] && rm -f "$target/thalix-graph"
       ;;
   esac
 }
@@ -170,8 +170,8 @@ link_plugin_root() {
   if [[ -L "$PLUGIN_LINK" || -e "$PLUGIN_LINK" ]]; then
     printf '  • %s already exists, leaving as-is\n' "$PLUGIN_LINK"
   else
-    ln -s "$REPO_DIR/understand-anything-plugin" "$PLUGIN_LINK"
-    printf '  ✓ %s → %s\n' "$PLUGIN_LINK" "$REPO_DIR/understand-anything-plugin"
+    ln -s "$REPO_DIR/thalix-graph-plugin" "$PLUGIN_LINK"
+    printf '  ✓ %s → %s\n' "$PLUGIN_LINK" "$REPO_DIR/thalix-graph-plugin"
   fi
 }
 
@@ -188,7 +188,7 @@ cmd_install() {
   printf -- '→ Linking universal plugin root\n'
   link_plugin_root
 
-  printf '\n✓ Installed Understand-Anything for %s\n' "$id"
+  printf '\n✓ Installed Thalix-Graph for %s\n' "$id"
   printf '  Restart your CLI or IDE to pick up the skills.\n'
   if [[ "$id" == "vscode" ]]; then
     printf '\n  Tip: VS Code can also auto-discover the plugin by opening this repo\n'
@@ -226,7 +226,7 @@ cmd_update() {
 
 usage() {
   cat <<USAGE
-Understand-Anything installer
+Thalix-Graph installer
 
 Usage:
   install.sh [<platform>]            Install for <platform> (or prompt if omitted)
@@ -239,7 +239,7 @@ $(platform_ids | sed 's/^/  - /')
 
 Environment:
   UA_REPO_URL  Override clone URL (default: official repo)
-  UA_DIR       Override clone destination (default: \$HOME/.understand-anything/repo)
+  UA_DIR       Override clone destination (default: \$HOME/.thalix-graph/repo)
 USAGE
 }
 

@@ -21,13 +21,13 @@ jobs:
         run: pnpm install
 
       - name: Build core
-        run: pnpm --filter @understand-anything/core build
+        run: pnpm --filter @thalix-graph/core build
 
       - name: Build skill
-        run: pnpm --filter @understand-anything/skill build
+        run: pnpm --filter @thalix-graph/skill build
 
       - name: Test core
-        run: pnpm --filter @understand-anything/core test
+        run: pnpm --filter @thalix-graph/core test
 
       - name: Test skill
-        run: pnpm --filter @understand-anything/skill test
+        run: pnpm --filter @thalix-graph/skill test

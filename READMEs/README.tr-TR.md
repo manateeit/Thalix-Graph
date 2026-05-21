@@ -1,4 +1,4 @@
-<h1 align="center">Understand Anything</h1>
+<h1 align="center">Thalix Graph</h1>
 
 <p align="center">
   <strong>Herhangi bir kod tabanını, bilgi tabanını veya dokümantasyonu keşfedebileceğin, arayabileceğin ve hakkında sorular sorabileceğin interaktif bir bilgi grafiğine dönüştür.</strong>
@@ -12,19 +12,19 @@
 
 <p align="center">
   <a href="#-hızlı-başlangıç"><img src="https://img.shields.io/badge/Hızlı_Başlangıç-blue" alt="Hızlı Başlangıç" /></a>
-  <a href="https://github.com/Lum1104/Understand-Anything/blob/main/LICENSE"><img src="https://img.shields.io/badge/Lisans-MIT-yellow" alt="Lisans: MIT" /></a>
+  <a href="https://github.com/manateeit/Thalix-Graph/blob/main/LICENSE"><img src="https://img.shields.io/badge/Lisans-MIT-yellow" alt="Lisans: MIT" /></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/Claude_Code-8A2BE2" alt="Claude Code" /></a>
   <a href="#codex"><img src="https://img.shields.io/badge/Codex-000000" alt="Codex" /></a>
   <a href="#vs-code--github-copilot"><img src="https://img.shields.io/badge/Copilot-24292e" alt="Copilot" /></a>
   <a href="#copilot-cli"><img src="https://img.shields.io/badge/Copilot_CLI-24292e" alt="Copilot CLI" /></a>
   <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini_CLI-4285F4" alt="Gemini CLI" /></a>
   <a href="#opencode"><img src="https://img.shields.io/badge/OpenCode-38bdf8" alt="OpenCode" /></a>
-  <a href="https://understand-anything.com"><img src="https://img.shields.io/badge/Ana_Sayfa-d4a574" alt="Ana Sayfa" /></a>
-  <a href="https://understand-anything.com/demo/"><img src="https://img.shields.io/badge/Canlı_Demo-00c853" alt="Canlı Demo" /></a>
+  <a href="https://thalix-graph.com"><img src="https://img.shields.io/badge/Ana_Sayfa-d4a574" alt="Ana Sayfa" /></a>
+  <a href="https://thalix-graph.com/demo/"><img src="https://img.shields.io/badge/Canlı_Demo-00c853" alt="Canlı Demo" /></a>
 </p>
 
 <p align="center">
-  <img src="../assets/hero.png" alt="Understand Anything — Herhangi bir kod tabanını interaktif bir bilgi grafiğine dönüştür" width="800" />
+  <img src="../assets/hero.png" alt="Thalix Graph — Herhangi bir kod tabanını interaktif bir bilgi grafiğine dönüştür" width="800" />
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 
 **Yeni bir ekibe katıldın. Kod tabanı 200.000 satır kod. Nereden başlayacaksın bile bilemiyorsun?**
 
-Understand Anything, projenizi çok-ajan hattıyla analiz eden, her dosya, fonksiyon, sınıf ve bağımlılığın bilgi grafiğini oluşturan ve hepsini görsel olarak keşfetmen için interaktif bir kontrol paneli sunan bir [Claude Code Plugin](https://code.claude.com/docs/en/plugins-reference#plugins-reference)'dir. Kodu körü körüne okumayı bırak. Büyük resmi görmeye başla.
+Thalix Graph, projenizi çok-ajan hattıyla analiz eden, her dosya, fonksiyon, sınıf ve bağımlılığın bilgi grafiğini oluşturan ve hepsini görsel olarak keşfetmen için interaktif bir kontrol paneli sunan bir [Claude Code Plugin](https://code.claude.com/docs/en/plugins-reference#plugins-reference)'dir. Kodu körü körüne okumayı bırak. Büyük resmi görmeye başla.
 
 > **Amaç, kod tabanının ne kadar karmaşık olduğunu görkemle gösteren bir grafik değil — her parçanın nasıl birbirine geçtiğini sessizce öğreten bir grafik.**
 
@@ -46,7 +46,7 @@ Understand Anything, projenizi çok-ajan hattıyla analiz eden, her dosya, fonks
 ## ✨ Özellikler
 
 > [!NOTE]
-> **Hemen denemek ister misiniz?** [Ana sayfamızda](https://understand-anything.com/) [canlı demoyu](https://understand-anything.com/demo/) deneyin — doğrudan tarayıcınızda kaydırma, yakınlaştırma, arama ve keşfetme yapabileceğiniz tam etkileşimli bir kontrol paneli.
+> **Hemen denemek ister misiniz?** [Ana sayfamızda](https://thalix-graph.com/) [canlı demoyu](https://thalix-graph.com/demo/) deneyin — doğrudan tarayıcınızda kaydırma, yakınlaştırma, arama ve keşfetme yapabileceğiniz tam etkileşimli bir kontrol paneli.
 
 ### Yapısal grafiği keşfedin
 
@@ -58,7 +58,7 @@ Alan görünümüne geçin ve kodunuzun gerçek iş süreçleriyle nasıl eşle�
 
 ### Bilgi tabanlarını analiz et
 
-`/understand-knowledge` komutunu bir [Karpathy deseni LLM Wiki'sine](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) yönlendirin ve topluluk kümeleme ile kuvvet yönelimli bir bilgi grafiği elde edin. Deterministik ayrıştırıcı `index.md`'den wikilinkleri ve kategorileri çıkarır, ardından LLM ajanları örtük ilişkileri keşfeder, varlıkları çıkarır ve iddiaları ortaya çıkarır — wiki'nizi gezinilebilir, birbirine bağlı fikirler grafiğine dönüştürür.
+`/thalix-graph-knowledge` komutunu bir [Karpathy deseni LLM Wiki'sine](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) yönlendirin ve topluluk kümeleme ile kuvvet yönelimli bir bilgi grafiği elde edin. Deterministik ayrıştırıcı `index.md`'den wikilinkleri ve kategorileri çıkarır, ardından LLM ajanları örtük ilişkileri keşfeder, varlıkları çıkarır ve iddiaları ortaya çıkarır — wiki'nizi gezinilebilir, birbirine bağlı fikirler grafiğine dönüştürür.
 
 <table>
   <tr>
@@ -100,23 +100,23 @@ Alan görünümüne geçin ve kodunuzun gerçek iş süreçleriyle nasıl eşle�
 ### 1. Eklentiyi yükle
 
 ```bash
-/plugin marketplace add Lum1104/Understand-Anything
-/plugin install understand-anything
+/plugin marketplace add manateeit/Thalix-Graph
+/plugin install thalix-graph
 ```
 
 ### 2. Kod tabanını analiz et
 
 ```bash
-/understand
+/thalix-graph
 ```
 
-Çok-ajan hattı projenizi tarar, her dosya, fonksiyon, sınıf ve bağımlılığı çıkarır, ardından `.understand-anything/knowledge-graph.json` dosyasına kaydedilen bir bilgi grafiği oluşturur.
+Çok-ajan hattı projenizi tarar, her dosya, fonksiyon, sınıf ve bağımlılığı çıkarır, ardından `.thalix-graph/knowledge-graph.json` dosyasına kaydedilen bir bilgi grafiği oluşturur.
 
 **Yerelleştirilmiş çıktı:** İstediğiniz dilde içerik oluşturmak için `--language` kullanın:
 
 ```bash
 # İstediğiniz dilde içerik oluştur (düğüm açıklamaları ve dashboard UI)
-/understand --language en
+/thalix-graph --language en
 
 # Desteklenen diller: en (varsayılan), zh, zh-TW, ja, ko, ru
 ```
@@ -129,7 +129,7 @@ Alan görünümüne geçin ve kodunuzun gerçek iş süreçleriyle nasıl eşle�
 ### 3. Kontrol panelini keşfet
 
 ```bash
-/understand-dashboard
+/thalix-graph-dashboard
 ```
 
 Kod tabanın bir grafik olarak görselleştirilmiş, mimari katmana göre renklendirilmiş, aranabilir ve tıklanabilir interaktif bir web kontrol paneli açılır. Kodunu, ilişkilerini ve sade Türkçe açıklamasını görmek için herhangi bir düğüm seç.
@@ -138,52 +138,52 @@ Kod tabanın bir grafik olarak görselleştirilmiş, mimari katmana göre renkle
 
 ```bash
 # Kod tabanı hakkında her şeyi sor
-/understand-chat Ödeme akışı nasıl çalışır?
+/thalix-graph-chat Ödeme akışı nasıl çalışır?
 
 # Mevcut değişikliklerinin etkisini analiz et
-/understand-diff
+/thalix-graph-diff
 
 # Belirli bir dosya veya fonksiyona derinlemesine dal
-/understand-explain src/auth/login.ts
+/thalix-graph-explain src/auth/login.ts
 
 # Yeni ekip üyeleri için bir işe alıştırma rehberi oluştur
-/understand-onboard
+/thalix-graph-onboard
 
 # İş alanı bilgisini çıkar (alanlar, akışlar, adımlar)
-/understand-domain
+/thalix-graph-domain
 
 # Karpathy deseni LLM Wiki bilgi tabanını analiz et
-/understand-knowledge ~/path/to/wiki
+/thalix-graph-knowledge ~/path/to/wiki
 ```
 
 ---
 
 ## 🌐 Çoklu Platform Kurulumu
 
-Understand-Anything birden fazla AI kodlama platformunda çalışır.
+Thalix-Graph birden fazla AI kodlama platformunda çalışır.
 
 ### Claude Code (Yerli)
 
 ```bash
-/plugin marketplace add Lum1104/Understand-Anything
-/plugin install understand-anything
+/plugin marketplace add manateeit/Thalix-Graph
+/plugin install thalix-graph
 ```
 
 ### Tek satırlık kurulum (Codex / OpenCode / OpenClaw / Antigravity / Gemini CLI / Pi Agent / Vibe CLI / VS Code Copilot / Hermes / Cline / KIMI CLI)
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash
 # veya platformu doğrudan geçirerek soruyu atla:
-curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash -s codex
+curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash -s codex
 ```
 
 **Windows (PowerShell):**
 ```powershell
-iwr -useb https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.ps1 | iex
+iwr -useb https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.ps1 | iex
 ```
 
-Kurulum betiği depoyu `~/.understand-anything/repo` dizinine klonlar ve seçilen platform için uygun sembolik bağlantıları oluşturur. Sonrasında CLI/IDE'ni yeniden başlat.
+Kurulum betiği depoyu `~/.thalix-graph/repo` dizinine klonlar ve seçilen platform için uygun sembolik bağlantıları oluşturur. Sonrasında CLI/IDE'ni yeniden başlat.
 
 - Desteklenen `<platform>` değerleri: `gemini`, `codex`, `opencode`, `pi`, `openclaw`, `antigravity`, `vibe`, `vscode`, `hermes`, `cline`, `kimi`
 - Daha sonra güncelle: `./install.sh --update`
@@ -202,7 +202,7 @@ Tüm projelerde kullanmak için kişisel beceri olarak kurmak istersen yukarıda
 ### Copilot CLI
 
 ```bash
-copilot plugin install Lum1104/Understand-Anything:understand-anything-plugin
+copilot plugin install manateeit/Thalix-Graph:thalix-graph-plugin
 ```
 
 ### Platform Uyumluluğu
@@ -230,23 +230,23 @@ copilot plugin install Lum1104/Understand-Anything:understand-anything-plugin
 
 Graf yalnızca bir JSON dosyasıdır — **bir kez commit'leyin, ekip arkadaşlarınız pipeline'ı çalıştırmadan kullansın**. Yeni üye oryantasyonu, PR incelemeleri ve docs-as-code iş akışları için idealdir.
 
-> **Örnek:** [GoogleCloudPlatform/microservices-demo (fork)](https://github.com/Lum1104/microservices-demo) — commit'lenmiş grafı içeren Go / Java / Python / Node çok dilli referans projesi.
+> **Örnek:** [GoogleCloudPlatform/microservices-demo (fork)](https://github.com/manateeit/microservices-demo) — commit'lenmiş grafı içeren Go / Java / Python / Node çok dilli referans projesi.
 
-**Neyi commit'leyin:** `.understand-anything/` içindeki her şey, *ancak* `intermediate/` ve `diff-overlay.json` hariç (bunlar yerel geçici dosyalardır).
+**Neyi commit'leyin:** `.thalix-graph/` içindeki her şey, *ancak* `intermediate/` ve `diff-overlay.json` hariç (bunlar yerel geçici dosyalardır).
 
 ```gitignore
-.understand-anything/intermediate/
-.understand-anything/diff-overlay.json
+.thalix-graph/intermediate/
+.thalix-graph/diff-overlay.json
 ```
 
-**Güncel tutun:** `/understand --auto-update` etkinleştirin — bir post-commit kancası grafı artımlı olarak yamalar, böylece her commit eşleşen bir grafla birlikte gelir. Veya sürümden önce `/understand` komutunu elle yeniden çalıştırın.
+**Güncel tutun:** `/thalix-graph --auto-update` etkinleştirin — bir post-commit kancası grafı artımlı olarak yamalar, böylece her commit eşleşen bir grafla birlikte gelir. Veya sürümden önce `/thalix-graph` komutunu elle yeniden çalıştırın.
 
 **Büyük graflar (10 MB+):** **git-lfs** ile takip edin.
 
 ```bash
 git lfs install
-git lfs track ".understand-anything/*.json"
-git add .gitattributes .understand-anything/
+git lfs track ".thalix-graph/*.json"
+git add .gitattributes .thalix-graph/
 ```
 
 ---
@@ -255,7 +255,7 @@ git add .gitattributes .understand-anything/
 
 ### Çok-Ajan Hattı
 
-`/understand` komutu 5 özel ajan düzenler ve `/understand-domain` 6. ajanı ekler:
+`/thalix-graph` komutu 5 özel ajan düzenler ve `/thalix-graph-domain` 6. ajanı ekler:
 
 | Ajan | Rol |
 |-------|------|
@@ -264,8 +264,8 @@ git add .gitattributes .understand-anything/
 | `architecture-analyzer` | Mimari katmanları tanımla |
 | `tour-builder` | Rehberli öğrenme turları oluştur |
 | `graph-reviewer` | Grafik bütünlüğünü ve referans bütünlüğünü doğrula |
-| `domain-analyzer` | İş alanları, akışlar ve işlem adımlarını çıkar (`/understand-domain` tarafından kullanılır) |
-| `article-analyzer` | Wiki makalelerinden varlıkları, iddiaları ve örtük ilişkileri çıkar (`/understand-knowledge` tarafından kullanılır) |
+| `domain-analyzer` | İş alanları, akışlar ve işlem adımlarını çıkar (`/thalix-graph-domain` tarafından kullanılır) |
+| `article-analyzer` | Wiki makalelerinden varlıkları, iddiaları ve örtük ilişkileri çıkar (`/thalix-graph-knowledge` tarafından kullanılır) |
 
 Dosya analizörleri paralel çalışır (en fazla 3 eşzamanlı). Artımlı güncellemeleri destekler — yalnızca son çalıştırmadan bu yana değişen dosyaları yeniden analiz eder.
 
@@ -291,7 +291,7 @@ Katkılar memnuniyetle karşılanır! Başlamak için:
 
 1. Depoyu fork'la
 2. Bir özellik dalı oluştur (`git checkout -b feature/benim-ozellligim`)
-3. Testleri çalıştır (`pnpm --filter @understand-anything/core test`)
+3. Testleri çalıştır (`pnpm --filter @thalix-graph/core test`)
 4. Değişikliklerini commit et ve bir pull request aç
 
 Büyük değişiklikler için lütfen önce bir issue aç ki yaklaşımı tartışalım.
@@ -304,11 +304,11 @@ Büyük değişiklikler için lütfen önce bir issue aç ki yaklaşımı tartı
 
 ## Star Geçmişi
 
-<a href="https://www.star-history.com/?repos=Lum1104%2FUnderstand-Anything&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=manateeit%2FThalix-Graph&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&legend=top-left" />
-   <img alt="Star Geçmişi Grafiği" src="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&legend=top-left" />
+   <img alt="Star Geçmişi Grafiği" src="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&legend=top-left" />
  </picture>
 </a>
 
@@ -317,5 +317,5 @@ Büyük değişiklikler için lütfen önce bir issue aç ki yaklaşımı tartı
 </p>
 
 <p align="center">
-  MIT Lisansı &copy; <a href="https://github.com/Lum1104">Lum1104</a>
+  MIT Lisansı &copy; <a href="https://github.com/manateeit">manateeit</a>
 </p>

@@ -1,6 +1,6 @@
 # Business Domain Knowledge Extraction — Design Spec
 
-**Issue:** [#61](https://github.com/Lum1104/Understand-Anything/issues/61)
+**Issue:** [#61](https://github.com/manateeit/Thalix-Graph/issues/61)
 **Date:** 2026-04-01
 
 ## Problem
@@ -9,14 +9,14 @@ The current knowledge graph shows file-level dependency relationships, but this 
 
 ## Solution Overview
 
-A new `/understand-domain` skill that extracts business domain knowledge and renders it as a horizontal flow graph in the dashboard. Two viewing modes: a high-level **Domain view** (default when available) and the existing **Structural view**, with a toggle to switch between them.
+A new `/thalix-graph-domain` skill that extracts business domain knowledge and renders it as a horizontal flow graph in the dashboard. Two viewing modes: a high-level **Domain view** (default when available) and the existing **Structural view**, with a toggle to switch between them.
 
 ## Architecture: Separate File, Shared Schema (Approach C)
 
 Domain data lives in a **separate file** (`domain-graph.json`) using the **same `KnowledgeGraph` type system** — extended with new node/edge types. The dashboard detects both files and offers a view toggle. Domain nodes can reference structural nodes by ID for drill-down.
 
 **Why separate files:**
-- `/understand-domain` works standalone (lightweight) or alongside full graph
+- `/thalix-graph-domain` works standalone (lightweight) or alongside full graph
 - Shared schema means search, validation, and filtering work for both
 - No risk of polluting the structural graph
 - Each file is independently valid
@@ -99,7 +99,7 @@ Domain data lives in a **separate file** (`domain-graph.json`) using the **same 
 
 ### File Output
 
-Saved to `.understand-anything/domain-graph.json` — same `KnowledgeGraph` shape, valid on its own.
+Saved to `.thalix-graph/domain-graph.json` — same `KnowledgeGraph` shape, valid on its own.
 
 ## Section 2: Analysis Pipeline
 
@@ -116,7 +116,7 @@ File tree scan
     → Build domain-graph.json
 ```
 
-Token cost: ~10-20% of a full `/understand` scan.
+Token cost: ~10-20% of a full `/thalix-graph` scan.
 
 **Path 2: Derive from existing graph**
 
@@ -130,7 +130,7 @@ Load knowledge-graph.json
 
 Very cheap — no file reading needed, LLM reasons over existing summaries and call edges.
 
-**Path Selection:** `/understand-domain` checks if `.understand-anything/knowledge-graph.json` exists. If yes → Path 2. If no → Path 1.
+**Path Selection:** `/thalix-graph-domain` checks if `.thalix-graph/knowledge-graph.json` exists. If yes → Path 2. If no → Path 1.
 
 ### Agent Structure
 
@@ -138,9 +138,9 @@ One new agent: **`domain-analyzer`** (opus model). Handles both paths. For large
 
 ## Section 3: Preprocessing Script & Skill Integration
 
-### Script: `understand-anything-plugin/skills/understand-domain/extract-domain-context.py`
+### Script: `thalix-graph-plugin/skills/thalix-graph-domain/extract-domain-context.py`
 
-Bundled with the skill (not in `scripts/` which is for development tooling). Runs before the LLM agent. Outputs `.understand-anything/intermediate/domain-context.json`:
+Bundled with the skill (not in `scripts/` which is for development tooling). Runs before the LLM agent. Outputs `.thalix-graph/intermediate/domain-context.json`:
 
 ```json
 {
@@ -174,15 +174,15 @@ Python script (no heavy dependencies — uses `ast` for Python, regex for other 
 
 ### Skill Integration
 
-The `/understand-domain` skill markdown:
+The `/thalix-graph-domain` skill markdown:
 
-1. Runs `understand-anything-plugin/skills/understand-domain/extract-domain-context.py`
+1. Runs `thalix-graph-plugin/skills/thalix-graph-domain/extract-domain-context.py`
 2. Checks for existing `knowledge-graph.json`
 3. If exists → passes both `domain-context.json` + graph data to domain-analyzer agent
 4. If not → passes only `domain-context.json`
 5. Agent outputs `domain-graph.json`
 6. Cleans up intermediate files
-7. Auto-triggers `/understand-dashboard`
+7. Auto-triggers `/thalix-graph-dashboard`
 
 ## Section 4: Dashboard — Domain View
 
@@ -250,23 +250,23 @@ When a step has an `implements` edge referencing a structural node ID:
 
 ## Section 5: Skill Definition
 
-### `/understand-domain` Skill
+### `/thalix-graph-domain` Skill
 
-- **File:** `skills/understand-domain.md`
+- **File:** `skills/thalix-graph-domain.md`
 - **Arguments:** Optional `--full` flag to force Path 1 (rescan even if graph exists)
 
 ### Execution Flow
 
 ```
 1. Run scripts/extract-domain-context.mjs
-2. Check for .understand-anything/knowledge-graph.json
+2. Check for .thalix-graph/knowledge-graph.json
    ├── Exists → Path 2: load graph + domain-context.json
    └── Missing → Path 1: domain-context.json only
 3. Invoke domain-analyzer agent (opus)
 4. Validate output against schema
-5. Save .understand-anything/domain-graph.json
+5. Save .thalix-graph/domain-graph.json
 6. Clean up intermediate/domain-context.json
-7. Auto-trigger /understand-dashboard
+7. Auto-trigger /thalix-graph-dashboard
 ```
 
 ### Domain Analyzer Agent
@@ -283,9 +283,9 @@ When a step has an `implements` edge referencing a structural node ID:
 | `packages/core/src/types.ts` | Add 3 node types, 4 edge types, `domainMeta` optional field |
 | `packages/core/src/schema.ts` | Extend Zod schemas + aliases for new types |
 | `packages/core/src/persistence/` | Add `loadDomainGraph()` / `saveDomainGraph()` |
-| `understand-anything-plugin/skills/understand-domain/extract-domain-context.py` | New preprocessing script (bundled with skill) |
+| `thalix-graph-plugin/skills/thalix-graph-domain/extract-domain-context.py` | New preprocessing script (bundled with skill) |
 | `agents/domain-analyzer.md` | New agent definition |
-| `skills/understand-domain.md` | New skill definition |
+| `skills/thalix-graph-domain.md` | New skill definition |
 | `packages/dashboard/src/store.ts` | Add `domainGraph`, `viewMode` state |
 | `packages/dashboard/src/components/` | New: `DomainGraphView.tsx`, `DomainClusterNode.tsx`, `FlowTraceNode.tsx`, `StepNode.tsx` |
 | `packages/dashboard/src/components/` | Modify: `App.tsx` (view toggle), `NodeInfo.tsx` (domain sidebar), `FilterPanel.tsx` (domain filters) |
@@ -309,7 +309,7 @@ When a step has an `implements` edge referencing a structural node ID:
 - **Steps with broken ordering:** Re-number sequentially by array position if `weight` values missing/duplicate
 - **Orphan steps:** Steps not connected to any flow → attach to synthetic "Uncategorized" flow
 - **Duplicate domains:** Merge by name similarity (fuzzy match), combine flows
-- **Empty domain graph:** Error banner in dashboard: "Domain extraction failed — try running `/understand` first for richer context, then `/understand-domain`"
+- **Empty domain graph:** Error banner in dashboard: "Domain extraction failed — try running `/thalix-graph` first for richer context, then `/thalix-graph-domain`"
 
 ### Dashboard Resilience
 

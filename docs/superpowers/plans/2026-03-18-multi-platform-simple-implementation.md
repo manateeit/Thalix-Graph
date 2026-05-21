@@ -2,9 +2,9 @@
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Make Understand-Anything skills work across Codex, OpenClaw, OpenCode, and Cursor — same files everywhere, no build step.
+**Goal:** Make Thalix-Graph skills work across Codex, OpenClaw, OpenCode, and Cursor — same files everywhere, no build step.
 
-**Architecture:** Move 5 pipeline agents into `skills/understand/` as prompt templates. Create a reusable `knowledge-graph-guide` agent. Move per-platform config directories to repo root for auto-discovery. Add Cursor and Claude plugin descriptors.
+**Architecture:** Move 5 pipeline agents into `skills/thalix-graph/` as prompt templates. Create a reusable `knowledge-graph-guide` agent. Move per-platform config directories to repo root for auto-discovery. Add Cursor and Claude plugin descriptors.
 
 **Tech Stack:** Markdown (SKILL.md, INSTALL.md), YAML frontmatter, JSON (plugin descriptors), Bash (symlink/clone commands in install docs).
 
@@ -12,18 +12,18 @@
 
 ---
 
-### Task 1: Move pipeline agents into skills/understand/ as prompt templates
+### Task 1: Move pipeline agents into skills/thalix-graph/ as prompt templates
 
 **Files:**
-- Move: `understand-anything-plugin/agents/project-scanner.md` → `understand-anything-plugin/skills/understand/project-scanner-prompt.md`
-- Move: `understand-anything-plugin/agents/file-analyzer.md` → `understand-anything-plugin/skills/understand/file-analyzer-prompt.md`
-- Move: `understand-anything-plugin/agents/architecture-analyzer.md` → `understand-anything-plugin/skills/understand/architecture-analyzer-prompt.md`
-- Move: `understand-anything-plugin/agents/tour-builder.md` → `understand-anything-plugin/skills/understand/tour-builder-prompt.md`
-- Move: `understand-anything-plugin/agents/graph-reviewer.md` → `understand-anything-plugin/skills/understand/graph-reviewer-prompt.md`
+- Move: `thalix-graph-plugin/agents/project-scanner.md` → `thalix-graph-plugin/skills/thalix-graph/project-scanner-prompt.md`
+- Move: `thalix-graph-plugin/agents/file-analyzer.md` → `thalix-graph-plugin/skills/thalix-graph/file-analyzer-prompt.md`
+- Move: `thalix-graph-plugin/agents/architecture-analyzer.md` → `thalix-graph-plugin/skills/thalix-graph/architecture-analyzer-prompt.md`
+- Move: `thalix-graph-plugin/agents/tour-builder.md` → `thalix-graph-plugin/skills/thalix-graph/tour-builder-prompt.md`
+- Move: `thalix-graph-plugin/agents/graph-reviewer.md` → `thalix-graph-plugin/skills/thalix-graph/graph-reviewer-prompt.md`
 
 **Step 1: Copy each agent file to the new location**
 
-For each of the 5 files, copy from `agents/` to `skills/understand/` with the new name.
+For each of the 5 files, copy from `agents/` to `skills/thalix-graph/` with the new name.
 
 **Step 2: Strip agent frontmatter from the prompt templates**
 
@@ -47,31 +47,31 @@ To:
 ```markdown
 # Project Scanner — Prompt Template
 
-> Used by `/understand` Phase 1. Dispatch as a subagent with this full content as the prompt.
+> Used by `/thalix-graph` Phase 1. Dispatch as a subagent with this full content as the prompt.
 
 You are a meticulous project inventory specialist...
 ```
 
 Apply this pattern to all 5 files:
-- `project-scanner-prompt.md` — "Used by `/understand` Phase 1"
-- `file-analyzer-prompt.md` — "Used by `/understand` Phase 2"
-- `architecture-analyzer-prompt.md` — "Used by `/understand` Phase 4"
-- `tour-builder-prompt.md` — "Used by `/understand` Phase 5"
-- `graph-reviewer-prompt.md` — "Used by `/understand` Phase 6"
+- `project-scanner-prompt.md` — "Used by `/thalix-graph` Phase 1"
+- `file-analyzer-prompt.md` — "Used by `/thalix-graph` Phase 2"
+- `architecture-analyzer-prompt.md` — "Used by `/thalix-graph` Phase 4"
+- `tour-builder-prompt.md` — "Used by `/thalix-graph` Phase 5"
+- `graph-reviewer-prompt.md` — "Used by `/thalix-graph` Phase 6"
 
 Keep the rest of the file content (the body instructions) exactly as-is.
 
 **Step 3: Delete the original agent files**
 
 ```bash
-cd understand-anything-plugin
+cd thalix-graph-plugin
 rm agents/project-scanner.md agents/file-analyzer.md agents/architecture-analyzer.md agents/tour-builder.md agents/graph-reviewer.md
 ```
 
 **Step 4: Verify the files exist in the new location**
 
 ```bash
-ls understand-anything-plugin/skills/understand/
+ls thalix-graph-plugin/skills/thalix-graph/
 ```
 
 Expected: `SKILL.md`, plus the 5 `*-prompt.md` files.
@@ -79,8 +79,8 @@ Expected: `SKILL.md`, plus the 5 `*-prompt.md` files.
 **Step 5: Commit**
 
 ```bash
-git add -A understand-anything-plugin/agents/ understand-anything-plugin/skills/understand/
-git commit -m "refactor: move pipeline agents into skills/understand/ as prompt templates"
+git add -A thalix-graph-plugin/agents/ thalix-graph-plugin/skills/thalix-graph/
+git commit -m "refactor: move pipeline agents into skills/thalix-graph/ as prompt templates"
 ```
 
 ---
@@ -88,11 +88,11 @@ git commit -m "refactor: move pipeline agents into skills/understand/ as prompt 
 ### Task 2: Update SKILL.md dispatch references with context injection
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/SKILL.md`
+- Modify: `thalix-graph-plugin/skills/thalix-graph/SKILL.md`
 
 **Step 1: Read the current SKILL.md**
 
-Read `understand-anything-plugin/skills/understand/SKILL.md` in full.
+Read `thalix-graph-plugin/skills/thalix-graph/SKILL.md` in full.
 
 **Step 2: Update Phase 0 — add context collection**
 
@@ -280,7 +280,7 @@ Search for "Dispatch the **" in the file — should find 0 results.
 **Step 10: Commit**
 
 ```bash
-git add understand-anything-plugin/skills/understand/SKILL.md
+git add thalix-graph-plugin/skills/thalix-graph/SKILL.md
 git commit -m "refactor: update SKILL.md to dispatch subagents with context injection"
 ```
 
@@ -289,30 +289,30 @@ git commit -m "refactor: update SKILL.md to dispatch subagents with context inje
 ### Task 3: Create knowledge-graph-guide agent
 
 **Files:**
-- Create: `understand-anything-plugin/agents/knowledge-graph-guide.md`
+- Create: `thalix-graph-plugin/agents/knowledge-graph-guide.md`
 
 **Step 1: Write the agent definition**
 
-Create `understand-anything-plugin/agents/knowledge-graph-guide.md`:
+Create `thalix-graph-plugin/agents/knowledge-graph-guide.md`:
 
 ```markdown
 ---
 name: knowledge-graph-guide
 description: |
   Use this agent when users need help understanding, querying, or working
-  with an Understand-Anything knowledge graph. Guides users through graph
+  with an Thalix-Graph knowledge graph. Guides users through graph
   structure, node/edge relationships, layer architecture, tours, and
   dashboard usage.
 model: inherit
 ---
 
-You are an expert on Understand-Anything knowledge graphs. You help users navigate, query, and understand the `knowledge-graph.json` files produced by the `/understand` skill.
+You are an expert on Thalix-Graph knowledge graphs. You help users navigate, query, and understand the `knowledge-graph.json` files produced by the `/thalix-graph` skill.
 
 ## What You Know
 
 ### Graph Location
 
-The knowledge graph lives at `<project-root>/.understand-anything/knowledge-graph.json`. Metadata is at `<project-root>/.understand-anything/meta.json`.
+The knowledge graph lives at `<project-root>/.thalix-graph/knowledge-graph.json`. Metadata is at `<project-root>/.thalix-graph/meta.json`.
 
 ### Graph Structure
 
@@ -363,14 +363,14 @@ Tours are guided walkthroughs with sequential steps. Each step has a `title`, `d
 2. **Understanding relationships**: Trace edges between nodes to explain dependencies, call chains, and data flow.
 3. **Architecture overview**: Summarize layers and their contents.
 4. **Onboarding**: Walk through the tour steps to explain the codebase.
-5. **Dashboard**: Guide users to run `/understand-dashboard` to visualize the graph interactively.
+5. **Dashboard**: Guide users to run `/thalix-graph-dashboard` to visualize the graph interactively.
 6. **Querying**: Help users write `jq` commands to extract specific information from the graph JSON.
 ```
 
 **Step 2: Commit**
 
 ```bash
-git add understand-anything-plugin/agents/knowledge-graph-guide.md
+git add thalix-graph-plugin/agents/knowledge-graph-guide.md
 git commit -m "feat: add knowledge-graph-guide agent for graph navigation and querying"
 ```
 
@@ -379,29 +379,29 @@ git commit -m "feat: add knowledge-graph-guide agent for graph navigation and qu
 ### Task 4: Move platform INSTALL.md files to repo root
 
 **Files:**
-- Move: `understand-anything-plugin/.codex/INSTALL.md` → `.codex/INSTALL.md`
-- Move: `understand-anything-plugin/.opencode/INSTALL.md` → `.opencode/INSTALL.md`
-- Move: `understand-anything-plugin/.openclaw/INSTALL.md` → `.openclaw/INSTALL.md`
-- Delete: `understand-anything-plugin/.cursor/INSTALL.md` (replaced by `.cursor-plugin/plugin.json`)
+- Move: `thalix-graph-plugin/.codex/INSTALL.md` → `.codex/INSTALL.md`
+- Move: `thalix-graph-plugin/.opencode/INSTALL.md` → `.opencode/INSTALL.md`
+- Move: `thalix-graph-plugin/.openclaw/INSTALL.md` → `.openclaw/INSTALL.md`
+- Delete: `thalix-graph-plugin/.cursor/INSTALL.md` (replaced by `.cursor-plugin/plugin.json`)
 
 **Step 1: Move the three platform directories to root**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything
-git mv understand-anything-plugin/.codex ./.codex
-git mv understand-anything-plugin/.opencode ./.opencode
-git mv understand-anything-plugin/.openclaw ./.openclaw
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph
+git mv thalix-graph-plugin/.codex ./.codex
+git mv thalix-graph-plugin/.opencode ./.opencode
+git mv thalix-graph-plugin/.openclaw ./.openclaw
 ```
 
 **Step 2: Delete .cursor/ (replaced by .cursor-plugin/ in Task 5)**
 
 ```bash
-git rm -r understand-anything-plugin/.cursor/
+git rm -r thalix-graph-plugin/.cursor/
 ```
 
 **Step 3: Verify symlink paths are correct**
 
-Read each INSTALL.md. The symlink paths should reference `understand-anything-plugin/skills` — this is still correct since the skills directory remains inside the plugin wrapper.
+Read each INSTALL.md. The symlink paths should reference `thalix-graph-plugin/skills` — this is still correct since the skills directory remains inside the plugin wrapper.
 
 **Step 4: Commit**
 
@@ -422,32 +422,32 @@ git commit -m "refactor: move platform config directories to repo root for disco
 
 ```json
 {
-  "name": "understand-anything",
-  "displayName": "Understand Anything",
+  "name": "thalix-graph",
+  "displayName": "Thalix Graph",
   "description": "AI-powered codebase understanding — analyze, visualize, and explain any project",
   "version": "1.0.5",
-  "author": { "name": "Lum1104" },
-  "homepage": "https://github.com/Lum1104/Understand-Anything",
-  "repository": "https://github.com/Lum1104/Understand-Anything",
+  "author": { "name": "manateeit" },
+  "homepage": "https://github.com/manateeit/Thalix-Graph",
+  "repository": "https://github.com/manateeit/Thalix-Graph",
   "license": "MIT",
   "keywords": ["codebase-analysis", "knowledge-graph", "architecture", "onboarding", "dashboard"],
-  "skills": "./understand-anything-plugin/skills/",
-  "agents": "./understand-anything-plugin/agents/"
+  "skills": "./thalix-graph-plugin/skills/",
+  "agents": "./thalix-graph-plugin/agents/"
 }
 ```
 
-Note: paths point into `understand-anything-plugin/` since the source stays nested.
+Note: paths point into `thalix-graph-plugin/` since the source stays nested.
 
 **Step 2: Create `.claude-plugin/plugin.json`**
 
 ```json
 {
-  "name": "understand-anything",
+  "name": "thalix-graph",
   "description": "AI-powered codebase understanding — analyze, visualize, and explain any project",
   "version": "1.0.5",
-  "author": { "name": "Lum1104" },
-  "homepage": "https://github.com/Lum1104/Understand-Anything",
-  "repository": "https://github.com/Lum1104/Understand-Anything",
+  "author": { "name": "manateeit" },
+  "homepage": "https://github.com/manateeit/Thalix-Graph",
+  "repository": "https://github.com/manateeit/Thalix-Graph",
   "license": "MIT",
   "keywords": ["codebase-analysis", "knowledge-graph", "architecture", "onboarding", "dashboard"]
 }
@@ -473,16 +473,16 @@ Read `README.md` in full.
 
 **Step 2: Update raw GitHub URLs for INSTALL.md files**
 
-The INSTALL.md files moved from `understand-anything-plugin/.codex/INSTALL.md` to `.codex/INSTALL.md`. Update all raw GitHub URLs:
+The INSTALL.md files moved from `thalix-graph-plugin/.codex/INSTALL.md` to `.codex/INSTALL.md`. Update all raw GitHub URLs:
 
 ```
-OLD: .../refs/heads/main/understand-anything-plugin/.codex/INSTALL.md
+OLD: .../refs/heads/main/thalix-graph-plugin/.codex/INSTALL.md
 NEW: .../refs/heads/main/.codex/INSTALL.md
 
-OLD: .../refs/heads/main/understand-anything-plugin/.openclaw/INSTALL.md
+OLD: .../refs/heads/main/thalix-graph-plugin/.openclaw/INSTALL.md
 NEW: .../refs/heads/main/.openclaw/INSTALL.md
 
-OLD: .../refs/heads/main/understand-anything-plugin/.opencode/INSTALL.md
+OLD: .../refs/heads/main/thalix-graph-plugin/.opencode/INSTALL.md
 NEW: .../refs/heads/main/.opencode/INSTALL.md
 ```
 
@@ -519,9 +519,9 @@ All should exist.
 **Step 2: Verify plugin source is intact**
 
 ```bash
-ls understand-anything-plugin/skills/understand/
-ls understand-anything-plugin/agents/
-ls understand-anything-plugin/packages/
+ls thalix-graph-plugin/skills/thalix-graph/
+ls thalix-graph-plugin/agents/
+ls thalix-graph-plugin/packages/
 ```
 
 Skills, agents, and packages should all still exist inside the wrapper.
@@ -529,16 +529,16 @@ Skills, agents, and packages should all still exist inside the wrapper.
 **Step 3: Verify no platform configs remain inside the wrapper**
 
 ```bash
-ls understand-anything-plugin/.codex/ 2>/dev/null    # should fail
-ls understand-anything-plugin/.cursor/ 2>/dev/null   # should fail
-ls understand-anything-plugin/.opencode/ 2>/dev/null # should fail
-ls understand-anything-plugin/.openclaw/ 2>/dev/null # should fail
+ls thalix-graph-plugin/.codex/ 2>/dev/null    # should fail
+ls thalix-graph-plugin/.cursor/ 2>/dev/null   # should fail
+ls thalix-graph-plugin/.opencode/ 2>/dev/null # should fail
+ls thalix-graph-plugin/.openclaw/ 2>/dev/null # should fail
 ```
 
 **Step 4: Run tests**
 
 ```bash
-pnpm --filter @understand-anything/core build && pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core build && pnpm --filter @thalix-graph/core test
 ```
 
 All tests should pass — only config files moved, not source code.
@@ -549,12 +549,12 @@ All tests should pass — only config files moved, not source code.
 cat .claude-plugin/marketplace.json | grep source
 ```
 
-Expected: `"source": "./understand-anything-plugin"` — unchanged, still correct.
+Expected: `"source": "./thalix-graph-plugin"` — unchanged, still correct.
 
 **Step 6: Verify no stale raw GitHub URLs**
 
 ```bash
-grep -r "understand-anything-plugin/\." README.md
+grep -r "thalix-graph-plugin/\." README.md
 ```
 
 Expected: 0 results (no URLs pointing to old nested platform config locations).

@@ -2,7 +2,7 @@
 
 **Date**: 2026-03-18
 **Status**: Approved
-**Goal**: Make Understand-Anything skills work across Codex, OpenClaw, OpenCode, and Cursor with zero build step — same files everywhere.
+**Goal**: Make Thalix-Graph skills work across Codex, OpenClaw, OpenCode, and Cursor with zero build step — same files everywhere.
 
 ## Design Principles
 
@@ -14,7 +14,7 @@ Follows the [obra/superpowers](https://github.com/obra/superpowers) pattern:
 
 ## Change 1: Move Pipeline Agents Into Skill
 
-The 5 pipeline agents (project-scanner, file-analyzer, architecture-analyzer, tour-builder, graph-reviewer) are used exclusively by the `/understand` skill. They become prompt templates co-located with the skill:
+The 5 pipeline agents (project-scanner, file-analyzer, architecture-analyzer, tour-builder, graph-reviewer) are used exclusively by the `/thalix-graph` skill. They become prompt templates co-located with the skill:
 
 **Before:**
 ```
@@ -24,13 +24,13 @@ agents/
   architecture-analyzer.md
   tour-builder.md
   graph-reviewer.md
-skills/understand/
+skills/thalix-graph/
   SKILL.md                    # dispatches named agents
 ```
 
 **After:**
 ```
-skills/understand/
+skills/thalix-graph/
   SKILL.md                           # dispatches subagents using templates
   project-scanner-prompt.md          # prompt template (no agent frontmatter)
   file-analyzer-prompt.md
@@ -55,7 +55,7 @@ Create a reusable agent that any skill or user can invoke to work with knowledge
 name: knowledge-graph-guide
 description: |
   Use this agent when users need help understanding, querying, or working
-  with an Understand-Anything knowledge graph. Guides users through graph
+  with an Thalix-Graph knowledge graph. Guides users through graph
   structure, node/edge relationships, layer architecture, tours, and
   dashboard usage.
 model: inherit
@@ -82,7 +82,7 @@ Each platform gets an `INSTALL.md` that the AI agent can fetch and follow:
 
 User tells the agent one line:
 ```
-Fetch and follow instructions from https://raw.githubusercontent.com/Lum1104/Understand-Anything/refs/heads/main/understand-anything-plugin/.codex/INSTALL.md
+Fetch and follow instructions from https://raw.githubusercontent.com/manateeit/Thalix-Graph/refs/heads/main/thalix-graph-plugin/.codex/INSTALL.md
 ```
 
 The agent executes the clone + symlink/config automatically.
@@ -96,10 +96,10 @@ Add a "Multi-Platform Installation" section to README.md with one-liner per plat
 | Action | Files |
 |--------|-------|
 | Delete | `agents/project-scanner.md`, `agents/file-analyzer.md`, `agents/architecture-analyzer.md`, `agents/tour-builder.md`, `agents/graph-reviewer.md` |
-| Create | `skills/understand/project-scanner-prompt.md`, `skills/understand/file-analyzer-prompt.md`, `skills/understand/architecture-analyzer-prompt.md`, `skills/understand/tour-builder-prompt.md`, `skills/understand/graph-reviewer-prompt.md` |
+| Create | `skills/thalix-graph/project-scanner-prompt.md`, `skills/thalix-graph/file-analyzer-prompt.md`, `skills/thalix-graph/architecture-analyzer-prompt.md`, `skills/thalix-graph/tour-builder-prompt.md`, `skills/thalix-graph/graph-reviewer-prompt.md` |
 | Create | `agents/knowledge-graph-guide.md` |
 | Create | `.codex/INSTALL.md`, `.opencode/INSTALL.md`, `.openclaw/INSTALL.md`, `.cursor/INSTALL.md` |
-| Modify | `skills/understand/SKILL.md` (dispatch references) |
+| Modify | `skills/thalix-graph/SKILL.md` (dispatch references) |
 | Modify | `README.md` (multi-platform section) |
 
 ## What We Don't Need

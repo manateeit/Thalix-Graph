@@ -1,4 +1,4 @@
-<h1 align="center">Understand Anything</h1>
+<h1 align="center">Thalix Graph</h1>
 <p align="center">
   <strong>将任意代码库、知识库或文档转化为可探索、可搜索、可对话的交互式知识图谱</strong>
   <br />
@@ -11,19 +11,19 @@
 
 <p align="center">
   <a href="#-快速开始"><img src="https://img.shields.io/badge/快速开始-blue" alt="Quick Start" /></a>
-  <a href="https://github.com/Lum1104/Understand-Anything/blob/main/LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-yellow" alt="License: MIT" /></a>
+  <a href="https://github.com/manateeit/Thalix-Graph/blob/main/LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-yellow" alt="License: MIT" /></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/Claude_Code-8A2BE2" alt="Claude Code" /></a>
   <a href="#codex"><img src="https://img.shields.io/badge/Codex-000000" alt="Codex" /></a>
   <a href="#vs-code--github-copilot"><img src="https://img.shields.io/badge/Copilot-24292e" alt="Copilot" /></a>
   <a href="#copilot-cli"><img src="https://img.shields.io/badge/Copilot_CLI-24292e" alt="Copilot CLI" /></a>
   <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini_CLI-4285F4" alt="Gemini CLI" /></a>
   <a href="#opencode"><img src="https://img.shields.io/badge/OpenCode-38bdf8" alt="OpenCode" /></a>
-  <a href="https://understand-anything.com"><img src="https://img.shields.io/badge/项目主页-d4a574" alt="Homepage" /></a>
-  <a href="https://understand-anything.com/demo/"><img src="https://img.shields.io/badge/在线演示-00c853" alt="Live Demo" /></a>
+  <a href="https://thalix-graph.com"><img src="https://img.shields.io/badge/项目主页-d4a574" alt="Homepage" /></a>
+  <a href="https://thalix-graph.com/demo/"><img src="https://img.shields.io/badge/在线演示-00c853" alt="Live Demo" /></a>
 </p>
 
 <p align="center">
-  <img src="../assets/hero.png" alt="Understand Anything — 将任何代码库转换为交互式知识图谱" width="800" />
+  <img src="../assets/hero.png" alt="Thalix Graph — 将任何代码库转换为交互式知识图谱" width="800" />
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 
 **当你刚加入一个新团队，面对 20 万行代码，你从哪里开始？**
 
-Understand Anything 是一个 [Claude Code Plugin](https://code.claude.com/docs/en/plugins-reference#plugins-reference)，通过多智能体（multi-agent）架构分析你的项目，构建包含文件、函数、类以及依赖关系的知识图谱，并提供一个可视化交互界面，帮助你理解整个系统。不再”盲读代码”，而是从全局视角理解系统结构。
+Thalix Graph 是一个 [Claude Code Plugin](https://code.claude.com/docs/en/plugins-reference#plugins-reference)，通过多智能体（multi-agent）架构分析你的项目，构建包含文件、函数、类以及依赖关系的知识图谱，并提供一个可视化交互界面，帮助你理解整个系统。不再”盲读代码”，而是从全局视角理解系统结构。
 
 > **目标不是用代码库的复杂程度来惊艳你 —— 而是默默告诉你每一块是怎么拼在一起的。**
 
@@ -45,7 +45,7 @@ Understand Anything 是一个 [Claude Code Plugin](https://code.claude.com/docs/
 ## ✨ 核心功能
 
 > [!NOTE]
-> **想直接体验？** 在我们的[主页](https://understand-anything.com/)试试[在线演示](https://understand-anything.com/demo/) — 一个可以平移、缩放、搜索和探索的全交互式仪表盘。
+> **想直接体验？** 在我们的[主页](https://thalix-graph.com/)试试[在线演示](https://thalix-graph.com/demo/) — 一个可以平移、缩放、搜索和探索的全交互式仪表盘。
 
 ### 探索代码结构图
 
@@ -57,7 +57,7 @@ Understand Anything 是一个 [Claude Code Plugin](https://code.claude.com/docs/
 
 ### 分析知识库
 
-将 `/understand-knowledge` 指向一个 [Karpathy 模式的 LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)，即可获得带有社区聚类的力导向知识图谱。确定性解析器从 `index.md` 中提取 wikilinks 和分类，然后 LLM 代理发现隐式关系、提取实体并挖掘论断——将你的 wiki 转化为可导航的互联思想图谱。
+将 `/thalix-graph-knowledge` 指向一个 [Karpathy 模式的 LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)，即可获得带有社区聚类的力导向知识图谱。确定性解析器从 `index.md` 中提取 wikilinks 和分类，然后 LLM 代理发现隐式关系、提取实体并挖掘论断——将你的 wiki 转化为可导航的互联思想图谱。
 
 <table>
   <tr>
@@ -99,23 +99,23 @@ Understand Anything 是一个 [Claude Code Plugin](https://code.claude.com/docs/
 ### 1. 安装插件
 
 ```bash
-/plugin marketplace add Lum1104/Understand-Anything
-/plugin install understand-anything
+/plugin marketplace add manateeit/Thalix-Graph
+/plugin install thalix-graph
 ```
 
 ### 2. 分析你的代码库
 
 ```bash
-/understand
+/thalix-graph
 ```
 
-多智能体（multi-agent）架构会：扫描你的项目，提取函数 / 类 / 依赖，构建知识图谱保存至`.understand-anything/knowledge-graph.json`.
+多智能体（multi-agent）架构会：扫描你的项目，提取函数 / 类 / 依赖，构建知识图谱保存至`.thalix-graph/knowledge-graph.json`.
 
 **本地化输出：** 使用 `--language` 参数生成中文内容：
 
 ```bash
 # 生成中文内容（知识图节点描述和 Dashboard UI）
-/understand --language zh
+/thalix-graph --language zh
 
 # 支持的语言：en（默认）、zh、zh-TW、ja、ko、ru
 ```
@@ -128,7 +128,7 @@ Understand Anything 是一个 [Claude Code Plugin](https://code.claude.com/docs/
 ### 3. 打开数据看板
 
 ```bash
-/understand-dashboard
+/thalix-graph-dashboard
 ```
 
 打开交互式网页数据看板，您的代码库将以图表形式呈现 — 按架构层级进行颜色编码，支持搜索和点击。选择任意节点即可查看其代码、关系以及简明易懂的解释。
@@ -137,52 +137,52 @@ Understand Anything 是一个 [Claude Code Plugin](https://code.claude.com/docs/
 
 ```bash
 # 询问任意代码库的问题
-/understand-chat How does the payment flow work?
+/thalix-graph-chat How does the payment flow work?
 
 # 分析当前修改的影响
-/understand-diff
+/thalix-graph-diff
 
 # 深入理解某个文件
-/understand-explain src/auth/login.ts
+/thalix-graph-explain src/auth/login.ts
 
 # 为新团队成员生成指南
-/understand-onboard
+/thalix-graph-onboard
 
 # 提取业务领域知识（领域、流程、步骤）
-/understand-domain
+/thalix-graph-domain
 
 # 分析 Karpathy 模式的 LLM Wiki 知识库
-/understand-knowledge ~/path/to/wiki
+/thalix-graph-knowledge ~/path/to/wiki
 ```
 
 ---
 
 ## 🌐 多平台支持
 
-Understand-Anything 可在多个 AI 编码平台上运行。
+Thalix-Graph 可在多个 AI 编码平台上运行。
 
 ### Claude Code（原生）
 
 ```bash
-/plugin marketplace add Lum1104/Understand-Anything
-/plugin install understand-anything
+/plugin marketplace add manateeit/Thalix-Graph
+/plugin install thalix-graph
 ```
 
 ### 一行命令安装（Codex / OpenCode / OpenClaw / Antigravity / Gemini CLI / Pi Agent / Vibe CLI / VS Code Copilot / Hermes / Cline / KIMI CLI）
 
 **macOS / Linux：**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash
 # 也可以直接传入平台名跳过交互提示：
-curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash -s codex
+curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash -s codex
 ```
 
 **Windows（PowerShell）：**
 ```powershell
-iwr -useb https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.ps1 | iex
+iwr -useb https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.ps1 | iex
 ```
 
-安装脚本会将仓库克隆到 `~/.understand-anything/repo`，并为所选平台创建相应的符号链接。安装完成后请重启 CLI 或 IDE。
+安装脚本会将仓库克隆到 `~/.thalix-graph/repo`，并为所选平台创建相应的符号链接。安装完成后请重启 CLI 或 IDE。
 
 - 支持的 `<platform>` 取值：`gemini`、`codex`、`opencode`、`pi`、`openclaw`、`antigravity`、`vibe`、`vscode`、`hermes`、`cline`、`kimi`
 - 后续更新：`./install.sh --update`
@@ -201,7 +201,7 @@ iwr -useb https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/ins
 ### Copilot CLI
 
 ```bash
-copilot plugin install Lum1104/Understand-Anything:understand-anything-plugin
+copilot plugin install manateeit/Thalix-Graph:thalix-graph-plugin
 ```
 
 ### 多平台兼容
@@ -229,23 +229,23 @@ copilot plugin install Lum1104/Understand-Anything:understand-anything-plugin
 
 图谱就是一份 JSON 文件——**提交一次，团队成员就可以跳过整条流水线**。适合新人上手、PR 评审和 docs-as-code 工作流。
 
-> **示例：** [GoogleCloudPlatform/microservices-demo（fork）](https://github.com/Lum1104/microservices-demo) —— 包含已提交图谱的 Go / Java / Python / Node 多语言参考项目。
+> **示例：** [GoogleCloudPlatform/microservices-demo（fork）](https://github.com/manateeit/microservices-demo) —— 包含已提交图谱的 Go / Java / Python / Node 多语言参考项目。
 
-**需要提交的内容：** `.understand-anything/` 下的全部文件，*除了* `intermediate/` 和 `diff-overlay.json`（这些是本地临时文件）。
+**需要提交的内容：** `.thalix-graph/` 下的全部文件，*除了* `intermediate/` 和 `diff-overlay.json`（这些是本地临时文件）。
 
 ```gitignore
-.understand-anything/intermediate/
-.understand-anything/diff-overlay.json
+.thalix-graph/intermediate/
+.thalix-graph/diff-overlay.json
 ```
 
-**保持最新：** 启用 `/understand --auto-update` —— 一个 post-commit 钩子会增量更新图谱，每次提交都能得到匹配的图谱版本。也可以在发布前手动重跑 `/understand`。
+**保持最新：** 启用 `/thalix-graph --auto-update` —— 一个 post-commit 钩子会增量更新图谱，每次提交都能得到匹配的图谱版本。也可以在发布前手动重跑 `/thalix-graph`。
 
 **大型图谱（10 MB 以上）：** 使用 **git-lfs** 跟踪。
 
 ```bash
 git lfs install
-git lfs track ".understand-anything/*.json"
-git add .gitattributes .understand-anything/
+git lfs track ".thalix-graph/*.json"
+git add .gitattributes .thalix-graph/
 ```
 
 ---
@@ -254,7 +254,7 @@ git add .gitattributes .understand-anything/
 
 ### 多智能体架构
 
-`/understand` 命令调用 5 个 agent，`/understand-domain` 额外增加第 6 个：
+`/thalix-graph` 命令调用 5 个 agent，`/thalix-graph-domain` 额外增加第 6 个：
 
 | Agent | 职责 |
 |-------|------|
@@ -263,8 +263,8 @@ git add .gitattributes .understand-anything/
 | `architecture-analyzer` | 识别架构层 |
 | `tour-builder` | 生成引导式学习路径 |
 | `graph-reviewer` | 验证图的完整性和引用完整性 |
-| `domain-analyzer` | 提取业务领域、流程和处理步骤（由 `/understand-domain` 使用） |
-| `article-analyzer` | 从 wiki 文章中提取实体、论断和隐式关系（由 `/understand-knowledge` 使用） |
+| `domain-analyzer` | 提取业务领域、流程和处理步骤（由 `/thalix-graph-domain` 使用） |
+| `article-analyzer` | 从 wiki 文章中提取实体、论断和隐式关系（由 `/thalix-graph-knowledge` 使用） |
 
 文件分析器并行运行（最多 3 个并发）。支持增量更新 — 仅重新分析自上次运行以来发生更改的文件。
 
@@ -290,7 +290,7 @@ git add .gitattributes .understand-anything/
 
 1. Fork 项目
 2. 新建分支 (`git checkout -b feature/my-feature`)
-3. 运行测试 (`pnpm --filter @understand-anything/core test`)
+3. 运行测试 (`pnpm --filter @thalix-graph/core test`)
 4. 提交更改并创建一个PR请求
 
 对于重大变更，请先提交 issue，以便我们讨论解决方案。
@@ -303,11 +303,11 @@ git add .gitattributes .understand-anything/
 
 ## Star 历史记录
 
-<a href="https://www.star-history.com/?repos=Lum1104%2FUnderstand-Anything&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=manateeit%2FThalix-Graph&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&legend=top-left" />
  </picture>
 </a>
 
@@ -316,5 +316,5 @@ git add .gitattributes .understand-anything/
 </p>
 
 <p align="center">
-  MIT 许可证 &copy; <a href="https://github.com/Lum1104">Lum1104</a>
+  MIT 许可证 &copy; <a href="https://github.com/manateeit">manateeit</a>
 </p>

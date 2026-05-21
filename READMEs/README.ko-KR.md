@@ -1,4 +1,4 @@
-<h1 align="center">Understand Anything</h1>
+<h1 align="center">Thalix Graph</h1>
 <p align="center">
   <strong>모든 코드베이스, 지식 베이스 또는 문서를 탐색, 검색, 질문할 수 있는 인터랙티브 지식 그래프로 변환합니다.</strong>
   <br />
@@ -11,19 +11,19 @@
 
 <p align="center">
   <a href="#-빠른-시작"><img src="https://img.shields.io/badge/빠른_시작-blue" alt="Quick Start" /></a>
-  <a href="https://github.com/Lum1104/Understand-Anything/blob/main/LICENSE"><img src="https://img.shields.io/badge/라이선스-MIT-yellow" alt="License: MIT" /></a>
+  <a href="https://github.com/manateeit/Thalix-Graph/blob/main/LICENSE"><img src="https://img.shields.io/badge/라이선스-MIT-yellow" alt="License: MIT" /></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/Claude_Code-8A2BE2" alt="Claude Code" /></a>
   <a href="#codex"><img src="https://img.shields.io/badge/Codex-000000" alt="Codex" /></a>
   <a href="#vs-code--github-copilot"><img src="https://img.shields.io/badge/Copilot-24292e" alt="Copilot" /></a>
   <a href="#copilot-cli"><img src="https://img.shields.io/badge/Copilot_CLI-24292e" alt="Copilot CLI" /></a>
   <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini_CLI-4285F4" alt="Gemini CLI" /></a>
   <a href="#opencode"><img src="https://img.shields.io/badge/OpenCode-38bdf8" alt="OpenCode" /></a>
-  <a href="https://understand-anything.com"><img src="https://img.shields.io/badge/홈페이지-d4a574" alt="Homepage" /></a>
-  <a href="https://understand-anything.com/demo/"><img src="https://img.shields.io/badge/라이브_데모-00c853" alt="Live Demo" /></a>
+  <a href="https://thalix-graph.com"><img src="https://img.shields.io/badge/홈페이지-d4a574" alt="Homepage" /></a>
+  <a href="https://thalix-graph.com/demo/"><img src="https://img.shields.io/badge/라이브_데모-00c853" alt="Live Demo" /></a>
 </p>
 
 <p align="center">
-  <img src="../assets/hero.png" alt="Understand Anything — 모든 코드베이스를 인터랙티브 지식 그래프로 변환" width="800" />
+  <img src="../assets/hero.png" alt="Thalix Graph — 모든 코드베이스를 인터랙티브 지식 그래프로 변환" width="800" />
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 
 **새 팀에 합류했습니다. 코드베이스가 20만 줄입니다. 어디서부터 시작하시겠습니까?**
 
-Understand Anything은 [Claude Code Plugin](https://code.claude.com/docs/en/plugins-reference#plugins-reference)으로, 멀티 에이전트 파이프라인을 통해 프로젝트를 분석하고, 모든 파일, 함수, 클래스, 의존성에 대한 지식 그래프를 구축한 뒤, 이를 시각적으로 탐색할 수 있는 인터랙티브 대시보드를 제공합니다. 더 이상 코드를 맹목적으로 읽지 마세요. 전체 그림을 파악하세요.
+Thalix Graph은 [Claude Code Plugin](https://code.claude.com/docs/en/plugins-reference#plugins-reference)으로, 멀티 에이전트 파이프라인을 통해 프로젝트를 분석하고, 모든 파일, 함수, 클래스, 의존성에 대한 지식 그래프를 구축한 뒤, 이를 시각적으로 탐색할 수 있는 인터랙티브 대시보드를 제공합니다. 더 이상 코드를 맹목적으로 읽지 마세요. 전체 그림을 파악하세요.
 
 > **목표는 코드베이스의 복잡함으로 감탄을 자아내는 그래프가 아니라, 각 조각이 어떻게 맞물리는지 조용히 가르쳐주는 그래프입니다.**
 
@@ -45,7 +45,7 @@ Understand Anything은 [Claude Code Plugin](https://code.claude.com/docs/en/plug
 ## ✨ 주요 기능
 
 > [!NOTE]
-> **바로 체험해보세요!** [홈페이지](https://understand-anything.com/)에서 [라이브 데모](https://understand-anything.com/demo/)를 사용해보세요 — 팬, 줌, 검색, 탐색이 가능한 완전한 인터랙티브 대시보드입니다.
+> **바로 체험해보세요!** [홈페이지](https://thalix-graph.com/)에서 [라이브 데모](https://thalix-graph.com/demo/)를 사용해보세요 — 팬, 줌, 검색, 탐색이 가능한 완전한 인터랙티브 대시보드입니다.
 
 ### 구조 그래프 탐색
 
@@ -57,7 +57,7 @@ Understand Anything은 [Claude Code Plugin](https://code.claude.com/docs/en/plug
 
 ### 지식 베이스 분석
 
-`/understand-knowledge`를 [Karpathy 패턴 LLM 위키](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)에 연결하면 커뮤니티 클러스터링이 적용된 힘 기반 지식 그래프를 생성합니다. 결정론적 파서가 `index.md`에서 위키링크와 카테고리를 추출한 후, LLM 에이전트가 암묵적 관계를 발견하고, 엔티티를 추출하며, 주장을 도출하여 위키를 탐색 가능한 상호 연결된 아이디어 그래프로 변환합니다.
+`/thalix-graph-knowledge`를 [Karpathy 패턴 LLM 위키](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)에 연결하면 커뮤니티 클러스터링이 적용된 힘 기반 지식 그래프를 생성합니다. 결정론적 파서가 `index.md`에서 위키링크와 카테고리를 추출한 후, LLM 에이전트가 암묵적 관계를 발견하고, 엔티티를 추출하며, 주장을 도출하여 위키를 탐색 가능한 상호 연결된 아이디어 그래프로 변환합니다.
 
 <table>
   <tr>
@@ -99,23 +99,23 @@ Understand Anything은 [Claude Code Plugin](https://code.claude.com/docs/en/plug
 ### 1. 플러그인 설치
 
 ```bash
-/plugin marketplace add Lum1104/Understand-Anything
-/plugin install understand-anything
+/plugin marketplace add manateeit/Thalix-Graph
+/plugin install thalix-graph
 ```
 
 ### 2. 코드베이스 분석
 
 ```bash
-/understand
+/thalix-graph
 ```
 
-멀티 에이전트 파이프라인이 프로젝트를 스캔하고, 모든 파일, 함수, 클래스, 의존성을 추출한 뒤, `.understand-anything/knowledge-graph.json`에 지식 그래프를 저장합니다.
+멀티 에이전트 파이프라인이 프로젝트를 스캔하고, 모든 파일, 함수, 클래스, 의존성을 추출한 뒤, `.thalix-graph/knowledge-graph.json`에 지식 그래프를 저장합니다.
 
 **로컬라이즈된 출력:** `--language`를 사용하여 원하는 언어로 내용을 생성:
 
 ```bash
 # 한국어로 내용 생성 (지식 그래프 노드 설명과 대시보드 UI)
-/understand --language ko
+/thalix-graph --language ko
 
 # 지원 언어: en(기본값), zh, zh-TW, ja, ko, ru
 ```
@@ -128,7 +128,7 @@ Understand Anything은 [Claude Code Plugin](https://code.claude.com/docs/en/plug
 ### 3. 대시보드 탐색
 
 ```bash
-/understand-dashboard
+/thalix-graph-dashboard
 ```
 
 코드베이스가 그래프로 시각화된 인터랙티브 웹 대시보드가 열립니다. 아키텍처 레이어별로 색상이 구분되어 있으며, 검색과 클릭이 가능합니다. 노드를 선택하면 코드, 관계, 이해하기 쉬운 설명을 확인할 수 있습니다.
@@ -137,52 +137,52 @@ Understand Anything은 [Claude Code Plugin](https://code.claude.com/docs/en/plug
 
 ```bash
 # 코드베이스에 대해 무엇이든 질문하기
-/understand-chat How does the payment flow work?
+/thalix-graph-chat How does the payment flow work?
 
 # 현재 변경 사항의 영향 분석
-/understand-diff
+/thalix-graph-diff
 
 # 특정 파일이나 함수를 심층 분석
-/understand-explain src/auth/login.ts
+/thalix-graph-explain src/auth/login.ts
 
 # 새 팀원을 위한 온보딩 가이드 생성
-/understand-onboard
+/thalix-graph-onboard
 
 # 비즈니스 도메인 지식 추출 (도메인, 흐름, 단계)
-/understand-domain
+/thalix-graph-domain
 
 # Karpathy 패턴 LLM 위키 지식 베이스 분석
-/understand-knowledge ~/path/to/wiki
+/thalix-graph-knowledge ~/path/to/wiki
 ```
 
 ---
 
 ## 🌐 멀티 플랫폼 설치
 
-Understand-Anything은 다양한 AI 코딩 플랫폼에서 사용할 수 있습니다.
+Thalix-Graph은 다양한 AI 코딩 플랫폼에서 사용할 수 있습니다.
 
 ### Claude Code (네이티브)
 
 ```bash
-/plugin marketplace add Lum1104/Understand-Anything
-/plugin install understand-anything
+/plugin marketplace add manateeit/Thalix-Graph
+/plugin install thalix-graph
 ```
 
 ### 한 줄 설치 (Codex / OpenCode / OpenClaw / Antigravity / Gemini CLI / Pi Agent / Vibe CLI / VS Code Copilot / Hermes / Cline / KIMI CLI)
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash
 # 플랫폼 이름을 직접 전달하여 프롬프트를 건너뛸 수도 있습니다:
-curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash -s codex
+curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash -s codex
 ```
 
 **Windows (PowerShell):**
 ```powershell
-iwr -useb https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.ps1 | iex
+iwr -useb https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.ps1 | iex
 ```
 
-설치 스크립트는 저장소를 `~/.understand-anything/repo`에 클론하고 선택한 플랫폼에 맞는 심볼릭 링크를 생성합니다. 설치 후 CLI 또는 IDE를 재시작하세요.
+설치 스크립트는 저장소를 `~/.thalix-graph/repo`에 클론하고 선택한 플랫폼에 맞는 심볼릭 링크를 생성합니다. 설치 후 CLI 또는 IDE를 재시작하세요.
 
 - 지원되는 `<platform>` 값: `gemini`, `codex`, `opencode`, `pi`, `openclaw`, `antigravity`, `vibe`, `vscode`, `hermes`, `cline`, `kimi`
 - 이후 업데이트: `./install.sh --update`
@@ -201,7 +201,7 @@ GitHub Copilot(v1.108+)이 설치된 VS Code는 `.copilot-plugin/plugin.json`을
 ### Copilot CLI
 
 ```bash
-copilot plugin install Lum1104/Understand-Anything:understand-anything-plugin
+copilot plugin install manateeit/Thalix-Graph:thalix-graph-plugin
 ```
 
 ### 플랫폼 호환성
@@ -229,23 +229,23 @@ copilot plugin install Lum1104/Understand-Anything:understand-anything-plugin
 
 그래프는 단지 JSON 파일입니다 — **한 번만 커밋하면 팀원은 파이프라인을 건너뛸 수 있습니다**. 온보딩, PR 리뷰, docs-as-code 워크플로에 적합합니다.
 
-> **예시:** [GoogleCloudPlatform/microservices-demo (fork)](https://github.com/Lum1104/microservices-demo) — 커밋된 그래프를 포함한 Go / Java / Python / Node 레퍼런스 프로젝트.
+> **예시:** [GoogleCloudPlatform/microservices-demo (fork)](https://github.com/manateeit/microservices-demo) — 커밋된 그래프를 포함한 Go / Java / Python / Node 레퍼런스 프로젝트.
 
-**커밋할 대상:** `.understand-anything/` 내부의 모든 파일. 단, `intermediate/` 와 `diff-overlay.json` 은 제외합니다 (이들은 로컬 임시 파일입니다).
+**커밋할 대상:** `.thalix-graph/` 내부의 모든 파일. 단, `intermediate/` 와 `diff-overlay.json` 은 제외합니다 (이들은 로컬 임시 파일입니다).
 
 ```gitignore
-.understand-anything/intermediate/
-.understand-anything/diff-overlay.json
+.thalix-graph/intermediate/
+.thalix-graph/diff-overlay.json
 ```
 
-**최신 상태 유지:** `/understand --auto-update` 를 활성화하면 post-commit 훅이 그래프를 증분 업데이트하여 각 커밋마다 일치하는 그래프가 유지됩니다. 또는 릴리스 전에 `/understand` 를 수동으로 다시 실행하세요.
+**최신 상태 유지:** `/thalix-graph --auto-update` 를 활성화하면 post-commit 훅이 그래프를 증분 업데이트하여 각 커밋마다 일치하는 그래프가 유지됩니다. 또는 릴리스 전에 `/thalix-graph` 를 수동으로 다시 실행하세요.
 
 **대용량 그래프 (10 MB 이상):** **git-lfs** 로 추적합니다.
 
 ```bash
 git lfs install
-git lfs track ".understand-anything/*.json"
-git add .gitattributes .understand-anything/
+git lfs track ".thalix-graph/*.json"
+git add .gitattributes .thalix-graph/
 ```
 
 ---
@@ -254,7 +254,7 @@ git add .gitattributes .understand-anything/
 
 ### 멀티 에이전트 파이프라인
 
-`/understand` 명령은 5개의 전문 에이전트를 조율하며, `/understand-domain`은 6번째 에이전트를 추가합니다:
+`/thalix-graph` 명령은 5개의 전문 에이전트를 조율하며, `/thalix-graph-domain`은 6번째 에이전트를 추가합니다:
 
 | 에이전트 | 역할 |
 |-------|------|
@@ -263,8 +263,8 @@ git add .gitattributes .understand-anything/
 | `architecture-analyzer` | 아키텍처 레이어 식별 |
 | `tour-builder` | 가이드 학습 투어 생성 |
 | `graph-reviewer` | 그래프 완전성 및 참조 무결성 검증 (기본적으로 인라인 실행; 전체 LLM 검토는 `--review` 사용) |
-| `domain-analyzer` | 비즈니스 도메인, 흐름 및 프로세스 단계 추출 (`/understand-domain`에서 사용) |
-| `article-analyzer` | 위키 문서에서 엔티티, 주장 및 암묵적 관계 추출 (`/understand-knowledge`에서 사용) |
+| `domain-analyzer` | 비즈니스 도메인, 흐름 및 프로세스 단계 추출 (`/thalix-graph-domain`에서 사용) |
+| `article-analyzer` | 위키 문서에서 엔티티, 주장 및 암묵적 관계 추출 (`/thalix-graph-knowledge`에서 사용) |
 
 파일 분석기는 병렬로 실행됩니다(최대 5개 동시, 배치당 20~30개 파일). 증분 업데이트를 지원하여 마지막 실행 이후 변경된 파일만 재분석합니다.
 
@@ -290,7 +290,7 @@ git add .gitattributes .understand-anything/
 
 1. 저장소를 Fork합니다
 2. 기능 브랜치를 생성합니다 (`git checkout -b feature/my-feature`)
-3. 테스트를 실행합니다 (`pnpm --filter @understand-anything/core test`)
+3. 테스트를 실행합니다 (`pnpm --filter @thalix-graph/core test`)
 4. 변경 사항을 커밋하고 Pull Request를 생성합니다
 
 주요 변경 사항의 경우, 먼저 Issue를 열어 접근 방식을 논의해 주세요.
@@ -303,11 +303,11 @@ git add .gitattributes .understand-anything/
 
 ## Star 히스토리
 
-<a href="https://www.star-history.com/?repos=Lum1104%2FUnderstand-Anything&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=manateeit%2FThalix-Graph&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&legend=top-left" />
  </picture>
 </a>
 
@@ -316,5 +316,5 @@ git add .gitattributes .understand-anything/
 </p>
 
 <p align="center">
-  MIT 라이선스 &copy; <a href="https://github.com/Lum1104">Lum1104</a>
+  MIT 라이선스 &copy; <a href="https://github.com/manateeit">manateeit</a>
 </p>

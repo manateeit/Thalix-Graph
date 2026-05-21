@@ -1,10 +1,10 @@
-# Understand Anything — Phase 2 (Intelligence) Implementation Plan
+# Thalix Graph — Phase 2 (Intelligence) Implementation Plan
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Add the "Intelligence" layer — enhanced search, staleness detection, layer auto-detection, `/understand-chat` skill command, and a dashboard chat panel with context-aware Q&A.
+**Goal:** Add the "Intelligence" layer — enhanced search, staleness detection, layer auto-detection, `/thalix-graph-chat` skill command, and a dashboard chat panel with context-aware Q&A.
 
-**Architecture:** Extends the existing monorepo (packages/core, packages/dashboard) with a new packages/skill package. Core gets search engine, staleness detection, and layer detection. Dashboard gets auto-layout, enhanced search UX, and chat panel. Skill package provides the `/understand-chat` Claude Code command.
+**Architecture:** Extends the existing monorepo (packages/core, packages/dashboard) with a new packages/skill package. Core gets search engine, staleness detection, and layer detection. Dashboard gets auto-layout, enhanced search UX, and chat panel. Skill package provides the `/thalix-graph-chat` Claude Code command.
 
 **Tech Stack:** Existing stack + fuse.js (fuzzy search), zod (schema validation), @dagrejs/dagre (graph layout)
 
@@ -135,7 +135,7 @@ describe('schema validation', () => {
 **Step 3: Run tests to verify they fail**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 ```
 Expected: FAIL — `schema.ts` does not exist yet.
 
@@ -240,7 +240,7 @@ export function loadGraph(
   baseDir: string,
   options?: { validate?: boolean }
 ): KnowledgeGraph | null {
-  const graphPath = path.join(baseDir, '.understand-anything', 'knowledge-graph.json');
+  const graphPath = path.join(baseDir, '.thalix-graph', 'knowledge-graph.json');
   if (!fs.existsSync(graphPath)) return null;
   const data = JSON.parse(fs.readFileSync(graphPath, 'utf-8'));
   if (options?.validate !== false) {
@@ -266,7 +266,7 @@ export { KnowledgeGraphSchema, validateGraph, type ValidationResult } from './sc
 **Step 7: Run tests to verify they pass**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 ```
 Expected: ALL PASS
 
@@ -402,7 +402,7 @@ describe('SearchEngine', () => {
 **Step 3: Run tests to verify they fail**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 ```
 Expected: FAIL — `search.ts` does not exist.
 
@@ -480,7 +480,7 @@ export { SearchEngine, type SearchResult, type SearchOptions } from './search.js
 **Step 6: Run tests to verify they pass**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 ```
 Expected: ALL PASS
 
@@ -733,7 +733,7 @@ describe('staleness detection', () => {
 **Step 3: Run tests to verify they fail**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 ```
 Expected: FAIL — `staleness.ts` does not exist.
 
@@ -821,7 +821,7 @@ export {
 **Step 6: Run tests to verify they pass**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 ```
 Expected: ALL PASS
 
@@ -959,7 +959,7 @@ describe('LLM layer detection prompt', () => {
 **Step 3: Run tests to verify they fail**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 ```
 Expected: FAIL — `layer-detector.ts` does not exist.
 
@@ -1166,7 +1166,7 @@ export {
 **Step 6: Run tests to verify they pass**
 
 ```bash
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 ```
 Expected: ALL PASS
 
@@ -1179,23 +1179,23 @@ git commit -m "feat(core): add heuristic and LLM-based layer auto-detection"
 
 ---
 
-## Task 6: Skill Package Scaffolding + `/understand-chat` Command
+## Task 6: Skill Package Scaffolding + `/thalix-graph-chat` Command
 
 **Files:**
 - Create: `packages/skill/package.json`
 - Create: `packages/skill/tsconfig.json`
-- Create: `packages/skill/src/understand-chat.ts`
+- Create: `packages/skill/src/thalix-graph-chat.ts`
 - Create: `packages/skill/src/context-builder.ts`
 - Create: `packages/skill/src/__tests__/context-builder.test.ts`
-- Create: `packages/skill/.claude/skills/understand-chat.md` (the skill definition file)
+- Create: `packages/skill/.claude/skills/thalix-graph-chat.md` (the skill definition file)
 
-**Context:** This is the first Claude Code skill command. `/understand-chat` provides in-terminal Q&A using the knowledge graph. As a Claude Code skill, it needs: (1) a skill markdown file that Claude loads, (2) a context-builder that extracts relevant graph context for a user query, (3) the prompt template that combines context + query. The skill reads the persisted `.understand-anything/knowledge-graph.json` and uses the active Claude session for LLM — no separate API call needed.
+**Context:** This is the first Claude Code skill command. `/thalix-graph-chat` provides in-terminal Q&A using the knowledge graph. As a Claude Code skill, it needs: (1) a skill markdown file that Claude loads, (2) a context-builder that extracts relevant graph context for a user query, (3) the prompt template that combines context + query. The skill reads the persisted `.thalix-graph/knowledge-graph.json` and uses the active Claude session for LLM — no separate API call needed.
 
 **Step 1: Create skill package.json**
 
 ```json
 {
-  "name": "@understand-anything/skill",
+  "name": "@thalix-graph/skill",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/index.js",
@@ -1205,7 +1205,7 @@ git commit -m "feat(core): add heuristic and LLM-based layer auto-detection"
     "test": "vitest run"
   },
   "dependencies": {
-    "@understand-anything/core": "workspace:*"
+    "@thalix-graph/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -1234,7 +1234,7 @@ git commit -m "feat(core): add heuristic and LLM-based layer auto-detection"
 // packages/skill/src/__tests__/context-builder.test.ts
 import { describe, it, expect } from 'vitest';
 import { buildChatContext, formatContextForPrompt } from '../context-builder.js';
-import type { KnowledgeGraph } from '@understand-anything/core';
+import type { KnowledgeGraph } from '@thalix-graph/core';
 
 const sampleGraph: KnowledgeGraph = {
   version: '1.0.0',
@@ -1307,7 +1307,7 @@ describe('formatContextForPrompt', () => {
 **Step 4: Run tests to verify they fail**
 
 ```bash
-pnpm install && pnpm --filter @understand-anything/skill test
+pnpm install && pnpm --filter @thalix-graph/skill test
 ```
 Expected: FAIL — files don't exist yet.
 
@@ -1315,8 +1315,8 @@ Expected: FAIL — files don't exist yet.
 
 ```typescript
 // packages/skill/src/context-builder.ts
-import { SearchEngine } from '@understand-anything/core';
-import type { KnowledgeGraph, GraphNode, GraphEdge, Layer } from '@understand-anything/core';
+import { SearchEngine } from '@thalix-graph/core';
+import type { KnowledgeGraph, GraphNode, GraphEdge, Layer } from '@thalix-graph/core';
 
 export interface ChatContext {
   projectName: string;
@@ -1412,12 +1412,12 @@ export function formatContextForPrompt(context: ChatContext): string {
 }
 ```
 
-**Step 6: Implement understand-chat.ts (prompt template)**
+**Step 6: Implement thalix-graph-chat.ts (prompt template)**
 
 ```typescript
-// packages/skill/src/understand-chat.ts
+// packages/skill/src/thalix-graph-chat.ts
 import { formatContextForPrompt, buildChatContext } from './context-builder.js';
-import type { KnowledgeGraph } from '@understand-anything/core';
+import type { KnowledgeGraph } from '@thalix-graph/core';
 
 export function buildChatPrompt(graph: KnowledgeGraph, query: string): string {
   const context = buildChatContext(graph, query);
@@ -1440,21 +1440,21 @@ ${query}`;
 **Step 7: Create the Claude Code skill definition file**
 
 ```markdown
-<!-- packages/skill/.claude/skills/understand-chat.md -->
+<!-- packages/skill/.claude/skills/thalix-graph-chat.md -->
 ---
-name: understand-chat
+name: thalix-graph-chat
 description: Ask questions about the current codebase using the knowledge graph
 arguments: query
 ---
 
-# /understand-chat
+# /thalix-graph-chat
 
-Answer questions about this codebase using the knowledge graph at `.understand-anything/knowledge-graph.json`.
+Answer questions about this codebase using the knowledge graph at `.thalix-graph/knowledge-graph.json`.
 
 ## Instructions
 
-1. Read the knowledge graph file at `.understand-anything/knowledge-graph.json` in the current project root
-2. If the file doesn't exist, tell the user to run `/understand` first to analyze the project
+1. Read the knowledge graph file at `.thalix-graph/knowledge-graph.json` in the current project root
+2. If the file doesn't exist, tell the user to run `/thalix-graph` first to analyze the project
 3. Use the knowledge graph context to answer the user's query: "${ARGUMENTS}"
 4. Reference specific files, functions, and relationships from the graph
 5. If the project has layers defined, explain which layer(s) are relevant
@@ -1466,13 +1466,13 @@ Answer questions about this codebase using the knowledge graph at `.understand-a
 ```typescript
 // packages/skill/src/index.ts
 export { buildChatContext, formatContextForPrompt, type ChatContext } from './context-builder.js';
-export { buildChatPrompt } from './understand-chat.js';
+export { buildChatPrompt } from './thalix-graph-chat.js';
 ```
 
 **Step 9: Run tests to verify they pass**
 
 ```bash
-pnpm install && pnpm --filter @understand-anything/skill test
+pnpm install && pnpm --filter @thalix-graph/skill test
 ```
 Expected: ALL PASS
 
@@ -1480,7 +1480,7 @@ Expected: ALL PASS
 
 ```bash
 git add packages/skill/
-git commit -m "feat(skill): scaffold skill package with /understand-chat command"
+git commit -m "feat(skill): scaffold skill package with /thalix-graph-chat command"
 ```
 
 ---
@@ -1499,8 +1499,8 @@ git commit -m "feat(skill): scaffold skill package with /understand-chat command
 Replace the search logic in `packages/dashboard/src/store.ts`:
 
 ```typescript
-import { SearchEngine } from '@understand-anything/core';
-import type { KnowledgeGraph, SearchResult } from '@understand-anything/core';
+import { SearchEngine } from '@thalix-graph/core';
+import type { KnowledgeGraph, SearchResult } from '@thalix-graph/core';
 
 interface DashboardStore {
   graph: KnowledgeGraph | null;
@@ -1607,7 +1607,7 @@ clearChat: () => void;
 
 The `sendChatMessage` implementation:
 1. Gets the current `graph`, `selectedNodeId`, and `apiKey` from store
-2. Uses `buildChatContext` + `formatContextForPrompt` from `@understand-anything/core` (or inline the same logic since the skill package uses core)
+2. Uses `buildChatContext` + `formatContextForPrompt` from `@thalix-graph/core` (or inline the same logic since the skill package uses core)
 3. Builds a system prompt with the graph context
 4. Calls Claude API with the `@anthropic-ai/sdk`
 5. Streams the response, updating `chatMessages` as chunks arrive
@@ -1763,10 +1763,10 @@ This serves as both demo data and manual test fixture.
 
 ```bash
 pnpm install
-pnpm --filter @understand-anything/core build
-pnpm --filter @understand-anything/skill build
-pnpm --filter @understand-anything/core test
-pnpm --filter @understand-anything/skill test
+pnpm --filter @thalix-graph/core build
+pnpm --filter @thalix-graph/skill build
+pnpm --filter @thalix-graph/core test
+pnpm --filter @thalix-graph/skill test
 pnpm dev:dashboard
 ```
 
@@ -1777,15 +1777,15 @@ All should pass/run without errors.
 Add Phase 2 context:
 ```markdown
 ## Key Commands (updated)
-- `pnpm --filter @understand-anything/skill build` — Build skill package
-- `pnpm --filter @understand-anything/skill test` — Run skill tests
+- `pnpm --filter @thalix-graph/skill build` — Build skill package
+- `pnpm --filter @thalix-graph/skill test` — Run skill tests
 
 ## Phase 2 Features
 - Fuzzy search via Fuse.js (SearchEngine in core)
 - Zod schema validation on graph loading
 - Staleness detection + incremental graph merging
 - Layer auto-detection (heuristic + LLM prompt)
-- `/understand-chat` skill command
+- `/thalix-graph-chat` skill command
 - Dashboard chat panel (Claude API integration)
 - Dagre auto-layout for graph visualization
 - Layer visualization with grouping and legend
@@ -1813,10 +1813,10 @@ After all tasks complete:
 3. **Auto-layout**: Open dashboard → verify nodes arranged hierarchically, not in grid
 4. **Staleness**: Call `isStale('/project', 'oldHash')` → verify it detects changes
 5. **Layer detection**: Call `detectLayers(graph)` on a project with routes/models/services → verify layers populated
-6. **`/understand-chat`**: Verify skill file exists at `packages/skill/.claude/skills/understand-chat.md`
+6. **`/thalix-graph-chat`**: Verify skill file exists at `packages/skill/.claude/skills/thalix-graph-chat.md`
 7. **Chat panel**: Enter API key, select node, ask question → verify contextual response
 8. **Layer visualization**: Toggle layers on → verify colored group nodes appear
-9. **All tests pass**: `pnpm --filter @understand-anything/core test && pnpm --filter @understand-anything/skill test`
+9. **All tests pass**: `pnpm --filter @thalix-graph/core test && pnpm --filter @thalix-graph/skill test`
 10. **Full build**: `pnpm -r build` succeeds
 
 ---

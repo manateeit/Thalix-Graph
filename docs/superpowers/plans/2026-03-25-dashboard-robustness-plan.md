@@ -2,7 +2,7 @@
 
 ## Problem
 
-When the LLM agent produces a knowledge-graph.json that deviates from the strict Zod schema, the dashboard shows a blank screen with cryptic Zod error paths. Users don't know whether it's a system bug or an agent generation issue, and their only recourse is a full re-run of `/understand`.
+When the LLM agent produces a knowledge-graph.json that deviates from the strict Zod schema, the dashboard shows a blank screen with cryptic Zod error paths. Users don't know whether it's a system bug or an agent generation issue, and their only recourse is a full re-run of `/thalix-graph`.
 
 ## Goals
 
@@ -112,7 +112,7 @@ You can ask your agent to fix these specific issues in the knowledge-graph.json 
 [Dropped] nodes[14]: missing required "id" field — cannot recover
 ```
 
-**Fatal errors** stay red (`bg-red-900/30`) with message: "Knowledge graph is unsalvageable: [reason]. Please re-run `/understand` to generate a new one."
+**Fatal errors** stay red (`bg-red-900/30`) with message: "Knowledge graph is unsalvageable: [reason]. Please re-run `/thalix-graph` to generate a new one."
 
 **Existing red error banner** for network/JSON-parse errors stays as-is (those ARE system/infra issues).
 

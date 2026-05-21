@@ -292,7 +292,7 @@ When switching themes:
 | Location | Format | Written by | Read by |
 |----------|--------|-----------|---------|
 | `localStorage` key: `ua-theme` | `JSON.stringify(ThemeConfig)` | Dashboard (on every change) | Dashboard (on mount) |
-| `.understand-anything/meta.json` | `{ ..., theme?: ThemeConfig }` | CLI/plugin (during analysis or explicit set) | Dashboard (on mount, as fallback) |
+| `.thalix-graph/meta.json` | `{ ..., theme?: ThemeConfig }` | CLI/plugin (during analysis or explicit set) | Dashboard (on mount, as fallback) |
 
 ### 4.2 Resolution Order
 

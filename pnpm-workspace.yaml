@@ -1,4 +1,4 @@
 packages:
-  - 'understand-anything-plugin/packages/*'
-  - 'understand-anything-plugin'
+  - 'thalix-graph-plugin/packages/*'
+  - 'thalix-graph-plugin'
   - 'homepage'

@@ -1,14 +1,14 @@
 {
-  "name": "understand-anything",
+  "name": "thalix-graph",
   "private": true,
   "type": "module",
-  "main": ".opencode/plugins/understand-anything.js",
+  "main": ".opencode/plugins/thalix-graph.js",
   "packageManager": "pnpm@10.6.2+sha512.47870716bea1572b53df34ad8647b42962bc790ce2bf4562ba0f643237d7302a3d6a8ecef9e4bdfc01d23af1969aa90485d4cebb0b9638fa5ef1daef656f6c1b",
   "scripts": {
-    "prepare": "pnpm --filter @understand-anything/core build",
+    "prepare": "pnpm --filter @thalix-graph/core build",
     "build": "pnpm -r build",
     "test": "vitest",
-    "dev:dashboard": "pnpm --filter @understand-anything/dashboard dev",
+    "dev:dashboard": "pnpm --filter @thalix-graph/dashboard dev",
     "lint": "eslint ."
   },
   "devDependencies": {

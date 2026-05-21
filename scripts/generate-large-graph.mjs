@@ -11,7 +11,7 @@
  *             dashboard robustness pipeline (Tier 1-3: null fields, wrong cases,
  *             missing fields, aliases, dangling refs, unrecognizable types).
  *
- * Default: 3000 nodes. Writes to .understand-anything/knowledge-graph.json
+ * Default: 3000 nodes. Writes to .thalix-graph/knowledge-graph.json
  */
 
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -278,7 +278,7 @@ const graph = {
   tour: MESSY && Math.random() < 0.5 ? null : tour,
 };
 
-const outDir = resolve(process.cwd(), ".understand-anything");
+const outDir = resolve(process.cwd(), ".thalix-graph");
 mkdirSync(outDir, { recursive: true });
 const outPath = resolve(outDir, "knowledge-graph.json");
 writeFileSync(outPath, JSON.stringify(graph, null, 2));

@@ -1,6 +1,6 @@
-# Contributing to Understand Anything
+# Contributing to Thalix Graph
 
-Thank you for your interest in contributing to Understand Anything! This document provides guidelines and instructions for contributing to the project.
+Thank you for your interest in contributing to Thalix Graph! This document provides guidelines and instructions for contributing to the project.
 
 ## 🌟 Ways to Contribute
 
@@ -22,8 +22,8 @@ Thank you for your interest in contributing to Understand Anything! This documen
 
 1. **Fork and Clone**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Understand-Anything.git
-   cd Understand-Anything
+   git clone https://github.com/YOUR_USERNAME/Thalix-Graph.git
+   cd Thalix-Graph
    ```
 
 2. **Install Dependencies**
@@ -33,13 +33,13 @@ Thank you for your interest in contributing to Understand Anything! This documen
 
 3. **Build Core Package**
    ```bash
-   pnpm --filter @understand-anything/core build
+   pnpm --filter @thalix-graph/core build
    ```
 
 4. **Run Tests**
    ```bash
-   pnpm --filter @understand-anything/core test
-   pnpm --filter @understand-anything/skill test
+   pnpm --filter @thalix-graph/core test
+   pnpm --filter @thalix-graph/skill test
    ```
 
 5. **Start Dashboard (Optional)**
@@ -69,8 +69,8 @@ git checkout -b docs/update-readme     # For documentation
 
 ```bash
 # Run all tests
-pnpm --filter @understand-anything/core test
-pnpm --filter @understand-anything/skill test
+pnpm --filter @thalix-graph/core test
+pnpm --filter @thalix-graph/skill test
 
 # Run linter
 pnpm lint
@@ -142,10 +142,10 @@ describe('MyFeature', () => {
 pnpm test
 
 # Run tests for specific package
-pnpm --filter @understand-anything/core test
+pnpm --filter @thalix-graph/core test
 
 # Run tests in watch mode
-pnpm --filter @understand-anything/core test --watch
+pnpm --filter @thalix-graph/core test --watch
 ```
 
 ## 📚 Code Style Guidelines
@@ -179,7 +179,7 @@ TypeScript, pnpm workspaces, React 18, Vite, TailwindCSS v4, React Flow, Zustand
 ### File Organization
 
 ```
-understand-anything-plugin/
+thalix-graph-plugin/
 ├── packages/
 │   ├── core/              # Core analysis engine
 │   │   ├── src/
@@ -271,4 +271,4 @@ Contributors will be recognized in:
 
 ---
 
-**Thank you for contributing to Understand Anything! Your contributions help make code understanding accessible to everyone.** 🚀
+**Thank you for contributing to Thalix Graph! Your contributions help make code understanding accessible to everyone.** 🚀

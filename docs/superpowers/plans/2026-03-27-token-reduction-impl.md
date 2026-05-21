@@ -2,9 +2,9 @@
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Reduce `/understand` token cost by ~85% on large codebases through import pre-resolution, batch consolidation, addendum removal, payload slimming, and gating the LLM reviewer.
+**Goal:** Reduce `/thalix-graph` token cost by ~85% on large codebases through import pre-resolution, batch consolidation, addendum removal, payload slimming, and gating the LLM reviewer.
 
-**Architecture:** Five changes (C5 → C4 → C3 → C1+C2) applied in rollout order — lowest risk first. All changes are to prompt/skill markdown files in `understand-anything-plugin/skills/understand/`. No TypeScript source changes required.
+**Architecture:** Five changes (C5 → C4 → C3 → C1+C2) applied in rollout order — lowest risk first. All changes are to prompt/skill markdown files in `thalix-graph-plugin/skills/thalix-graph/`. No TypeScript source changes required.
 
 **Tech Stack:** Markdown skill files, Node.js inline scripts embedded in SKILL.md, knowledge-graph JSON pipeline.
 
@@ -17,7 +17,7 @@
 Replaces the always-on LLM graph-reviewer subagent with a deterministic inline validation script. The LLM reviewer only runs when `--review` is in `$ARGUMENTS`. Saves ~58,500 tokens per default run.
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/SKILL.md` (Phase 6, lines 330–362)
+- Modify: `thalix-graph-plugin/skills/thalix-graph/SKILL.md` (Phase 6, lines 330–362)
 
 ### Step 1: Open SKILL.md and locate Phase 6
 
@@ -34,7 +34,7 @@ Replace lines 330–362 (from "3. Dispatch a subagent using the prompt template"
 
 #### Default path (no `--review`): inline deterministic validation
 
-Write the following Node.js script to `$PROJECT_ROOT/.understand-anything/tmp/ua-inline-validate.js`:
+Write the following Node.js script to `$PROJECT_ROOT/.thalix-graph/tmp/ua-inline-validate.js`:
 
 ```javascript
 #!/usr/bin/env node
@@ -99,9 +99,9 @@ try {
 
 Execute it:
 ```bash
-node $PROJECT_ROOT/.understand-anything/tmp/ua-inline-validate.js \
-  "$PROJECT_ROOT/.understand-anything/intermediate/assembled-graph.json" \
-  "$PROJECT_ROOT/.understand-anything/intermediate/review.json"
+node $PROJECT_ROOT/.thalix-graph/tmp/ua-inline-validate.js \
+  "$PROJECT_ROOT/.thalix-graph/intermediate/assembled-graph.json" \
+  "$PROJECT_ROOT/.thalix-graph/intermediate/review.json"
 ```
 
 If the script exits non-zero, read stderr, fix the script, and retry once.
@@ -128,14 +128,14 @@ Dispatch a subagent using the prompt template at `./graph-reviewer-prompt.md`. R
 
 Pass these parameters in the dispatch prompt:
 
-> Validate the knowledge graph at `$PROJECT_ROOT/.understand-anything/intermediate/assembled-graph.json`.
+> Validate the knowledge graph at `$PROJECT_ROOT/.thalix-graph/intermediate/assembled-graph.json`.
 > Project root: `$PROJECT_ROOT`
 > Read the file and validate it for completeness and correctness.
-> Write output to: `$PROJECT_ROOT/.understand-anything/intermediate/review.json`
+> Write output to: `$PROJECT_ROOT/.thalix-graph/intermediate/review.json`
 
 ---
 
-4. Read `$PROJECT_ROOT/.understand-anything/intermediate/review.json`.
+4. Read `$PROJECT_ROOT/.thalix-graph/intermediate/review.json`.
 
 5. **If `issues` array is non-empty:**
    - Review the `issues` list
@@ -160,7 +160,7 @@ Re-read SKILL.md lines 297–380 and confirm:
 ### Step 4: Commit
 
 ```bash
-git add understand-anything-plugin/skills/understand/SKILL.md
+git add thalix-graph-plugin/skills/thalix-graph/SKILL.md
 git commit -m "perf(understand): gate LLM graph-reviewer behind --review flag, add inline deterministic validation"
 ```
 
@@ -171,7 +171,7 @@ git commit -m "perf(understand): gate LLM graph-reviewer behind --review flag, a
 Removes `name` and `languageNotes` from the file node format injected into the architecture-analyzer subagent. These fields are not needed for architectural layer assignment and add unnecessary tokens.
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/SKILL.md` (Phase 4, around line 188–196)
+- Modify: `thalix-graph-plugin/skills/thalix-graph/SKILL.md` (Phase 4, around line 188–196)
 
 ### Step 1: Locate the Phase 4 dispatch prompt in SKILL.md
 
@@ -203,7 +203,7 @@ Re-read Phase 4 and confirm the node format line is updated. Import edges line b
 ### Step 4: Commit
 
 ```bash
-git add understand-anything-plugin/skills/understand/SKILL.md
+git add thalix-graph-plugin/skills/thalix-graph/SKILL.md
 git commit -m "perf(understand): slim Phase 4 architecture payload — drop redundant node fields"
 ```
 
@@ -214,8 +214,8 @@ git commit -m "perf(understand): slim Phase 4 architecture payload — drop redu
 Phase 5 currently injects all nodes (including function/class), all edge types, and full layer objects (with nodeIds arrays). Only file nodes, import+calls edges, and slim layers are needed for tour design. This is the largest single payload change, saving ~105,000 tokens on a 500-file project.
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/SKILL.md` (Phase 5, lines 257–270)
-- Modify: `understand-anything-plugin/skills/understand/tour-builder-prompt.md` (input schema)
+- Modify: `thalix-graph-plugin/skills/thalix-graph/SKILL.md` (Phase 5, lines 257–270)
+- Modify: `thalix-graph-plugin/skills/thalix-graph/tour-builder-prompt.md` (input schema)
 
 ### Step 1: Locate the Phase 5 dispatch prompt in SKILL.md
 
@@ -308,8 +308,8 @@ Note: input nodes are file-type only. The nodeSummaryIndex will contain only fil
 ### Step 5: Commit
 
 ```bash
-git add understand-anything-plugin/skills/understand/SKILL.md \
-        understand-anything-plugin/skills/understand/tour-builder-prompt.md
+git add thalix-graph-plugin/skills/thalix-graph/SKILL.md \
+        thalix-graph-plugin/skills/thalix-graph/tour-builder-prompt.md
 git commit -m "perf(understand): slim Phase 5 tour payload — file nodes only, imports+calls edges, slim layers"
 ```
 
@@ -320,8 +320,8 @@ git commit -m "perf(understand): slim Phase 5 tour payload — file nodes only, 
 The addendums (`languages/typescript.md`, `frameworks/react.md`, etc.) are currently injected into every file-analyzer batch prompt. They cost ~1,300 tokens × N batches. The model already knows these languages. Replace with a compact inline reference table (~150 tokens, paid once, embedded in the base template).
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/SKILL.md` (Phase 2, lines 104–117)
-- Modify: `understand-anything-plugin/skills/understand/file-analyzer-prompt.md` (add quick reference section)
+- Modify: `thalix-graph-plugin/skills/thalix-graph/SKILL.md` (Phase 2, lines 104–117)
+- Modify: `thalix-graph-plugin/skills/thalix-graph/file-analyzer-prompt.md` (add quick reference section)
 
 ### Step 1: Update the "Build the combined prompt template" block in SKILL.md Phase 2
 
@@ -403,8 +403,8 @@ Use these hints to improve tag and edge accuracy for common patterns. Your train
 ### Step 4: Commit
 
 ```bash
-git add understand-anything-plugin/skills/understand/SKILL.md \
-        understand-anything-plugin/skills/understand/file-analyzer-prompt.md
+git add thalix-graph-plugin/skills/thalix-graph/SKILL.md \
+        thalix-graph-plugin/skills/thalix-graph/file-analyzer-prompt.md
 git commit -m "perf(understand): remove addendum injection from Phase 2 batches, add compact inline hints to file-analyzer"
 ```
 
@@ -415,7 +415,7 @@ git commit -m "perf(understand): remove addendum injection from Phase 2 batches,
 Adds a new Step 8 to the project scanner script: parse import statements from every source file and resolve relative imports against the discovered file list. The resolved map is written into `scan-result.json` as `importMap`. This is the data that lets us eliminate `allProjectFiles` from every batch in Task 7.
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/project-scanner-prompt.md`
+- Modify: `thalix-graph-plugin/skills/thalix-graph/project-scanner-prompt.md`
 
 ### Step 1: Add Step 8 to the scanner script requirements
 
@@ -536,7 +536,7 @@ Re-read `project-scanner-prompt.md` and confirm:
 ### Step 5: Commit
 
 ```bash
-git add understand-anything-plugin/skills/understand/project-scanner-prompt.md
+git add thalix-graph-plugin/skills/thalix-graph/project-scanner-prompt.md
 git commit -m "perf(understand): extend scanner to pre-resolve imports, output importMap in scan-result.json"
 ```
 
@@ -547,7 +547,7 @@ git commit -m "perf(understand): extend scanner to pre-resolve imports, output i
 Removes `allProjectFiles` from the file-analyzer input schema and replaces it with `batchImportData` (pre-resolved imports for this batch's files only). Updates the extraction script section to skip import resolution entirely (already done by scanner). Updates the edge creation step to use `batchImportData` directly.
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/file-analyzer-prompt.md`
+- Modify: `thalix-graph-plugin/skills/thalix-graph/file-analyzer-prompt.md`
 
 ### Step 1: Update the input JSON schema (Script Requirements, step 1)
 
@@ -641,7 +641,7 @@ Update the metrics description to say:
 
 Find the `cat` command around line 113 that creates the input JSON:
 ```bash
-cat > $PROJECT_ROOT/.understand-anything/tmp/ua-file-analyzer-input-<batchIndex>.json << 'ENDJSON'
+cat > $PROJECT_ROOT/.thalix-graph/tmp/ua-file-analyzer-input-<batchIndex>.json << 'ENDJSON'
 {
   "projectRoot": "<project-root>",
   "allProjectFiles": [<full file list from scan>],
@@ -652,7 +652,7 @@ ENDJSON
 
 Replace with:
 ```bash
-cat > $PROJECT_ROOT/.understand-anything/tmp/ua-file-analyzer-input-<batchIndex>.json << 'ENDJSON'
+cat > $PROJECT_ROOT/.thalix-graph/tmp/ua-file-analyzer-input-<batchIndex>.json << 'ENDJSON'
 {
   "projectRoot": "<project-root>",
   "batchFiles": [<this batch's files>],
@@ -698,7 +698,7 @@ Re-read `file-analyzer-prompt.md` and confirm:
 ### Step 8: Commit
 
 ```bash
-git add understand-anything-plugin/skills/understand/file-analyzer-prompt.md
+git add thalix-graph-plugin/skills/thalix-graph/file-analyzer-prompt.md
 git commit -m "perf(understand): replace allProjectFiles with batchImportData in file-analyzer — import resolution now done by scanner"
 ```
 
@@ -709,13 +709,13 @@ git commit -m "perf(understand): replace allProjectFiles with batchImportData in
 Wires up the `importMap` from Phase 1 into per-batch `batchImportData` slices. Increases batch size from 5-10 to 20-30 files. Increases concurrency from 3 to 5. Removes `allProjectFiles` from the dispatch prompt.
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/SKILL.md` (Phase 0, Phase 1, Phase 2)
+- Modify: `thalix-graph-plugin/skills/thalix-graph/SKILL.md` (Phase 0, Phase 1, Phase 2)
 
 ### Step 1: Update Phase 1 to note importMap is now in scan-result.json
 
 Find Phase 1 (around line 62) where it says:
 ```
-After the subagent completes, read `$PROJECT_ROOT/.understand-anything/intermediate/scan-result.json` to get:
+After the subagent completes, read `$PROJECT_ROOT/.thalix-graph/intermediate/scan-result.json` to get:
 - Project name, description
 - Languages, frameworks
 - File list with line counts
@@ -765,7 +765,7 @@ Fill in batch-specific parameters below and dispatch:
 > Project: `<projectName>`
 > Languages: `<languages>`
 > Batch index: `<batchIndex>`
-> Write output to: `$PROJECT_ROOT/.understand-anything/intermediate/batch-<batchIndex>.json`
+> Write output to: `$PROJECT_ROOT/.thalix-graph/intermediate/batch-<batchIndex>.json`
 >
 > All project files (for import resolution):
 > `<full file path list from scan>`
@@ -791,7 +791,7 @@ Fill in batch-specific parameters below and dispatch:
 > Project: `<projectName>`
 > Languages: `<languages>`
 > Batch index: `<batchIndex>`
-> Write output to: `$PROJECT_ROOT/.understand-anything/intermediate/batch-<batchIndex>.json`
+> Write output to: `$PROJECT_ROOT/.thalix-graph/intermediate/batch-<batchIndex>.json`
 >
 > Pre-resolved import data for this batch (use this for all import edge creation — do NOT re-resolve imports from source):
 > ```json
@@ -829,7 +829,7 @@ Re-read SKILL.md Phase 2 in full and confirm:
 ### Step 6: Commit
 
 ```bash
-git add understand-anything-plugin/skills/understand/SKILL.md
+git add thalix-graph-plugin/skills/thalix-graph/SKILL.md
 git commit -m "perf(understand): wire importMap into batchImportData per batch, increase batch size 5-10→20-30, concurrency 3→5"
 ```
 
@@ -840,7 +840,7 @@ git commit -m "perf(understand): wire importMap into batchImportData per batch, 
 Per project convention, all four version files must stay in sync when changes are pushed.
 
 **Files:**
-- Modify: `understand-anything-plugin/package.json`
+- Modify: `thalix-graph-plugin/package.json`
 - Modify: `.claude-plugin/marketplace.json`
 - Modify: `.claude-plugin/plugin.json`
 - Modify: `.cursor-plugin/plugin.json`
@@ -848,7 +848,7 @@ Per project convention, all four version files must stay in sync when changes ar
 ### Step 1: Read current version
 
 ```bash
-node -e "const p = require('./understand-anything-plugin/package.json'); console.log(p.version)"
+node -e "const p = require('./thalix-graph-plugin/package.json'); console.log(p.version)"
 ```
 
 Expected: `1.2.1` (or whatever the current version is).
@@ -858,7 +858,7 @@ Expected: `1.2.1` (or whatever the current version is).
 New version: `1.2.2` (patch bump — internal optimization, no API changes).
 
 Update each file:
-- `understand-anything-plugin/package.json`: `"version": "1.2.2"`
+- `thalix-graph-plugin/package.json`: `"version": "1.2.2"`
 - `.claude-plugin/marketplace.json`: `"version": "1.2.2"` in `plugins[0]`
 - `.claude-plugin/plugin.json`: `"version": "1.2.2"`
 - `.cursor-plugin/plugin.json`: `"version": "1.2.2"`
@@ -866,7 +866,7 @@ Update each file:
 ### Step 3: Verify all four files match
 
 ```bash
-grep -r '"version"' understand-anything-plugin/package.json .claude-plugin/marketplace.json .claude-plugin/plugin.json .cursor-plugin/plugin.json
+grep -r '"version"' thalix-graph-plugin/package.json .claude-plugin/marketplace.json .claude-plugin/plugin.json .cursor-plugin/plugin.json
 ```
 
 All four should show `"version": "1.2.2"`.
@@ -874,7 +874,7 @@ All four should show `"version": "1.2.2"`.
 ### Step 4: Commit
 
 ```bash
-git add understand-anything-plugin/package.json \
+git add thalix-graph-plugin/package.json \
         .claude-plugin/marketplace.json \
         .claude-plugin/plugin.json \
         .cursor-plugin/plugin.json
@@ -885,15 +885,15 @@ git commit -m "chore: bump version to 1.2.2"
 
 ## Task 9: Build and smoke test
 
-Verifies all changes work end-to-end by running `/understand --full` against a real project.
+Verifies all changes work end-to-end by running `/thalix-graph --full` against a real project.
 
 **Files:** None (testing only)
 
 ### Step 1: Build the packages
 
 ```bash
-pnpm --filter @understand-anything/core build
-pnpm --filter @understand-anything/skill build
+pnpm --filter @thalix-graph/core build
+pnpm --filter @thalix-graph/skill build
 ```
 
 Expected: both build without errors.
@@ -901,22 +901,22 @@ Expected: both build without errors.
 ### Step 2: Find installed plugin version and copy to cache
 
 ```bash
-ls ~/.claude/plugins/cache/understand-anything/understand-anything/
+ls ~/.claude/plugins/cache/thalix-graph/thalix-graph/
 ```
 
 Note the version (e.g., `1.0.1`). Copy local build into the cache:
 
 ```bash
-VERSION=$(node -e "const p = require('./understand-anything-plugin/package.json'); console.log(p.version)")
-rm -rf ~/.claude/plugins/cache/understand-anything/understand-anything/$VERSION
-cp -R ./understand-anything-plugin ~/.claude/plugins/cache/understand-anything/understand-anything/$VERSION
+VERSION=$(node -e "const p = require('./thalix-graph-plugin/package.json'); console.log(p.version)")
+rm -rf ~/.claude/plugins/cache/thalix-graph/thalix-graph/$VERSION
+cp -R ./thalix-graph-plugin ~/.claude/plugins/cache/thalix-graph/thalix-graph/$VERSION
 ```
 
 ### Step 3: Smoke test on a small project (~20 files)
 
 Open a fresh Claude Code session in a small TypeScript project. Run:
 ```
-/understand --full
+/thalix-graph --full
 ```
 
 Verify:
@@ -928,17 +928,17 @@ Verify:
 
 ### Step 4: Smoke test on a larger project (~100+ files)
 
-Run `/understand --full` on a medium/large TypeScript+React project.
+Run `/thalix-graph --full` on a medium/large TypeScript+React project.
 
 Verify:
 - Batch count is ~4-6 (at 20-30 files per batch for 100 files), not 10-20
 - No errors about missing import resolution
-- `importMap` is present in `scan-result.json` (check `.understand-anything/intermediate/` before cleanup, or add a temporary debug log)
+- `importMap` is present in `scan-result.json` (check `.thalix-graph/intermediate/` before cleanup, or add a temporary debug log)
 - Graph quality is comparable to before (summaries are descriptive, layers are correct)
 
 ### Step 5: Test `--review` flag
 
-Run `/understand --full --review` on the same project.
+Run `/thalix-graph --full --review` on the same project.
 
 Verify:
 - Phase 6 now dispatches the LLM graph-reviewer subagent (not the inline script)

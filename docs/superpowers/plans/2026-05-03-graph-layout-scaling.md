@@ -43,13 +43,13 @@ packages/dashboard/
 ## Task 1: Dependencies + Vitest setup
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/package.json`
-- Create: `understand-anything-plugin/packages/dashboard/src/utils/__tests__/smoke.test.ts`
-- Modify: `understand-anything-plugin/packages/dashboard/vite.config.ts`
+- Modify: `thalix-graph-plugin/packages/dashboard/package.json`
+- Create: `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/smoke.test.ts`
+- Modify: `thalix-graph-plugin/packages/dashboard/vite.config.ts`
 
 - [ ] **Step 1: Add deps and devDeps to package.json**
 
-Edit `understand-anything-plugin/packages/dashboard/package.json`. Add to `dependencies`:
+Edit `thalix-graph-plugin/packages/dashboard/package.json`. Add to `dependencies`:
 
 ```json
     "elkjs": "^0.9.3",
@@ -73,7 +73,7 @@ Add to `scripts`:
 
 - [ ] **Step 2: Update vite.config.ts to register vitest**
 
-In `understand-anything-plugin/packages/dashboard/vite.config.ts` add a triple-slash reference at the top and a `test` block. Open the file, then at the very top add:
+In `thalix-graph-plugin/packages/dashboard/vite.config.ts` add a triple-slash reference at the top and a `test` block. Open the file, then at the very top add:
 
 ```ts
 /// <reference types="vitest" />
@@ -100,7 +100,7 @@ Expected: pnpm resolves and installs without errors.
 
 - [ ] **Step 4: Write smoke test**
 
-Create `understand-anything-plugin/packages/dashboard/src/utils/__tests__/smoke.test.ts`:
+Create `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/smoke.test.ts`:
 
 ```ts
 import { describe, it, expect } from "vitest";
@@ -128,7 +128,7 @@ describe("dependency smoke test", () => {
 - [ ] **Step 5: Run smoke test**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test
+pnpm --filter @thalix-graph/dashboard test
 ```
 
 Expected: 3 tests pass.
@@ -136,9 +136,9 @@ Expected: 3 tests pass.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/package.json \
-        understand-anything-plugin/packages/dashboard/vite.config.ts \
-        understand-anything-plugin/packages/dashboard/src/utils/__tests__/smoke.test.ts \
+git add thalix-graph-plugin/packages/dashboard/package.json \
+        thalix-graph-plugin/packages/dashboard/vite.config.ts \
+        thalix-graph-plugin/packages/dashboard/src/utils/__tests__/smoke.test.ts \
         pnpm-lock.yaml
 git commit -m "chore(dashboard): add elkjs, graphology, vitest"
 ```
@@ -148,17 +148,17 @@ git commit -m "chore(dashboard): add elkjs, graphology, vitest"
 ## Task 2: deriveContainers — folder strategy + edge cases
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/utils/containers.ts`
-- Create: `understand-anything-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts`
+- Create: `thalix-graph-plugin/packages/dashboard/src/utils/containers.ts`
+- Create: `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts`
 
 - [ ] **Step 1: Write failing tests**
 
-Create `understand-anything-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts`:
+Create `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts`:
 
 ```ts
 import { describe, it, expect } from "vitest";
 import { deriveContainers } from "../containers";
-import type { GraphNode, GraphEdge } from "@understand-anything/core/types";
+import type { GraphNode, GraphEdge } from "@thalix-graph/core/types";
 
 function node(id: string, filePath?: string): GraphNode {
   return {
@@ -250,20 +250,20 @@ describe("deriveContainers — folder strategy", () => {
 - [ ] **Step 2: Run tests to verify they fail**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test containers
+pnpm --filter @thalix-graph/dashboard test containers
 ```
 
 Expected: import error — `Cannot find module '../containers'`.
 
 - [ ] **Step 3: Implement `containers.ts`**
 
-Create `understand-anything-plugin/packages/dashboard/src/utils/containers.ts`:
+Create `thalix-graph-plugin/packages/dashboard/src/utils/containers.ts`:
 
 ```ts
 import type {
   GraphNode,
   GraphEdge,
-} from "@understand-anything/core/types";
+} from "@thalix-graph/core/types";
 import { detectCommunities } from "./louvain";
 
 export interface DerivedContainer {
@@ -401,10 +401,10 @@ export function deriveContainers(
 
 - [ ] **Step 4: Stub `louvain.ts` (real impl in Task 3)**
 
-Create `understand-anything-plugin/packages/dashboard/src/utils/louvain.ts`:
+Create `thalix-graph-plugin/packages/dashboard/src/utils/louvain.ts`:
 
 ```ts
-import type { GraphEdge } from "@understand-anything/core/types";
+import type { GraphEdge } from "@thalix-graph/core/types";
 
 /** Returns [nodeId, communityId] for every node provided. */
 export function detectCommunities(
@@ -421,7 +421,7 @@ export function detectCommunities(
 - [ ] **Step 5: Run tests**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test containers
+pnpm --filter @thalix-graph/dashboard test containers
 ```
 
 Expected: 6 tests pass.
@@ -429,9 +429,9 @@ Expected: 6 tests pass.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/utils/containers.ts \
-        understand-anything-plugin/packages/dashboard/src/utils/louvain.ts \
-        understand-anything-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts
+git add thalix-graph-plugin/packages/dashboard/src/utils/containers.ts \
+        thalix-graph-plugin/packages/dashboard/src/utils/louvain.ts \
+        thalix-graph-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts
 git commit -m "feat(dashboard): deriveContainers folder strategy"
 ```
 
@@ -440,8 +440,8 @@ git commit -m "feat(dashboard): deriveContainers folder strategy"
 ## Task 3: deriveContainers — community fallback (Louvain)
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/utils/louvain.ts`
-- Modify: `understand-anything-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/utils/louvain.ts`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts`
 
 - [ ] **Step 1: Add failing test for community fallback**
 
@@ -488,19 +488,19 @@ describe("deriveContainers — community fallback", () => {
 - [ ] **Step 2: Run tests, expect failure**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test containers
+pnpm --filter @thalix-graph/dashboard test containers
 ```
 
 Expected: the new tests fail because the louvain stub puts every node in community 0 (only 1 container after suppression).
 
 - [ ] **Step 3: Replace louvain stub with real implementation**
 
-Overwrite `understand-anything-plugin/packages/dashboard/src/utils/louvain.ts`:
+Overwrite `thalix-graph-plugin/packages/dashboard/src/utils/louvain.ts`:
 
 ```ts
 import Graph from "graphology";
 import louvain from "graphology-communities-louvain";
-import type { GraphEdge } from "@understand-anything/core/types";
+import type { GraphEdge } from "@thalix-graph/core/types";
 
 /**
  * Run Louvain community detection over the provided node set and the
@@ -542,7 +542,7 @@ export function detectCommunities(
 - [ ] **Step 4: Run tests**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test containers
+pnpm --filter @thalix-graph/dashboard test containers
 ```
 
 Expected: all 8 tests pass.
@@ -550,8 +550,8 @@ Expected: all 8 tests pass.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/utils/louvain.ts \
-        understand-anything-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts
+git add thalix-graph-plugin/packages/dashboard/src/utils/louvain.ts \
+        thalix-graph-plugin/packages/dashboard/src/utils/__tests__/containers.test.ts
 git commit -m "feat(dashboard): deriveContainers community fallback via Louvain"
 ```
 
@@ -560,17 +560,17 @@ git commit -m "feat(dashboard): deriveContainers community fallback via Louvain"
 ## Task 4: aggregateContainerEdges
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/utils/edgeAggregation.ts`
-- Create: `understand-anything-plugin/packages/dashboard/src/utils/__tests__/edgeAggregation.test.ts`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/utils/edgeAggregation.ts`
+- Create: `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/edgeAggregation.test.ts`
 
 - [ ] **Step 1: Write failing tests**
 
-Create `understand-anything-plugin/packages/dashboard/src/utils/__tests__/edgeAggregation.test.ts`:
+Create `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/edgeAggregation.test.ts`:
 
 ```ts
 import { describe, it, expect } from "vitest";
 import { aggregateContainerEdges } from "../edgeAggregation";
-import type { GraphEdge } from "@understand-anything/core/types";
+import type { GraphEdge } from "@thalix-graph/core/types";
 
 const ce = (source: string, target: string, type: string = "calls"): GraphEdge =>
   ({ source, target, type }) as GraphEdge;
@@ -634,17 +634,17 @@ describe("aggregateContainerEdges", () => {
 - [ ] **Step 2: Run tests, expect failure**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test edgeAggregation
+pnpm --filter @thalix-graph/dashboard test edgeAggregation
 ```
 
 Expected: import error — `aggregateContainerEdges` not exported.
 
 - [ ] **Step 3: Implement**
 
-Append to `understand-anything-plugin/packages/dashboard/src/utils/edgeAggregation.ts`:
+Append to `thalix-graph-plugin/packages/dashboard/src/utils/edgeAggregation.ts`:
 
 ```ts
-import type { GraphEdge } from "@understand-anything/core/types";
+import type { GraphEdge } from "@thalix-graph/core/types";
 
 export interface AggregatedContainerEdge {
   sourceContainerId: string;
@@ -720,7 +720,7 @@ export function aggregateContainerEdges(
 - [ ] **Step 4: Run tests**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test edgeAggregation
+pnpm --filter @thalix-graph/dashboard test edgeAggregation
 ```
 
 Expected: 5 tests pass.
@@ -728,8 +728,8 @@ Expected: 5 tests pass.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/utils/edgeAggregation.ts \
-        understand-anything-plugin/packages/dashboard/src/utils/__tests__/edgeAggregation.test.ts
+git add thalix-graph-plugin/packages/dashboard/src/utils/edgeAggregation.ts \
+        thalix-graph-plugin/packages/dashboard/src/utils/__tests__/edgeAggregation.test.ts
 git commit -m "feat(dashboard): aggregateContainerEdges (directional, types-set)"
 ```
 
@@ -738,12 +738,12 @@ git commit -m "feat(dashboard): aggregateContainerEdges (directional, types-set)
 ## Task 5: ELK input repair
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/utils/elk-layout.ts`
-- Create: `understand-anything-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts`
+- Create: `thalix-graph-plugin/packages/dashboard/src/utils/elk-layout.ts`
+- Create: `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts`
 
 - [ ] **Step 1: Write failing tests for repair functions**
 
-Create `understand-anything-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts`:
+Create `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts`:
 
 ```ts
 import { describe, it, expect } from "vitest";
@@ -823,18 +823,18 @@ describe("repairElkInput", () => {
 - [ ] **Step 2: Run tests, expect failure**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test elk-layout
+pnpm --filter @thalix-graph/dashboard test elk-layout
 ```
 
 Expected: import error — `../elk-layout` not found.
 
 - [ ] **Step 3: Implement repairElkInput**
 
-Create `understand-anything-plugin/packages/dashboard/src/utils/elk-layout.ts`:
+Create `thalix-graph-plugin/packages/dashboard/src/utils/elk-layout.ts`:
 
 ```ts
 import ELK from "elkjs/lib/elk.bundled.js";
-import type { GraphIssue } from "@understand-anything/core/schema";
+import type { GraphIssue } from "@thalix-graph/core/schema";
 
 export interface ElkChild {
   id: string;
@@ -1068,7 +1068,7 @@ export async function applyElkLayout(
 - [ ] **Step 4: Run tests**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test elk-layout
+pnpm --filter @thalix-graph/dashboard test elk-layout
 ```
 
 Expected: 5 tests pass.
@@ -1076,8 +1076,8 @@ Expected: 5 tests pass.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/utils/elk-layout.ts \
-        understand-anything-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts
+git add thalix-graph-plugin/packages/dashboard/src/utils/elk-layout.ts \
+        thalix-graph-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts
 git commit -m "feat(dashboard): elk-layout repair pipeline + applyElkLayout"
 ```
 
@@ -1086,7 +1086,7 @@ git commit -m "feat(dashboard): elk-layout repair pipeline + applyElkLayout"
 ## Task 6: applyElkLayout integration test
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts`
 
 - [ ] **Step 1: Add integration test**
 
@@ -1133,7 +1133,7 @@ describe("applyElkLayout", () => {
 - [ ] **Step 2: Run tests**
 
 ```bash
-pnpm --filter @understand-anything/dashboard test elk-layout
+pnpm --filter @thalix-graph/dashboard test elk-layout
 ```
 
 Expected: 7 tests pass.
@@ -1141,7 +1141,7 @@ Expected: 7 tests pass.
 - [ ] **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts
+git add thalix-graph-plugin/packages/dashboard/src/utils/__tests__/elk-layout.test.ts
 git commit -m "test(dashboard): applyElkLayout integration cases"
 ```
 
@@ -1150,11 +1150,11 @@ git commit -m "test(dashboard): applyElkLayout integration cases"
 ## Task 7: Store extensions
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/store.ts`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/store.ts`
 
 - [ ] **Step 1: Read current store**
 
-Open `understand-anything-plugin/packages/dashboard/src/store.ts` and locate the `DashboardStore` interface (around line 62) and the `create<DashboardStore>` initializer.
+Open `thalix-graph-plugin/packages/dashboard/src/store.ts` and locate the `DashboardStore` interface (around line 62) and the `create<DashboardStore>` initializer.
 
 - [ ] **Step 2: Add fields to interface**
 
@@ -1236,7 +1236,7 @@ Find `setGraph` (or whichever action loads a new graph). Inside its body, add a 
 - [ ] **Step 5: Sanity-check by building**
 
 ```bash
-pnpm --filter @understand-anything/dashboard build
+pnpm --filter @thalix-graph/dashboard build
 ```
 
 Expected: build succeeds.
@@ -1244,7 +1244,7 @@ Expected: build succeeds.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/store.ts
+git add thalix-graph-plugin/packages/dashboard/src/store.ts
 git commit -m "feat(dashboard): store fields for expanded containers + layout cache"
 ```
 
@@ -1253,11 +1253,11 @@ git commit -m "feat(dashboard): store fields for expanded containers + layout ca
 ## Task 8: ContainerNode component
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/components/ContainerNode.tsx`
+- Create: `thalix-graph-plugin/packages/dashboard/src/components/ContainerNode.tsx`
 
 - [ ] **Step 1: Create the component**
 
-Create `understand-anything-plugin/packages/dashboard/src/components/ContainerNode.tsx`:
+Create `thalix-graph-plugin/packages/dashboard/src/components/ContainerNode.tsx`:
 
 ```tsx
 import { memo } from "react";
@@ -1350,7 +1350,7 @@ export default ContainerNode;
 - [ ] **Step 2: Build to verify it type-checks**
 
 ```bash
-pnpm --filter @understand-anything/dashboard build
+pnpm --filter @thalix-graph/dashboard build
 ```
 
 Expected: build succeeds.
@@ -1358,7 +1358,7 @@ Expected: build succeeds.
 - [ ] **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/ContainerNode.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/ContainerNode.tsx
 git commit -m "feat(dashboard): ContainerNode component (visual + click toggle)"
 ```
 
@@ -1367,7 +1367,7 @@ git commit -m "feat(dashboard): ContainerNode component (visual + click toggle)"
 ## Task 9: Switch overview-level layout to ELK
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
 
 - [ ] **Step 1: Read current useOverviewGraph**
 
@@ -1480,8 +1480,8 @@ In the browser, open the project overview view (the layer-cluster level). Expect
 - [ ] **Step 5: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx \
-        understand-anything-plugin/packages/dashboard/src/utils/layout.ts
+git add thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx \
+        thalix-graph-plugin/packages/dashboard/src/utils/layout.ts
 git commit -m "feat(dashboard): overview view uses ELK"
 ```
 
@@ -1490,7 +1490,7 @@ git commit -m "feat(dashboard): overview view uses ELK"
 ## Task 10: Switch DomainGraphView to ELK
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/DomainGraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/DomainGraphView.tsx`
 
 - [ ] **Step 1: Read current DomainGraphView**
 
@@ -1526,7 +1526,7 @@ Match the deps array exactly to whatever the original `useMemo` used.
 - [ ] **Step 3: Build + manual smoke**
 
 ```bash
-pnpm --filter @understand-anything/dashboard build
+pnpm --filter @thalix-graph/dashboard build
 pnpm dev:dashboard
 ```
 
@@ -1535,7 +1535,7 @@ Open a graph with domain data and switch to the Domain view. Expected: nodes ren
 - [ ] **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/DomainGraphView.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/DomainGraphView.tsx
 git commit -m "feat(dashboard): DomainGraphView uses ELK"
 ```
 
@@ -1544,7 +1544,7 @@ git commit -m "feat(dashboard): DomainGraphView uses ELK"
 ## Task 11: Layer-detail Stage 1
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
 
 This task replaces dagre with ELK in `useLayerDetailTopology` AND introduces `deriveContainers` + edge aggregation, but renders containers as opaque nodes only (no children visible). Stage 2 expansion is wired in Task 12.
 
@@ -1731,7 +1731,7 @@ Drill into a layer in microservices-demo (or any sample). Expected: containers v
 - [ ] **Step 6: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx
 git commit -m "feat(dashboard): layer-detail Stage 1 — containers + ELK"
 ```
 
@@ -1740,7 +1740,7 @@ git commit -m "feat(dashboard): layer-detail Stage 1 — containers + ELK"
 ## Task 12: Layer-detail Stage 2 + edge expansion
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
 
 - [ ] **Step 1: Add Stage 2 effect**
 
@@ -1874,7 +1874,7 @@ Drill into a layer. Click a container. Expected: container shows children laid o
 - [ ] **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx
 git commit -m "feat(dashboard): layer-detail Stage 2 — lazy children layout + edge expansion"
 ```
 
@@ -1883,7 +1883,7 @@ git commit -m "feat(dashboard): layer-detail Stage 2 — lazy children layout + 
 ## Task 13: Auto-expand triggers (zoom + search/focus/tour)
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
 
 - [ ] **Step 1: Zoom-driven auto-expand inside the ReactFlow component**
 
@@ -1972,7 +1972,7 @@ pnpm dev:dashboard
 - [ ] **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx
 git commit -m "feat(dashboard): auto-expand on zoom, focus, and tour"
 ```
 
@@ -1981,7 +1981,7 @@ git commit -m "feat(dashboard): auto-expand on zoom, focus, and tour"
 ## Task 14: Container visual overlays — search hit, diff, focused-via-child
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
 
 - [ ] **Step 1: Compute container overlay data in `useLayerDetailGraph`**
 
@@ -2035,7 +2035,7 @@ pnpm dev:dashboard
 - [ ] **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx
 git commit -m "feat(dashboard): container overlays — search/diff/focus"
 ```
 
@@ -2044,7 +2044,7 @@ git commit -m "feat(dashboard): container overlays — search/diff/focus"
 ## Task 15: Stage 2 size-deviation re-layout
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
 
 - [ ] **Step 1: Detect deviation after Stage 2**
 
@@ -2090,8 +2090,8 @@ Drill into a layer with a folder that has many files. Click to expand. The conta
 - [ ] **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx \
-        understand-anything-plugin/packages/dashboard/src/store.ts
+git add thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx \
+        thalix-graph-plugin/packages/dashboard/src/store.ts
 git commit -m "feat(dashboard): Stage 2 size-deviation triggers Stage 1 re-layout"
 ```
 
@@ -2100,9 +2100,9 @@ git commit -m "feat(dashboard): Stage 2 size-deviation triggers Stage 1 re-layou
 ## Task 16: WarningBanner copy for layout issues + Computing layout overlay
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/WarningBanner.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/store.ts`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/WarningBanner.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/store.ts`
 
 - [ ] **Step 1: Add layout-issue funnel to store**
 
@@ -2143,7 +2143,7 @@ const hasFatal = issues.some((i) => i.level === "fatal");
 const lines = hasFatal
   ? [
       "Some of these issues look like dashboard rendering bugs.",
-      "Please file an issue at github.com/Lum1104/Understand-Anything/issues with the text below.",
+      "Please file an issue at github.com/manateeit/Thalix-Graph/issues with the text below.",
       "",
     ]
   : [
@@ -2192,11 +2192,11 @@ pnpm dev:dashboard
 - [ ] **Step 7: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/WarningBanner.tsx \
-        understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx \
-        understand-anything-plugin/packages/dashboard/src/components/DomainGraphView.tsx \
-        understand-anything-plugin/packages/dashboard/src/store.ts \
-        understand-anything-plugin/packages/dashboard/src/App.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/WarningBanner.tsx \
+        thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx \
+        thalix-graph-plugin/packages/dashboard/src/components/DomainGraphView.tsx \
+        thalix-graph-plugin/packages/dashboard/src/store.ts \
+        thalix-graph-plugin/packages/dashboard/src/App.tsx
 git commit -m "feat(dashboard): layout-issue banner + Computing layout overlay"
 ```
 
@@ -2205,11 +2205,11 @@ git commit -m "feat(dashboard): layout-issue banner + Computing layout overlay"
 ## Task 17: Performance benchmark
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/scripts/benchmark-layout.mjs`
+- Create: `thalix-graph-plugin/packages/dashboard/scripts/benchmark-layout.mjs`
 
 - [ ] **Step 1: Write benchmark**
 
-Create `understand-anything-plugin/packages/dashboard/scripts/benchmark-layout.mjs`:
+Create `thalix-graph-plugin/packages/dashboard/scripts/benchmark-layout.mjs`:
 
 ```js
 import { performance } from "node:perf_hooks";
@@ -2248,13 +2248,13 @@ await bench("Stage1", 3000);
 - [ ] **Step 2: Build dashboard so the script can import dist**
 
 ```bash
-pnpm --filter @understand-anything/dashboard build
+pnpm --filter @thalix-graph/dashboard build
 ```
 
 - [ ] **Step 3: Run benchmark**
 
 ```bash
-node understand-anything-plugin/packages/dashboard/scripts/benchmark-layout.mjs
+node thalix-graph-plugin/packages/dashboard/scripts/benchmark-layout.mjs
 ```
 
 Expected: prints three lines. Verify Stage 1 < 200ms at 500 nodes, < 500ms at 3000 nodes per spec §8.3.
@@ -2264,7 +2264,7 @@ If a budget is missed, **investigate** — don't lower the budget. Likely culpri
 - [ ] **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/scripts/benchmark-layout.mjs
+git add thalix-graph-plugin/packages/dashboard/scripts/benchmark-layout.mjs
 git commit -m "test(dashboard): layout perf benchmark script"
 ```
 

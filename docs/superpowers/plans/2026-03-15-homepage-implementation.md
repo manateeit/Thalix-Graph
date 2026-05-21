@@ -2,7 +2,7 @@
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Build a cinematic, scroll-driven project homepage for Understand Anything using Astro, deployed to GitHub Pages via `gh-pages` branch.
+**Goal:** Build a cinematic, scroll-driven project homepage for Thalix Graph using Astro, deployed to GitHub Pages via `gh-pages` branch.
 
 **Architecture:** Astro SSG project in `homepage/` on main. Self-hosted fonts (DM Serif Display, Inter, JetBrains Mono) with robust fallbacks. Pure CSS animations triggered by `IntersectionObserver`. GitHub Actions workflow builds and deploys to `gh-pages` on push.
 
@@ -25,7 +25,7 @@
 **Step 1: Initialize Astro project**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph
 mkdir -p homepage
 cd homepage
 pnpm create astro@latest . -- --template minimal --no-install --no-git --typescript strict
@@ -42,14 +42,14 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://lum1104.github.io',
-  base: '/Understand-Anything',
+  base: '/Thalix-Graph',
 });
 ```
 
 **Step 3: Verify the project builds**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm install
 pnpm build
 ```
@@ -102,7 +102,7 @@ Create `homepage/src/styles/global.css`:
 /* Font declarations — self-hosted, no external CDN dependency */
 @font-face {
   font-family: 'DM Serif Display';
-  src: url('/Understand-Anything/fonts/DMSerifDisplay-Regular.woff2') format('woff2');
+  src: url('/Thalix-Graph/fonts/DMSerifDisplay-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -110,7 +110,7 @@ Create `homepage/src/styles/global.css`:
 
 @font-face {
   font-family: 'Inter';
-  src: url('/Understand-Anything/fonts/Inter-Regular.woff2') format('woff2');
+  src: url('/Thalix-Graph/fonts/Inter-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -118,7 +118,7 @@ Create `homepage/src/styles/global.css`:
 
 @font-face {
   font-family: 'Inter';
-  src: url('/Understand-Anything/fonts/Inter-SemiBold.woff2') format('woff2');
+  src: url('/Thalix-Graph/fonts/Inter-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -126,7 +126,7 @@ Create `homepage/src/styles/global.css`:
 
 @font-face {
   font-family: 'JetBrains Mono';
-  src: url('/Understand-Anything/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  src: url('/Thalix-Graph/fonts/JetBrainsMono-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -232,7 +232,7 @@ const { title } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Turn any codebase into an interactive knowledge graph you can explore, search, and learn from." />
-    <link rel="icon" type="image/svg+xml" href="/Understand-Anything/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/Thalix-Graph/favicon.svg" />
     <title>{title}</title>
   </head>
   <body>
@@ -248,7 +248,7 @@ const { title } = Astro.props;
 **Step 4: Build and verify fonts load**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm build
 ```
 
@@ -274,12 +274,12 @@ Create `homepage/src/components/Nav.astro`:
 
 ```astro
 ---
-const githubUrl = 'https://github.com/Lum1104/Understand-Anything';
+const githubUrl = 'https://github.com/manateeit/Thalix-Graph';
 ---
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="/Understand-Anything/" class="nav-logo">Understand Anything</a>
+    <a href="/Thalix-Graph/" class="nav-logo">Thalix Graph</a>
     <div class="nav-links">
       <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="nav-github">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -392,7 +392,7 @@ import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 ---
 
-<Layout title="Understand Anything">
+<Layout title="Thalix Graph">
   <Nav />
   <main style="height: 200vh; padding-top: 100px;">
     <p>Nav test — scroll to see transparency change</p>
@@ -403,7 +403,7 @@ import Nav from '../components/Nav.astro';
 **Step 3: Build and verify**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm build
 ```
 
@@ -427,8 +427,8 @@ git commit -m "feat(homepage): add floating nav bar with scroll effect"
 **Step 1: Copy hero image**
 
 ```bash
-mkdir -p /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage/public/images
-cp /Users/yuxianglin/Desktop/opensource/Understand-Anything/assets/hero.jpg /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage/public/images/hero.jpg
+mkdir -p /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage/public/images
+cp /Users/yuxianglin/Desktop/opensource/Thalix-Graph/assets/hero.jpg /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage/public/images/hero.jpg
 ```
 
 **Step 2: Create Hero component**
@@ -437,12 +437,12 @@ Create `homepage/src/components/Hero.astro`:
 
 ```astro
 ---
-const githubUrl = 'https://github.com/Lum1104/Understand-Anything';
+const githubUrl = 'https://github.com/manateeit/Thalix-Graph';
 ---
 
 <section class="hero">
   <div class="hero-bg">
-    <img src="/Understand-Anything/images/hero.jpg" alt="" class="hero-bg-img" loading="eager" />
+    <img src="/Thalix-Graph/images/hero.jpg" alt="" class="hero-bg-img" loading="eager" />
     <div class="hero-overlay"></div>
   </div>
   <div class="hero-content">
@@ -566,7 +566,7 @@ const githubUrl = 'https://github.com/Lum1104/Understand-Anything';
 **Step 3: Build and verify**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm build
 ```
 
@@ -588,7 +588,7 @@ git commit -m "feat(homepage): add full-viewport hero section with gradient over
 **Step 1: Copy dashboard screenshot**
 
 ```bash
-cp /Users/yuxianglin/Desktop/opensource/Understand-Anything/assets/overview.png /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage/public/images/overview.png
+cp /Users/yuxianglin/Desktop/opensource/Thalix-Graph/assets/overview.png /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage/public/images/overview.png
 ```
 
 **Step 2: Create Showcase component**
@@ -605,8 +605,8 @@ Create `homepage/src/components/Showcase.astro`:
       <span class="dot green"></span>
     </div>
     <img
-      src="/Understand-Anything/images/overview.png"
-      alt="Understand Anything dashboard showing an interactive knowledge graph of a codebase"
+      src="/Thalix-Graph/images/overview.png"
+      alt="Thalix Graph dashboard showing an interactive knowledge graph of a codebase"
       class="showcase-img"
       loading="lazy"
     />
@@ -672,7 +672,7 @@ Create `homepage/src/components/Showcase.astro`:
 **Step 3: Build and verify**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm build
 ```
 
@@ -786,7 +786,7 @@ const features = [
 **Step 2: Build and verify**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm build
 ```
 
@@ -817,9 +817,9 @@ Create `homepage/src/components/Install.astro`:
         <span class="install-code-dot"></span>
         <span class="install-code-label">Claude Code</span>
       </div>
-      <pre><code><span class="cmd">/plugin marketplace add</span> Lum1104/Understand-Anything
-<span class="cmd">/plugin install</span> understand-anything
-<span class="cmd">/understand</span></code></pre>
+      <pre><code><span class="cmd">/plugin marketplace add</span> manateeit/Thalix-Graph
+<span class="cmd">/plugin install</span> thalix-graph
+<span class="cmd">/thalix-graph</span></code></pre>
     </div>
     <p class="install-note">Works with <strong>Claude Code</strong> — Anthropic's official CLI for Claude.</p>
   </div>
@@ -904,7 +904,7 @@ Create `homepage/src/components/Install.astro`:
 **Step 2: Build and verify**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm build
 ```
 
@@ -928,12 +928,12 @@ Create `homepage/src/components/Footer.astro`:
 
 ```astro
 ---
-const githubUrl = 'https://github.com/Lum1104/Understand-Anything';
+const githubUrl = 'https://github.com/manateeit/Thalix-Graph';
 ---
 
 <footer class="footer">
   <div class="footer-inner">
-    <span class="footer-logo">Understand Anything</span>
+    <span class="footer-logo">Thalix Graph</span>
     <div class="footer-links">
       <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-sep">·</span>
@@ -993,7 +993,7 @@ const githubUrl = 'https://github.com/Lum1104/Understand-Anything';
 **Step 2: Build and verify**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm build
 ```
 
@@ -1026,7 +1026,7 @@ import Install from '../components/Install.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="Understand Anything — Turn any codebase into a knowledge graph">
+<Layout title="Thalix Graph — Turn any codebase into a knowledge graph">
   <Nav />
   <Hero />
   <Showcase />
@@ -1055,7 +1055,7 @@ import Footer from '../components/Footer.astro';
 **Step 2: Build and verify the full page**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm build
 ```
 
@@ -1064,7 +1064,7 @@ Expected: Build succeeds. `dist/index.html` contains all sections.
 **Step 3: Preview locally**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm preview
 ```
 
@@ -1087,7 +1087,7 @@ git commit -m "feat(homepage): assemble full page with scroll-reveal observer"
 **Step 1: Create the workflow file**
 
 ```bash
-mkdir -p /Users/yuxianglin/Desktop/opensource/Understand-Anything/.github/workflows
+mkdir -p /Users/yuxianglin/Desktop/opensource/Thalix-Graph/.github/workflows
 ```
 
 Create `.github/workflows/deploy-homepage.yml`:
@@ -1192,7 +1192,7 @@ git commit -m "feat(homepage): add favicon"
 **Step 1: Full clean build**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 rm -rf dist node_modules
 pnpm install && pnpm build
 ```
@@ -1202,7 +1202,7 @@ Expected: Build succeeds with no warnings.
 **Step 2: Local preview and manual check**
 
 ```bash
-cd /Users/yuxianglin/Desktop/opensource/Understand-Anything/homepage
+cd /Users/yuxianglin/Desktop/opensource/Thalix-Graph/homepage
 pnpm preview
 ```
 
@@ -1223,7 +1223,7 @@ Verify in browser:
 Add a "Homepage" link near the top of the README, after the badges section. Add a single line:
 
 ```markdown
-**[Homepage](https://understand-anything.com)** | **[GitHub](https://github.com/Lum1104/Understand-Anything)**
+**[Homepage](https://thalix-graph.com)** | **[GitHub](https://github.com/manateeit/Thalix-Graph)**
 ```
 
 **Step 4: Final commit**

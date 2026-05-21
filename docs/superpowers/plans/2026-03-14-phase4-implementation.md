@@ -1,8 +1,8 @@
-# Understand Anything — Phase 4 (Advanced) Implementation Plan
+# Thalix Graph — Phase 4 (Advanced) Implementation Plan
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Add the "Advanced" layer — three new skill commands (`/understand-diff`, `/understand-explain`, `/understand-onboard`), a community plugin system, and optional embedding-based semantic search.
+**Goal:** Add the "Advanced" layer — three new skill commands (`/thalix-graph-diff`, `/thalix-graph-explain`, `/thalix-graph-onboard`), a community plugin system, and optional embedding-based semantic search.
 
 **Architecture:** Extends the skill package with three new Claude Code skill definitions + supporting core utilities. Adds a plugin registry to core for community extensibility. Optionally adds embedding-based search as an upgrade path from the existing fuse.js search.
 
@@ -13,9 +13,9 @@
 ## Dependency Graph
 
 ```
-Task 1 (understand-diff) ─── (independent)
-Task 2 (understand-explain) ─── (independent)
-Task 3 (understand-onboard) ─── (independent)
+Task 1 (thalix-graph-diff) ─── (independent)
+Task 2 (thalix-graph-explain) ─── (independent)
+Task 3 (thalix-graph-onboard) ─── (independent)
 Task 4 (Plugin Registry Core) ───→ Task 5 (Plugin CLI Integration)
 Task 6 (Embedding Search Core) ───→ Task 7 (Embedding Dashboard)
 ```
@@ -24,15 +24,15 @@ Tasks 1, 2, 3, 4, 6 are fully independent and can be implemented in any order.
 
 ---
 
-## Task 1: /understand-diff Skill — PR/Diff Analysis
+## Task 1: /thalix-graph-diff Skill — PR/Diff Analysis
 
 **Files:**
 - Create: `packages/skill/src/diff-analyzer.ts`
 - Create: `packages/skill/src/__tests__/diff-analyzer.test.ts`
-- Create: `packages/skill/.claude/skills/understand-diff.md`
+- Create: `packages/skill/.claude/skills/thalix-graph-diff.md`
 - Modify: `packages/skill/src/index.ts` (add exports)
 
-**Context:** The `/understand-diff` skill analyzes the current git diff (or PR) against the knowledge graph. It maps changed files to affected nodes, identifies impacted relationships and layers, and generates a structured analysis of changes, affected areas, and risks. This is designed to run inside Claude Code where the LLM can read the analysis and explain it to the user.
+**Context:** The `/thalix-graph-diff` skill analyzes the current git diff (or PR) against the knowledge graph. It maps changed files to affected nodes, identifies impacted relationships and layers, and generates a structured analysis of changes, affected areas, and risks. This is designed to run inside Claude Code where the LLM can read the analysis and explain it to the user.
 
 **Step 1: Write failing tests**
 
@@ -40,7 +40,7 @@ Tasks 1, 2, 3, 4, 6 are fully independent and can be implemented in any order.
 // packages/skill/src/__tests__/diff-analyzer.test.ts
 import { describe, it, expect } from "vitest";
 import { buildDiffContext, formatDiffAnalysis } from "../diff-analyzer.js";
-import type { KnowledgeGraph } from "@understand-anything/core";
+import type { KnowledgeGraph } from "@thalix-graph/core";
 
 const sampleGraph: KnowledgeGraph = {
   version: "1.0.0",
@@ -158,7 +158,7 @@ cd packages/skill && pnpm test -- --reporter verbose src/__tests__/diff-analyzer
 
 ```typescript
 // packages/skill/src/diff-analyzer.ts
-import type { KnowledgeGraph, GraphNode, GraphEdge, Layer } from "@understand-anything/core";
+import type { KnowledgeGraph, GraphNode, GraphEdge, Layer } from "@thalix-graph/core";
 
 export interface DiffContext {
   projectName: string;
@@ -361,20 +361,20 @@ export {
 **Step 6: Create the skill definition**
 
 ```markdown
-<!-- packages/skill/.claude/skills/understand-diff.md -->
+<!-- packages/skill/.claude/skills/thalix-graph-diff.md -->
 ---
-name: understand-diff
+name: thalix-graph-diff
 description: Analyze current git diff or PR against the knowledge graph to identify changes, impact, and risks
 ---
 
-# /understand-diff
+# /thalix-graph-diff
 
-Analyze the current code changes against the knowledge graph at `.understand-anything/knowledge-graph.json`.
+Analyze the current code changes against the knowledge graph at `.thalix-graph/knowledge-graph.json`.
 
 ## Instructions
 
-1. Read the knowledge graph file at `.understand-anything/knowledge-graph.json` in the current project root
-2. If the file doesn't exist, tell the user to run `/understand` first
+1. Read the knowledge graph file at `.thalix-graph/knowledge-graph.json` in the current project root
+2. If the file doesn't exist, tell the user to run `/thalix-graph` first
 3. Get the current diff:
    - If on a branch with uncommitted changes: `git diff --name-only`
    - If on a feature branch: `git diff main...HEAD --name-only` (or the base branch)
@@ -400,21 +400,21 @@ cd packages/skill && pnpm build && pnpm test
 **Step 8: Commit**
 
 ```bash
-git add packages/skill/src/diff-analyzer.ts packages/skill/src/__tests__/diff-analyzer.test.ts packages/skill/src/index.ts packages/skill/.claude/skills/understand-diff.md
-git commit -m "feat(skill): add /understand-diff command for PR/diff analysis"
+git add packages/skill/src/diff-analyzer.ts packages/skill/src/__tests__/diff-analyzer.test.ts packages/skill/src/index.ts packages/skill/.claude/skills/thalix-graph-diff.md
+git commit -m "feat(skill): add /thalix-graph-diff command for PR/diff analysis"
 ```
 
 ---
 
-## Task 2: /understand-explain Skill — Deep-Dive on Files
+## Task 2: /thalix-graph-explain Skill — Deep-Dive on Files
 
 **Files:**
 - Create: `packages/skill/src/explain-builder.ts`
 - Create: `packages/skill/src/__tests__/explain-builder.test.ts`
-- Create: `packages/skill/.claude/skills/understand-explain.md`
+- Create: `packages/skill/.claude/skills/thalix-graph-explain.md`
 - Modify: `packages/skill/src/index.ts` (add exports)
 
-**Context:** The `/understand-explain <path>` skill provides a deep-dive explanation of a specific file or function. It gathers all nodes that belong to that file, their connections, layer membership, and constructs a comprehensive context for the LLM to explain the component. This differs from `/understand-chat` which answers any question — `/understand-explain` is focused on thorough explanation of a single component.
+**Context:** The `/thalix-graph-explain <path>` skill provides a deep-dive explanation of a specific file or function. It gathers all nodes that belong to that file, their connections, layer membership, and constructs a comprehensive context for the LLM to explain the component. This differs from `/thalix-graph-chat` which answers any question — `/thalix-graph-explain` is focused on thorough explanation of a single component.
 
 **Step 1: Write failing tests**
 
@@ -422,7 +422,7 @@ git commit -m "feat(skill): add /understand-diff command for PR/diff analysis"
 // packages/skill/src/__tests__/explain-builder.test.ts
 import { describe, it, expect } from "vitest";
 import { buildExplainContext, formatExplainPrompt } from "../explain-builder.js";
-import type { KnowledgeGraph } from "@understand-anything/core";
+import type { KnowledgeGraph } from "@thalix-graph/core";
 
 const sampleGraph: KnowledgeGraph = {
   version: "1.0.0",
@@ -514,7 +514,7 @@ cd packages/skill && pnpm test -- --reporter verbose src/__tests__/explain-build
 
 ```typescript
 // packages/skill/src/explain-builder.ts
-import type { KnowledgeGraph, GraphNode, GraphEdge, Layer } from "@understand-anything/core";
+import type { KnowledgeGraph, GraphNode, GraphEdge, Layer } from "@thalix-graph/core";
 
 export interface ExplainContext {
   projectName: string;
@@ -619,7 +619,7 @@ export function formatExplainPrompt(ctx: ExplainContext): string {
       `The path "${ctx.path}" was not found in the knowledge graph for ${ctx.projectName}.`,
       ``,
       `Possible reasons:`,
-      `- The file hasn't been analyzed yet — try running /understand first`,
+      `- The file hasn't been analyzed yet — try running /thalix-graph first`,
       `- The path may be different in the graph — check the exact file path`,
       `- The file may have been deleted or renamed since the last analysis`,
     ].join("\n");
@@ -710,22 +710,22 @@ export {
 } from "./explain-builder.js";
 ```
 
-Create `packages/skill/.claude/skills/understand-explain.md`:
+Create `packages/skill/.claude/skills/thalix-graph-explain.md`:
 ```markdown
 ---
-name: understand-explain
+name: thalix-graph-explain
 description: Deep-dive explanation of a specific file or function using the knowledge graph
 arguments: path
 ---
 
-# /understand-explain
+# /thalix-graph-explain
 
 Provide a thorough, in-depth explanation of a specific code component.
 
 ## Instructions
 
-1. Read the knowledge graph file at `.understand-anything/knowledge-graph.json`
-2. If it doesn't exist, tell the user to run `/understand` first
+1. Read the knowledge graph file at `.thalix-graph/knowledge-graph.json`
+2. If it doesn't exist, tell the user to run `/thalix-graph` first
 3. Find the component matching the path: "${ARGUMENTS}"
    - Supports file paths: `src/auth/login.ts`
    - Supports function notation: `src/auth/login.ts:verifyToken`
@@ -747,21 +747,21 @@ cd packages/skill && pnpm build && pnpm test
 **Step 7: Commit**
 
 ```bash
-git add packages/skill/src/explain-builder.ts packages/skill/src/__tests__/explain-builder.test.ts packages/skill/src/index.ts packages/skill/.claude/skills/understand-explain.md
-git commit -m "feat(skill): add /understand-explain command for deep-dive file analysis"
+git add packages/skill/src/explain-builder.ts packages/skill/src/__tests__/explain-builder.test.ts packages/skill/src/index.ts packages/skill/.claude/skills/thalix-graph-explain.md
+git commit -m "feat(skill): add /thalix-graph-explain command for deep-dive file analysis"
 ```
 
 ---
 
-## Task 3: /understand-onboard Skill — Onboarding Guide Generation
+## Task 3: /thalix-graph-onboard Skill — Onboarding Guide Generation
 
 **Files:**
 - Create: `packages/skill/src/onboard-builder.ts`
 - Create: `packages/skill/src/__tests__/onboard-builder.test.ts`
-- Create: `packages/skill/.claude/skills/understand-onboard.md`
+- Create: `packages/skill/.claude/skills/thalix-graph-onboard.md`
 - Modify: `packages/skill/src/index.ts` (add exports)
 
-**Context:** The `/understand-onboard` skill generates a structured onboarding guide for new team members. It synthesizes the knowledge graph — project overview, architecture layers, key concepts, tour steps, and complexity hotspots — into a comprehensive document. The output is a well-structured markdown guide that can be committed to the repo or shared in a wiki.
+**Context:** The `/thalix-graph-onboard` skill generates a structured onboarding guide for new team members. It synthesizes the knowledge graph — project overview, architecture layers, key concepts, tour steps, and complexity hotspots — into a comprehensive document. The output is a well-structured markdown guide that can be committed to the repo or shared in a wiki.
 
 **Step 1: Write failing tests**
 
@@ -769,7 +769,7 @@ git commit -m "feat(skill): add /understand-explain command for deep-dive file a
 // packages/skill/src/__tests__/onboard-builder.test.ts
 import { describe, it, expect } from "vitest";
 import { buildOnboardingGuide } from "../onboard-builder.js";
-import type { KnowledgeGraph } from "@understand-anything/core";
+import type { KnowledgeGraph } from "@thalix-graph/core";
 
 const sampleGraph: KnowledgeGraph = {
   version: "1.0.0",
@@ -866,7 +866,7 @@ cd packages/skill && pnpm test -- --reporter verbose src/__tests__/onboard-build
 
 ```typescript
 // packages/skill/src/onboard-builder.ts
-import type { KnowledgeGraph } from "@understand-anything/core";
+import type { KnowledgeGraph } from "@thalix-graph/core";
 
 /**
  * Generate a structured onboarding guide from the knowledge graph.
@@ -984,7 +984,7 @@ export function buildOnboardingGuide(graph: KnowledgeGraph): string {
   // --- Footer ---
   lines.push("---");
   lines.push("");
-  lines.push(`*Generated by [Understand Anything](https://github.com/anthropics/understand-anything) from knowledge graph v${graph.version}*`);
+  lines.push(`*Generated by [Thalix Graph](https://github.com/anthropics/thalix-graph) from knowledge graph v${graph.version}*`);
   lines.push("");
 
   return lines.join("\n");
@@ -1004,21 +1004,21 @@ Add to `packages/skill/src/index.ts`:
 export { buildOnboardingGuide } from "./onboard-builder.js";
 ```
 
-Create `packages/skill/.claude/skills/understand-onboard.md`:
+Create `packages/skill/.claude/skills/thalix-graph-onboard.md`:
 ```markdown
 ---
-name: understand-onboard
+name: thalix-graph-onboard
 description: Generate a structured onboarding guide for new team members using the knowledge graph
 ---
 
-# /understand-onboard
+# /thalix-graph-onboard
 
 Generate a comprehensive onboarding guide from the project's knowledge graph.
 
 ## Instructions
 
-1. Read the knowledge graph at `.understand-anything/knowledge-graph.json`
-2. If it doesn't exist, tell the user to run `/understand` first
+1. Read the knowledge graph at `.thalix-graph/knowledge-graph.json`
+2. If it doesn't exist, tell the user to run `/thalix-graph` first
 3. Generate a structured onboarding guide that includes:
    - Project overview (name, languages, frameworks, description)
    - Architecture layers and their responsibilities
@@ -1040,8 +1040,8 @@ cd packages/skill && pnpm build && pnpm test
 **Step 7: Commit**
 
 ```bash
-git add packages/skill/src/onboard-builder.ts packages/skill/src/__tests__/onboard-builder.test.ts packages/skill/src/index.ts packages/skill/.claude/skills/understand-onboard.md
-git commit -m "feat(skill): add /understand-onboard command for team onboarding guides"
+git add packages/skill/src/onboard-builder.ts packages/skill/src/__tests__/onboard-builder.test.ts packages/skill/src/index.ts packages/skill/.claude/skills/thalix-graph-onboard.md
+git commit -m "feat(skill): add /thalix-graph-onboard command for team onboarding guides"
 ```
 
 ---
@@ -1331,7 +1331,7 @@ git commit -m "feat(core): add plugin registry for community analyzer plugins"
 - Create: `packages/core/src/__tests__/plugin-discovery.test.ts`
 - Modify: `packages/core/src/index.ts` (add exports)
 
-**Context:** The plugin registry from Task 4 manages runtime plugins, but we also need a way to discover and configure plugins from the project's `.understand-anything/` directory. This task adds a plugin configuration file schema and a discovery mechanism that scans for installed plugins and auto-registers them.
+**Context:** The plugin registry from Task 4 manages runtime plugins, but we also need a way to discover and configure plugins from the project's `.thalix-graph/` directory. This task adds a plugin configuration file schema and a discovery mechanism that scans for installed plugins and auto-registers them.
 
 **Step 1: Write failing tests**
 
@@ -1859,9 +1859,9 @@ After all tasks are complete:
 2. `cd packages/skill && pnpm build && pnpm test` — all tests pass (existing 14 + ~25 new)
 3. `cd packages/dashboard && pnpm build` — compiles without errors
 4. Skill definitions exist:
-   - `packages/skill/.claude/skills/understand-diff.md`
-   - `packages/skill/.claude/skills/understand-explain.md`
-   - `packages/skill/.claude/skills/understand-onboard.md`
+   - `packages/skill/.claude/skills/thalix-graph-diff.md`
+   - `packages/skill/.claude/skills/thalix-graph-explain.md`
+   - `packages/skill/.claude/skills/thalix-graph-onboard.md`
 5. Plugin registry works:
    - `PluginRegistry.register()`, `getPluginForFile()`, `analyzeFile()`
    - `parsePluginConfig()` handles valid/invalid JSON

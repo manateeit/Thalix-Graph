@@ -1,4 +1,4 @@
-<h1 align="center">Understand Anything</h1>
+<h1 align="center">Thalix Graph</h1>
 <p align="center">
   <strong>Convierte cualquier código fuente, base de conocimiento o documentación en un grafo de conocimiento interactivo que puedes explorar, buscar y consultar.</strong>
   <br />
@@ -11,19 +11,19 @@
 
 <p align="center">
   <a href="#-inicio-rápido"><img src="https://img.shields.io/badge/Inicio_Rápido-blue" alt="Quick Start" /></a>
-  <a href="https://github.com/Lum1104/Understand-Anything/blob/main/LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-yellow" alt="License: MIT" /></a>
+  <a href="https://github.com/manateeit/Thalix-Graph/blob/main/LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-yellow" alt="License: MIT" /></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/Claude_Code-8A2BE2" alt="Claude Code" /></a>
   <a href="#codex"><img src="https://img.shields.io/badge/Codex-000000" alt="Codex" /></a>
   <a href="#vs-code--github-copilot"><img src="https://img.shields.io/badge/Copilot-24292e" alt="Copilot" /></a>
   <a href="#copilot-cli"><img src="https://img.shields.io/badge/Copilot_CLI-24292e" alt="Copilot CLI" /></a>
   <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini_CLI-4285F4" alt="Gemini CLI" /></a>
   <a href="#opencode"><img src="https://img.shields.io/badge/OpenCode-38bdf8" alt="OpenCode" /></a>
-  <a href="https://understand-anything.com"><img src="https://img.shields.io/badge/Página_Principal-d4a574" alt="Homepage" /></a>
-  <a href="https://understand-anything.com/demo/"><img src="https://img.shields.io/badge/Demo_en_Vivo-00c853" alt="Live Demo" /></a>
+  <a href="https://thalix-graph.com"><img src="https://img.shields.io/badge/Página_Principal-d4a574" alt="Homepage" /></a>
+  <a href="https://thalix-graph.com/demo/"><img src="https://img.shields.io/badge/Demo_en_Vivo-00c853" alt="Live Demo" /></a>
 </p>
 
 <p align="center">
-  <img src="../assets/hero.png" alt="Understand Anything — Convierte cualquier código fuente en un grafo de conocimiento interactivo" width="800" />
+  <img src="../assets/hero.png" alt="Thalix Graph — Convierte cualquier código fuente en un grafo de conocimiento interactivo" width="800" />
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 
 **Acabas de unirte a un nuevo equipo. El código tiene 200,000 líneas. ¿Por dónde empiezas?**
 
-Understand Anything es un [Claude Code Plugin](https://code.claude.com/docs/en/plugins-reference#plugins-reference) que analiza tu proyecto con un pipeline multi-agente, construye un grafo de conocimiento de cada archivo, función, clase y dependencia, y luego te ofrece un panel interactivo para explorarlo visualmente. Deja de leer código a ciegas. Empieza a ver el panorama completo.
+Thalix Graph es un [Claude Code Plugin](https://code.claude.com/docs/en/plugins-reference#plugins-reference) que analiza tu proyecto con un pipeline multi-agente, construye un grafo de conocimiento de cada archivo, función, clase y dependencia, y luego te ofrece un panel interactivo para explorarlo visualmente. Deja de leer código a ciegas. Empieza a ver el panorama completo.
 
 > **El objetivo no es un grafo que te impresione mostrándote lo complejo que es tu código — es un grafo que, sin alardes, te enseña cómo encaja cada pieza.**
 
@@ -45,7 +45,7 @@ Understand Anything es un [Claude Code Plugin](https://code.claude.com/docs/en/p
 ## ✨ Características
 
 > [!NOTE]
-> **¿Quieres probarlo directamente?** Prueba la [demo en vivo](https://understand-anything.com/demo/) en nuestra [página principal](https://understand-anything.com/) — un panel interactivo donde puedes navegar, hacer zoom, buscar y explorar directamente en tu navegador.
+> **¿Quieres probarlo directamente?** Prueba la [demo en vivo](https://thalix-graph.com/demo/) en nuestra [página principal](https://thalix-graph.com/) — un panel interactivo donde puedes navegar, hacer zoom, buscar y explorar directamente en tu navegador.
 
 ### Explora el grafo estructural
 
@@ -57,7 +57,7 @@ Cambia a la vista de dominio y observa cómo tu código se mapea a procesos de n
 
 ### Analiza bases de conocimiento
 
-Apunta `/understand-knowledge` a un [wiki LLM con patrón Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) y obtén un grafo de conocimiento dirigido por fuerzas con agrupación por comunidad. El parser determinístico extrae wikilinks y categorías de `index.md`, luego los agentes LLM descubren relaciones implícitas, extraen entidades y revelan afirmaciones, convirtiendo tu wiki en un grafo navegable de ideas interconectadas.
+Apunta `/thalix-graph-knowledge` a un [wiki LLM con patrón Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) y obtén un grafo de conocimiento dirigido por fuerzas con agrupación por comunidad. El parser determinístico extrae wikilinks y categorías de `index.md`, luego los agentes LLM descubren relaciones implícitas, extraen entidades y revelan afirmaciones, convirtiendo tu wiki en un grafo navegable de ideas interconectadas.
 
 <table>
   <tr>
@@ -99,23 +99,23 @@ Apunta `/understand-knowledge` a un [wiki LLM con patrón Karpathy](https://gist
 ### 1. Instala el plugin
 
 ```bash
-/plugin marketplace add Lum1104/Understand-Anything
-/plugin install understand-anything
+/plugin marketplace add manateeit/Thalix-Graph
+/plugin install thalix-graph
 ```
 
 ### 2. Analiza tu código
 
 ```bash
-/understand
+/thalix-graph
 ```
 
-Un pipeline multi-agente escanea tu proyecto, extrae cada archivo, función, clase y dependencia, y construye un grafo de conocimiento guardado en `.understand-anything/knowledge-graph.json`.
+Un pipeline multi-agente escanea tu proyecto, extrae cada archivo, función, clase y dependencia, y construye un grafo de conocimiento guardado en `.thalix-graph/knowledge-graph.json`.
 
 **Salida localizada:** Usa `--language` para generar contenido en tu idioma preferido:
 
 ```bash
 # Genera contenido en el idioma preferido (descripciones de nodos y UI del dashboard)
-/understand --language en
+/thalix-graph --language en
 
 # Idiomas soportados: en (default), zh, zh-TW, ja, ko, ru
 ```
@@ -128,7 +128,7 @@ El parámetro `--language` afecta:
 ### 3. Explora el panel
 
 ```bash
-/understand-dashboard
+/thalix-graph-dashboard
 ```
 
 Se abre un panel web interactivo con tu código visualizado como un grafo, codificado por colores según la capa arquitectónica, con funciones de búsqueda y clic. Selecciona cualquier nodo para ver su código, relaciones y una explicación en lenguaje natural.
@@ -137,52 +137,52 @@ Se abre un panel web interactivo con tu código visualizado como un grafo, codif
 
 ```bash
 # Pregunta cualquier cosa sobre el código
-/understand-chat How does the payment flow work?
+/thalix-graph-chat How does the payment flow work?
 
 # Analiza el impacto de tus cambios actuales
-/understand-diff
+/thalix-graph-diff
 
 # Profundiza en un archivo o función específica
-/understand-explain src/auth/login.ts
+/thalix-graph-explain src/auth/login.ts
 
 # Genera una guía de incorporación para nuevos miembros del equipo
-/understand-onboard
+/thalix-graph-onboard
 
 # Extrae conocimiento de dominio de negocio (dominios, flujos, pasos)
-/understand-domain
+/thalix-graph-domain
 
 # Analiza un wiki LLM con patrón Karpathy
-/understand-knowledge ~/path/to/wiki
+/thalix-graph-knowledge ~/path/to/wiki
 ```
 
 ---
 
 ## 🌐 Instalación Multiplataforma
 
-Understand-Anything funciona en múltiples plataformas de codificación con IA.
+Thalix-Graph funciona en múltiples plataformas de codificación con IA.
 
 ### Claude Code (Nativo)
 
 ```bash
-/plugin marketplace add Lum1104/Understand-Anything
-/plugin install understand-anything
+/plugin marketplace add manateeit/Thalix-Graph
+/plugin install thalix-graph
 ```
 
 ### Instalación de una línea (Codex / OpenCode / OpenClaw / Antigravity / Gemini CLI / Pi Agent / Vibe CLI / VS Code Copilot / Hermes / Cline / KIMI CLI)
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash
 # o pasa la plataforma directamente para saltar el prompt:
-curl -fsSL https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.sh | bash -s codex
+curl -fsSL https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.sh | bash -s codex
 ```
 
 **Windows (PowerShell):**
 ```powershell
-iwr -useb https://raw.githubusercontent.com/Lum1104/Understand-Anything/main/install.ps1 | iex
+iwr -useb https://raw.githubusercontent.com/manateeit/Thalix-Graph/main/install.ps1 | iex
 ```
 
-El instalador clona el repositorio en `~/.understand-anything/repo` y crea los enlaces simbólicos correspondientes para la plataforma elegida. Reinicia tu CLI/IDE al terminar.
+El instalador clona el repositorio en `~/.thalix-graph/repo` y crea los enlaces simbólicos correspondientes para la plataforma elegida. Reinicia tu CLI/IDE al terminar.
 
 - Valores soportados de `<platform>`: `gemini`, `codex`, `opencode`, `pi`, `openclaw`, `antigravity`, `vibe`, `vscode`, `hermes`, `cline`, `kimi`
 - Actualizar más adelante: `./install.sh --update`
@@ -201,7 +201,7 @@ Para habilidades personales (disponibles en todos los proyectos), ejecuta el `in
 ### Copilot CLI
 
 ```bash
-copilot plugin install Lum1104/Understand-Anything:understand-anything-plugin
+copilot plugin install manateeit/Thalix-Graph:thalix-graph-plugin
 ```
 
 ### Compatibilidad de Plataformas
@@ -229,23 +229,23 @@ copilot plugin install Lum1104/Understand-Anything:understand-anything-plugin
 
 El grafo es solo JSON — **confírmalo una vez y tus compañeros se saltan el pipeline**. Ideal para onboarding, revisiones de PR y flujos docs-as-code.
 
-> **Ejemplo:** [GoogleCloudPlatform/microservices-demo (fork)](https://github.com/Lum1104/microservices-demo) — referencia políglota (Go / Java / Python / Node) con el grafo ya confirmado.
+> **Ejemplo:** [GoogleCloudPlatform/microservices-demo (fork)](https://github.com/manateeit/microservices-demo) — referencia políglota (Go / Java / Python / Node) con el grafo ya confirmado.
 
-**Qué confirmar:** todo lo que hay en `.understand-anything/` *excepto* `intermediate/` y `diff-overlay.json` (archivos temporales locales).
+**Qué confirmar:** todo lo que hay en `.thalix-graph/` *excepto* `intermediate/` y `diff-overlay.json` (archivos temporales locales).
 
 ```gitignore
-.understand-anything/intermediate/
-.understand-anything/diff-overlay.json
+.thalix-graph/intermediate/
+.thalix-graph/diff-overlay.json
 ```
 
-**Mantenlo al día:** activa `/understand --auto-update` — un hook post-commit parchea el grafo de forma incremental, así cada commit llega con su grafo correspondiente. O vuelve a ejecutar `/understand` manualmente antes de cada release.
+**Mantenlo al día:** activa `/thalix-graph --auto-update` — un hook post-commit parchea el grafo de forma incremental, así cada commit llega con su grafo correspondiente. O vuelve a ejecutar `/thalix-graph` manualmente antes de cada release.
 
 **Grafos grandes (10 MB o más):** úsalos con **git-lfs**.
 
 ```bash
 git lfs install
-git lfs track ".understand-anything/*.json"
-git add .gitattributes .understand-anything/
+git lfs track ".thalix-graph/*.json"
+git add .gitattributes .thalix-graph/
 ```
 
 ---
@@ -254,7 +254,7 @@ git add .gitattributes .understand-anything/
 
 ### Pipeline Multi-Agente
 
-El comando `/understand` orquesta 5 agentes especializados, y `/understand-domain` añade un sexto:
+El comando `/thalix-graph` orquesta 5 agentes especializados, y `/thalix-graph-domain` añade un sexto:
 
 | Agente | Rol |
 |-------|------|
@@ -263,8 +263,8 @@ El comando `/understand` orquesta 5 agentes especializados, y `/understand-domai
 | `architecture-analyzer` | Identifica capas arquitectónicas |
 | `tour-builder` | Genera recorridos de aprendizaje guiados |
 | `graph-reviewer` | Valida la completitud y la integridad referencial del grafo (se ejecuta inline por defecto; usa `--review` para una revisión completa con LLM) |
-| `domain-analyzer` | Extrae dominios de negocio, flujos y pasos de proceso (usado por `/understand-domain`) |
-| `article-analyzer` | Extrae entidades, afirmaciones y relaciones implícitas de artículos wiki (usado por `/understand-knowledge`) |
+| `domain-analyzer` | Extrae dominios de negocio, flujos y pasos de proceso (usado por `/thalix-graph-domain`) |
+| `article-analyzer` | Extrae entidades, afirmaciones y relaciones implícitas de artículos wiki (usado por `/thalix-graph-knowledge`) |
 
 Los analizadores de archivos se ejecutan en paralelo (hasta 5 concurrentes, 20-30 archivos por lote). Soporta actualizaciones incrementales: solo reanaliza los archivos que cambiaron desde la última ejecución.
 
@@ -290,7 +290,7 @@ Un recorrido en video hecho por la comunidad de **Better Stack**.
 
 1. Haz fork del repositorio
 2. Crea una rama de funcionalidad (`git checkout -b feature/my-feature`)
-3. Ejecuta las pruebas (`pnpm --filter @understand-anything/core test`)
+3. Ejecuta las pruebas (`pnpm --filter @thalix-graph/core test`)
 4. Haz commit de tus cambios y abre un pull request
 
 Para cambios importantes, abre primero un issue para que podamos discutir el enfoque.
@@ -303,11 +303,11 @@ Para cambios importantes, abre primero un issue para que podamos discutir el enf
 
 ## Historial de Stars
 
-<a href="https://www.star-history.com/?repos=Lum1104%2FUnderstand-Anything&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=manateeit%2FThalix-Graph&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/image?repos=Lum1104/Understand-Anything&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/image?repos=manateeit/Thalix-Graph&type=date&legend=top-left" />
  </picture>
 </a>
 
@@ -316,5 +316,5 @@ Para cambios importantes, abre primero un issue para que podamos discutir el enf
 </p>
 
 <p align="center">
-  Licencia MIT &copy; <a href="https://github.com/Lum1104">Lum1104</a>
+  Licencia MIT &copy; <a href="https://github.com/manateeit">manateeit</a>
 </p>

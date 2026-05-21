@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add a `/understand-domain` skill that extracts business domain knowledge from codebases and renders it as an interactive horizontal flow graph in the dashboard.
+**Goal:** Add a `/thalix-graph-domain` skill that extracts business domain knowledge from codebases and renders it as an interactive horizontal flow graph in the dashboard.
 
 **Architecture:** Separate `domain-graph.json` file using extended `KnowledgeGraph` schema (3 new node types, 4 new edge types, optional `domainMeta` field). Two analysis paths: lightweight scan (no existing graph) or derivation from existing graph. Dashboard shows domain view by default when available, with pill toggle to switch to structural view.
 
@@ -15,14 +15,14 @@
 ## Task 1: Extend Core Types
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/types.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/types.ts`
 
 - [ ] **Step 1: Write failing test for new node types**
 
 Create test file:
 
 ```typescript
-// understand-anything-plugin/packages/core/src/__tests__/domain-types.test.ts
+// thalix-graph-plugin/packages/core/src/__tests__/domain-types.test.ts
 import { describe, it, expect } from "vitest";
 import { validateGraph } from "../schema.js";
 import type { KnowledgeGraph } from "../types.js";
@@ -169,13 +169,13 @@ describe("domain graph types", () => {
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/__tests__/domain-types.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/__tests__/domain-types.test.ts`
 
 Expected: FAIL — "domain" is not a valid NodeType enum value
 
 - [ ] **Step 3: Add domain/flow/step to NodeType union**
 
-In `understand-anything-plugin/packages/core/src/types.ts`, update the `NodeType` union (lines 1-5):
+In `thalix-graph-plugin/packages/core/src/types.ts`, update the `NodeType` union (lines 1-5):
 
 ```typescript
 // Node types (16 total: 5 code + 8 non-code + 3 domain)
@@ -218,7 +218,7 @@ export interface DomainMeta {
 
 - [ ] **Step 4: Update Zod schemas in schema.ts**
 
-In `understand-anything-plugin/packages/core/src/schema.ts`:
+In `thalix-graph-plugin/packages/core/src/schema.ts`:
 
 Update `EdgeTypeSchema` (lines 4-12) to add the 4 new edge types:
 
@@ -283,22 +283,22 @@ The `.passthrough()` allows `domainMeta` and other extra fields to survive valid
 
 - [ ] **Step 5: Run tests to verify they pass**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/__tests__/domain-types.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/__tests__/domain-types.test.ts`
 
 Expected: All 7 tests PASS
 
 - [ ] **Step 6: Run existing tests to verify no regressions**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run`
 
 Expected: All existing tests PASS
 
 - [ ] **Step 7: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/types.ts \
-       understand-anything-plugin/packages/core/src/schema.ts \
-       understand-anything-plugin/packages/core/src/__tests__/domain-types.test.ts
+git add thalix-graph-plugin/packages/core/src/types.ts \
+       thalix-graph-plugin/packages/core/src/schema.ts \
+       thalix-graph-plugin/packages/core/src/__tests__/domain-types.test.ts
 git commit -m "feat(core): add domain/flow/step node types and domain edge types for business domain knowledge"
 ```
 
@@ -307,13 +307,13 @@ git commit -m "feat(core): add domain/flow/step node types and domain edge types
 ## Task 2: Add Domain Graph Persistence
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/persistence/index.ts`
-- Modify: `understand-anything-plugin/packages/core/src/index.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/persistence/index.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/index.ts`
 
 - [ ] **Step 1: Write failing test for domain graph persistence**
 
 ```typescript
-// understand-anything-plugin/packages/core/src/__tests__/domain-persistence.test.ts
+// thalix-graph-plugin/packages/core/src/__tests__/domain-persistence.test.ts
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { mkdirSync, rmSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -372,8 +372,8 @@ describe("domain graph persistence", () => {
 
   it("saves to domain-graph.json, not knowledge-graph.json", () => {
     saveDomainGraph(testRoot, domainGraph);
-    const domainPath = join(testRoot, ".understand-anything", "domain-graph.json");
-    const structuralPath = join(testRoot, ".understand-anything", "knowledge-graph.json");
+    const domainPath = join(testRoot, ".thalix-graph", "domain-graph.json");
+    const structuralPath = join(testRoot, ".thalix-graph", "knowledge-graph.json");
     expect(existsSync(domainPath)).toBe(true);
     expect(existsSync(structuralPath)).toBe(false);
   });
@@ -382,13 +382,13 @@ describe("domain graph persistence", () => {
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/__tests__/domain-persistence.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/__tests__/domain-persistence.test.ts`
 
 Expected: FAIL — `saveDomainGraph` is not exported
 
 - [ ] **Step 3: Implement saveDomainGraph and loadDomainGraph**
 
-Add to `understand-anything-plugin/packages/core/src/persistence/index.ts` (after `loadConfig` function, before end of file):
+Add to `thalix-graph-plugin/packages/core/src/persistence/index.ts` (after `loadConfig` function, before end of file):
 
 ```typescript
 const DOMAIN_GRAPH_FILE = "domain-graph.json";
@@ -428,27 +428,27 @@ export function loadDomainGraph(
 
 - [ ] **Step 4: Export from core index**
 
-Add to `understand-anything-plugin/packages/core/src/index.ts` (after the existing persistence re-exports on line 2):
+Add to `thalix-graph-plugin/packages/core/src/index.ts` (after the existing persistence re-exports on line 2):
 
 The existing line 2 is `export * from "./persistence/index.js";` which will auto-export the new functions. No change needed — the wildcard export picks up `saveDomainGraph` and `loadDomainGraph` automatically.
 
 - [ ] **Step 5: Run tests to verify they pass**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/__tests__/domain-persistence.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/__tests__/domain-persistence.test.ts`
 
 Expected: All 3 tests PASS
 
 - [ ] **Step 6: Run all core tests for regressions**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run`
 
 Expected: All tests PASS
 
 - [ ] **Step 7: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/persistence/index.ts \
-       understand-anything-plugin/packages/core/src/__tests__/domain-persistence.test.ts
+git add thalix-graph-plugin/packages/core/src/persistence/index.ts \
+       thalix-graph-plugin/packages/core/src/__tests__/domain-persistence.test.ts
 git commit -m "feat(core): add saveDomainGraph/loadDomainGraph persistence functions"
 ```
 
@@ -457,12 +457,12 @@ git commit -m "feat(core): add saveDomainGraph/loadDomainGraph persistence funct
 ## Task 3: Update Normalize Graph for Domain ID Prefixes
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/analyzer/normalize-graph.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/analyzer/normalize-graph.ts`
 
 - [ ] **Step 1: Write failing test for domain ID normalization**
 
 ```typescript
-// understand-anything-plugin/packages/core/src/__tests__/domain-normalize.test.ts
+// thalix-graph-plugin/packages/core/src/__tests__/domain-normalize.test.ts
 import { describe, it, expect } from "vitest";
 import { normalizeNodeId } from "../analyzer/normalize-graph.js";
 
@@ -504,13 +504,13 @@ describe("domain node ID normalization", () => {
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/__tests__/domain-normalize.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/__tests__/domain-normalize.test.ts`
 
 Expected: FAIL — "domain" is not a valid prefix in `VALID_PREFIXES`
 
 - [ ] **Step 3: Add domain prefixes to normalize-graph.ts**
 
-In `understand-anything-plugin/packages/core/src/analyzer/normalize-graph.ts`:
+In `thalix-graph-plugin/packages/core/src/analyzer/normalize-graph.ts`:
 
 Add `"domain"`, `"flow"`, `"step"` to `VALID_PREFIXES` (lines 1-5):
 
@@ -533,21 +533,21 @@ Add to `TYPE_TO_PREFIX` map (lines 7-21):
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/__tests__/domain-normalize.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/__tests__/domain-normalize.test.ts`
 
 Expected: All 4 tests PASS
 
 - [ ] **Step 5: Run all core tests**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run`
 
 Expected: All tests PASS
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/analyzer/normalize-graph.ts \
-       understand-anything-plugin/packages/core/src/__tests__/domain-normalize.test.ts
+git add thalix-graph-plugin/packages/core/src/analyzer/normalize-graph.ts \
+       thalix-graph-plugin/packages/core/src/__tests__/domain-normalize.test.ts
 git commit -m "feat(core): add domain/flow/step prefixes to node ID normalization"
 ```
 
@@ -560,13 +560,13 @@ git commit -m "feat(core): add domain/flow/step prefixes to node ID normalizatio
 
 - [ ] **Step 1: Build core package**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core build`
 
 Expected: Build succeeds with no errors
 
 - [ ] **Step 2: Run full test suite**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run`
 
 Expected: All tests PASS
 
@@ -579,11 +579,11 @@ Only commit if build required changes. Otherwise skip.
 ## Task 5: Dashboard Store — Add Domain State
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/store.ts`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/store.ts`
 
 - [ ] **Step 1: Add ViewMode type and domain state to store**
 
-In `understand-anything-plugin/packages/dashboard/src/store.ts`:
+In `thalix-graph-plugin/packages/dashboard/src/store.ts`:
 
 Add `ViewMode` type after the existing type definitions (after line 14):
 
@@ -664,14 +664,14 @@ In the `create<DashboardStore>()` call (after line 183):
 
 - [ ] **Step 3: Verify dashboard builds**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 
 Expected: Build succeeds
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/store.ts
+git add thalix-graph-plugin/packages/dashboard/src/store.ts
 git commit -m "feat(dashboard): add domain view state to store (viewMode, domainGraph, activeDomainId)"
 ```
 
@@ -680,11 +680,11 @@ git commit -m "feat(dashboard): add domain view state to store (viewMode, domain
 ## Task 6: Dashboard — View Mode Toggle
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/App.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/App.tsx`
 
 - [ ] **Step 1: Add domain graph loading to Dashboard component**
 
-In `understand-anything-plugin/packages/dashboard/src/App.tsx`, add store selectors (after line 81):
+In `thalix-graph-plugin/packages/dashboard/src/App.tsx`, add store selectors (after line 81):
 
 ```typescript
   const viewMode = useDashboardStore((s) => s.viewMode);
@@ -751,14 +751,14 @@ In the header left section (after PersonaSelector, around line 290), add the tog
 
 - [ ] **Step 3: Verify dashboard builds**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 
 Expected: Build succeeds
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/App.tsx
+git add thalix-graph-plugin/packages/dashboard/src/App.tsx
 git commit -m "feat(dashboard): add domain graph loading and view mode toggle pill"
 ```
 
@@ -767,12 +767,12 @@ git commit -m "feat(dashboard): add domain graph loading and view mode toggle pi
 ## Task 7: Dashboard — Domain Cluster Node Component
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/components/DomainClusterNode.tsx`
+- Create: `thalix-graph-plugin/packages/dashboard/src/components/DomainClusterNode.tsx`
 
 - [ ] **Step 1: Create the DomainClusterNode component**
 
 ```typescript
-// understand-anything-plugin/packages/dashboard/src/components/DomainClusterNode.tsx
+// thalix-graph-plugin/packages/dashboard/src/components/DomainClusterNode.tsx
 import { memo } from "react";
 import { Handle, Position } from "@xyflow/react";
 import type { Node, NodeProps } from "@xyflow/react";
@@ -843,14 +843,14 @@ export default memo(DomainClusterNode);
 
 - [ ] **Step 2: Verify dashboard builds**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 
 Expected: Build succeeds
 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/DomainClusterNode.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/DomainClusterNode.tsx
 git commit -m "feat(dashboard): add DomainClusterNode component for domain view"
 ```
 
@@ -859,13 +859,13 @@ git commit -m "feat(dashboard): add DomainClusterNode component for domain view"
 ## Task 8: Dashboard — Flow and Step Node Components
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/components/FlowNode.tsx`
-- Create: `understand-anything-plugin/packages/dashboard/src/components/StepNode.tsx`
+- Create: `thalix-graph-plugin/packages/dashboard/src/components/FlowNode.tsx`
+- Create: `thalix-graph-plugin/packages/dashboard/src/components/StepNode.tsx`
 
 - [ ] **Step 1: Create the FlowNode component**
 
 ```typescript
-// understand-anything-plugin/packages/dashboard/src/components/FlowNode.tsx
+// thalix-graph-plugin/packages/dashboard/src/components/FlowNode.tsx
 import { memo } from "react";
 import { Handle, Position } from "@xyflow/react";
 import type { Node, NodeProps } from "@xyflow/react";
@@ -923,7 +923,7 @@ export default memo(FlowNode);
 - [ ] **Step 2: Create the StepNode component**
 
 ```typescript
-// understand-anything-plugin/packages/dashboard/src/components/StepNode.tsx
+// thalix-graph-plugin/packages/dashboard/src/components/StepNode.tsx
 import { memo } from "react";
 import { Handle, Position } from "@xyflow/react";
 import type { Node, NodeProps } from "@xyflow/react";
@@ -981,15 +981,15 @@ export default memo(StepNode);
 
 - [ ] **Step 3: Verify dashboard builds**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 
 Expected: Build succeeds
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/FlowNode.tsx \
-       understand-anything-plugin/packages/dashboard/src/components/StepNode.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/FlowNode.tsx \
+       thalix-graph-plugin/packages/dashboard/src/components/StepNode.tsx
 git commit -m "feat(dashboard): add FlowNode and StepNode components for domain view"
 ```
 
@@ -998,13 +998,13 @@ git commit -m "feat(dashboard): add FlowNode and StepNode components for domain 
 ## Task 9: Dashboard — Domain Graph View
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/components/DomainGraphView.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/App.tsx`
+- Create: `thalix-graph-plugin/packages/dashboard/src/components/DomainGraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/App.tsx`
 
 - [ ] **Step 1: Create the DomainGraphView component**
 
 ```typescript
-// understand-anything-plugin/packages/dashboard/src/components/DomainGraphView.tsx
+// thalix-graph-plugin/packages/dashboard/src/components/DomainGraphView.tsx
 import { useCallback, useMemo } from "react";
 import {
   ReactFlow,
@@ -1026,7 +1026,7 @@ import type { StepFlowNode } from "./StepNode";
 import { useDashboardStore } from "../store";
 import { useTheme } from "../themes/index.ts";
 import { applyDagreLayout } from "../utils/layout";
-import type { KnowledgeGraph, GraphNode } from "@understand-anything/core/types";
+import type { KnowledgeGraph, GraphNode } from "@thalix-graph/core/types";
 
 const nodeTypes = {
   "domain-cluster": DomainClusterNode,
@@ -1192,7 +1192,7 @@ function DomainGraphViewInner() {
   if (!domainGraph) {
     return (
       <div className="h-full flex items-center justify-center text-text-muted text-sm">
-        No domain graph available. Run /understand-domain to generate one.
+        No domain graph available. Run /thalix-graph-domain to generate one.
       </div>
     );
   }
@@ -1253,7 +1253,7 @@ export default function DomainGraphView() {
 
 - [ ] **Step 2: Wire DomainGraphView into App.tsx**
 
-In `understand-anything-plugin/packages/dashboard/src/App.tsx`:
+In `thalix-graph-plugin/packages/dashboard/src/App.tsx`:
 
 Add import at top:
 
@@ -1279,15 +1279,15 @@ Replace the graph area section (around lines 394-400) to conditionally render:
 
 - [ ] **Step 3: Verify dashboard builds**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 
 Expected: Build succeeds
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/DomainGraphView.tsx \
-       understand-anything-plugin/packages/dashboard/src/App.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/DomainGraphView.tsx \
+       thalix-graph-plugin/packages/dashboard/src/App.tsx
 git commit -m "feat(dashboard): add DomainGraphView with domain overview and detail views"
 ```
 
@@ -1296,7 +1296,7 @@ git commit -m "feat(dashboard): add DomainGraphView with domain overview and det
 ## Task 10: Dashboard — Domain-Aware NodeInfo Sidebar
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/NodeInfo.tsx`
 
 - [ ] **Step 1: Add domain-aware sections to NodeInfo**
 
@@ -1453,14 +1453,14 @@ And after the summary section, add:
 
 - [ ] **Step 2: Verify dashboard builds**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 
 Expected: Build succeeds
 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/NodeInfo.tsx
 git commit -m "feat(dashboard): add domain-aware NodeInfo sidebar for domain/flow/step nodes"
 ```
 
@@ -1469,11 +1469,11 @@ git commit -m "feat(dashboard): add domain-aware NodeInfo sidebar for domain/flo
 ## Task 11: Dashboard — Update GraphView NODE_TYPE_TO_CATEGORY
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
 
 - [ ] **Step 1: Add domain types to NODE_TYPE_TO_CATEGORY**
 
-In `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`, update `NODE_TYPE_TO_CATEGORY` (lines 53-59):
+In `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`, update `NODE_TYPE_TO_CATEGORY` (lines 53-59):
 
 ```typescript
 const NODE_TYPE_TO_CATEGORY: Record<NodeType, NodeCategory> = {
@@ -1489,14 +1489,14 @@ const NODE_TYPE_TO_CATEGORY: Record<NodeType, NodeCategory> = {
 
 - [ ] **Step 2: Verify dashboard builds**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 
 Expected: Build succeeds
 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx
+git add thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx
 git commit -m "feat(dashboard): add domain node types to NODE_TYPE_TO_CATEGORY mapping"
 ```
 
@@ -1505,7 +1505,7 @@ git commit -m "feat(dashboard): add domain node types to NODE_TYPE_TO_CATEGORY m
 ## Task 12: Create Domain Analyzer Agent
 
 **Files:**
-- Create: `understand-anything-plugin/agents/domain-analyzer.md`
+- Create: `thalix-graph-plugin/agents/domain-analyzer.md`
 
 - [ ] **Step 1: Create the agent definition**
 
@@ -1609,37 +1609,37 @@ Respond ONLY with the JSON object, no additional text or markdown fences.
 - [ ] **Step 2: Commit**
 
 ```bash
-git add understand-anything-plugin/agents/domain-analyzer.md
+git add thalix-graph-plugin/agents/domain-analyzer.md
 git commit -m "feat(agents): add domain-analyzer agent for business domain extraction"
 ```
 
 ---
 
-## Task 13: Create /understand-domain Skill
+## Task 13: Create /thalix-graph-domain Skill
 
 **Files:**
-- Create: `understand-anything-plugin/skills/understand-domain/SKILL.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph-domain/SKILL.md`
 
 - [ ] **Step 1: Create the skill directory and SKILL.md**
 
 ```bash
-mkdir -p understand-anything-plugin/skills/understand-domain
+mkdir -p thalix-graph-plugin/skills/thalix-graph-domain
 ```
 
 ```markdown
 ---
-name: understand-domain
-description: Extract business domain knowledge from a codebase and generate an interactive domain flow graph. Works standalone (lightweight scan) or derives from an existing /understand knowledge graph.
+name: thalix-graph-domain
+description: Extract business domain knowledge from a codebase and generate an interactive domain flow graph. Works standalone (lightweight scan) or derives from an existing /thalix-graph knowledge graph.
 argument-hint: [--full]
 ---
 
-# /understand-domain
+# /thalix-graph-domain
 
 Extracts business domain knowledge — domains, business flows, and process steps — from a codebase and produces an interactive horizontal flow graph in the dashboard.
 
 ## How It Works
 
-- If a knowledge graph already exists (`.understand-anything/knowledge-graph.json`), derives domain knowledge from it (cheap, no file scanning)
+- If a knowledge graph already exists (`.thalix-graph/knowledge-graph.json`), derives domain knowledge from it (cheap, no file scanning)
 - If no knowledge graph exists, performs a lightweight scan: file tree + entry point detection + sampled files
 - Use `--full` flag to force a fresh scan even if a knowledge graph exists
 
@@ -1647,7 +1647,7 @@ Extracts business domain knowledge — domains, business flows, and process step
 
 ### Phase 1: Detect Existing Graph
 
-1. Check if `.understand-anything/knowledge-graph.json` exists in the current project
+1. Check if `.thalix-graph/knowledge-graph.json` exists in the current project
 2. If it exists AND `--full` was NOT passed → proceed to Phase 3 (derive from graph)
 3. Otherwise → proceed to Phase 2 (lightweight scan)
 
@@ -1655,9 +1655,9 @@ Extracts business domain knowledge — domains, business flows, and process step
 
 1. Run the preprocessing script bundled with this skill:
    ```
-   python understand-anything-plugin/skills/understand-domain/extract-domain-context.py <project-root>
+   python thalix-graph-plugin/skills/thalix-graph-domain/extract-domain-context.py <project-root>
    ```
-   This outputs `.understand-anything/intermediate/domain-context.json` containing:
+   This outputs `.thalix-graph/intermediate/domain-context.json` containing:
    - File tree (respecting `.gitignore`)
    - Detected entry points (HTTP routes, CLI commands, event handlers, cron jobs, exported handlers)
    - File signatures (exports, imports per file)
@@ -1667,7 +1667,7 @@ Extracts business domain knowledge — domains, business flows, and process step
 
 ### Phase 3: Derive from Existing Graph (Path 2)
 
-1. Read `.understand-anything/knowledge-graph.json`
+1. Read `.thalix-graph/knowledge-graph.json`
 2. Format the graph data as structured context:
    - All nodes with their types, names, summaries, and tags
    - All edges with their types (especially `calls`, `imports`, `contains`)
@@ -1680,27 +1680,27 @@ Extracts business domain knowledge — domains, business flows, and process step
 
 1. Read the domain-analyzer agent prompt from `agents/domain-analyzer.md`
 2. Dispatch a subagent with the domain-analyzer prompt + the context from Phase 2 or 3
-3. The agent writes its output to `.understand-anything/intermediate/domain-analysis.json`
+3. The agent writes its output to `.thalix-graph/intermediate/domain-analysis.json`
 
 ### Phase 5: Validate and Save
 
 1. Read the domain analysis output
 2. Validate using the standard graph validation pipeline (the schema now supports domain/flow/step types)
 3. If validation fails, log warnings but save what's valid (error tolerance)
-4. Save to `.understand-anything/domain-graph.json`
-5. Clean up `.understand-anything/intermediate/domain-analysis.json`
+4. Save to `.thalix-graph/domain-graph.json`
+5. Clean up `.thalix-graph/intermediate/domain-analysis.json`
 
 ### Phase 6: Launch Dashboard
 
-1. Auto-trigger `/understand-dashboard` to visualize the domain graph
+1. Auto-trigger `/thalix-graph-dashboard` to visualize the domain graph
 2. The dashboard will detect `domain-graph.json` and show the domain view by default
 ```
 
 - [ ] **Step 2: Commit**
 
 ```bash
-git add understand-anything-plugin/skills/understand-domain/SKILL.md
-git commit -m "feat(skills): add /understand-domain skill for business domain knowledge extraction"
+git add thalix-graph-plugin/skills/thalix-graph-domain/SKILL.md
+git commit -m "feat(skills): add /thalix-graph-domain skill for business domain knowledge extraction"
 ```
 
 ---
@@ -1708,15 +1708,15 @@ git commit -m "feat(skills): add /understand-domain skill for business domain kn
 ## Task 14: Dashboard — Serve domain-graph.json
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand-dashboard/SKILL.md`
+- Modify: `thalix-graph-plugin/skills/thalix-graph-dashboard/SKILL.md`
 
-- [ ] **Step 1: Read the existing understand-dashboard skill**
+- [ ] **Step 1: Read the existing thalix-graph-dashboard skill**
 
-Read `understand-anything-plugin/skills/understand-dashboard/SKILL.md` to understand how the dashboard server is configured, then add `domain-graph.json` to the list of served files.
+Read `thalix-graph-plugin/skills/thalix-graph-dashboard/SKILL.md` to understand how the dashboard server is configured, then add `domain-graph.json` to the list of served files.
 
-The dashboard server serves files from `.understand-anything/`. The domain graph file (`domain-graph.json`) needs to be served alongside `knowledge-graph.json` and `meta.json`.
+The dashboard server serves files from `.thalix-graph/`. The domain graph file (`domain-graph.json`) needs to be served alongside `knowledge-graph.json` and `meta.json`.
 
-Update the skill to mention that `domain-graph.json` should also be served if it exists. The exact change depends on how the server is configured in the skill — typically it serves the entire `.understand-anything/` directory, so `domain-graph.json` should be automatically available. Verify this is the case.
+Update the skill to mention that `domain-graph.json` should also be served if it exists. The exact change depends on how the server is configured in the skill — typically it serves the entire `.thalix-graph/` directory, so `domain-graph.json` should be automatically available. Verify this is the case.
 
 - [ ] **Step 2: Commit (if changes needed)**
 
@@ -1731,25 +1731,25 @@ Only commit if the skill needed updating.
 
 - [ ] **Step 1: Build core package**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core build`
 
 Expected: Build succeeds
 
 - [ ] **Step 2: Run all core tests**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run`
 
 Expected: All tests PASS
 
 - [ ] **Step 3: Build dashboard**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 
 Expected: Build succeeds
 
 - [ ] **Step 4: Run linter**
 
-Run: `cd understand-anything-plugin && pnpm lint`
+Run: `cd thalix-graph-plugin && pnpm lint`
 
 Expected: No errors (warnings acceptable)
 
@@ -1762,23 +1762,23 @@ Fix any lint issues and commit.
 ## Summary of All Files
 
 ### New Files
-- `understand-anything-plugin/packages/core/src/__tests__/domain-types.test.ts`
-- `understand-anything-plugin/packages/core/src/__tests__/domain-persistence.test.ts`
-- `understand-anything-plugin/packages/core/src/__tests__/domain-normalize.test.ts`
-- `understand-anything-plugin/packages/dashboard/src/components/DomainClusterNode.tsx`
-- `understand-anything-plugin/packages/dashboard/src/components/FlowNode.tsx`
-- `understand-anything-plugin/packages/dashboard/src/components/StepNode.tsx`
-- `understand-anything-plugin/packages/dashboard/src/components/DomainGraphView.tsx`
-- `understand-anything-plugin/agents/domain-analyzer.md`
-- `understand-anything-plugin/skills/understand-domain/SKILL.md`
-- `understand-anything-plugin/skills/understand-domain/extract-domain-context.py`
+- `thalix-graph-plugin/packages/core/src/__tests__/domain-types.test.ts`
+- `thalix-graph-plugin/packages/core/src/__tests__/domain-persistence.test.ts`
+- `thalix-graph-plugin/packages/core/src/__tests__/domain-normalize.test.ts`
+- `thalix-graph-plugin/packages/dashboard/src/components/DomainClusterNode.tsx`
+- `thalix-graph-plugin/packages/dashboard/src/components/FlowNode.tsx`
+- `thalix-graph-plugin/packages/dashboard/src/components/StepNode.tsx`
+- `thalix-graph-plugin/packages/dashboard/src/components/DomainGraphView.tsx`
+- `thalix-graph-plugin/agents/domain-analyzer.md`
+- `thalix-graph-plugin/skills/thalix-graph-domain/SKILL.md`
+- `thalix-graph-plugin/skills/thalix-graph-domain/extract-domain-context.py`
 
 ### Modified Files
-- `understand-anything-plugin/packages/core/src/types.ts` — 3 new node types, 3 new edge types, DomainMeta interface
-- `understand-anything-plugin/packages/core/src/schema.ts` — Zod schemas + aliases for domain types
-- `understand-anything-plugin/packages/core/src/persistence/index.ts` — saveDomainGraph/loadDomainGraph
-- `understand-anything-plugin/packages/core/src/analyzer/normalize-graph.ts` — domain ID prefixes
-- `understand-anything-plugin/packages/dashboard/src/store.ts` — viewMode, domainGraph, activeDomainId
-- `understand-anything-plugin/packages/dashboard/src/App.tsx` — domain graph loading, view toggle, conditional rendering
-- `understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx` — domain-aware sidebar
-- `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx` — NODE_TYPE_TO_CATEGORY update
+- `thalix-graph-plugin/packages/core/src/types.ts` — 3 new node types, 3 new edge types, DomainMeta interface
+- `thalix-graph-plugin/packages/core/src/schema.ts` — Zod schemas + aliases for domain types
+- `thalix-graph-plugin/packages/core/src/persistence/index.ts` — saveDomainGraph/loadDomainGraph
+- `thalix-graph-plugin/packages/core/src/analyzer/normalize-graph.ts` — domain ID prefixes
+- `thalix-graph-plugin/packages/dashboard/src/store.ts` — viewMode, domainGraph, activeDomainId
+- `thalix-graph-plugin/packages/dashboard/src/App.tsx` — domain graph loading, view toggle, conditional rendering
+- `thalix-graph-plugin/packages/dashboard/src/components/NodeInfo.tsx` — domain-aware sidebar
+- `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx` — NODE_TYPE_TO_CATEGORY update

@@ -1,7 +1,7 @@
-# Understand Anything — Project Homepage Design
+# Thalix Graph — Project Homepage Design
 
 **Date**: 2026-03-15
-**Goal**: Attract new users to the Understand Anything Claude Code plugin
+**Goal**: Attract new users to the Thalix Graph Claude Code plugin
 **Approach**: "The Reveal" — cinematic scroll-driven single-page site
 
 ## Tech Stack
@@ -16,7 +16,7 @@
 
 - Source: `homepage/` directory on `main` branch
 - Build output: deployed to `gh-pages` branch via GitHub Actions
-- URL: `understand-anything.com`
+- URL: `thalix-graph.com`
 
 ## Page Structure (scroll order)
 
@@ -45,14 +45,14 @@ Staggered fade-in animation:
 - Headline: "Get started in 30 seconds"
 - Code block:
   ```
-  /plugin marketplace add Lum1104/Understand-Anything
-  /plugin install understand-anything
-  /understand
+  /plugin marketplace add manateeit/Thalix-Graph
+  /plugin install thalix-graph
+  /thalix-graph
   ```
 - "Works with Claude Code" note
 
 ### 6. Footer
-- "Understand Anything" wordmark
+- "Thalix Graph" wordmark
 - GitHub link, license
 - "Built as a Claude Code plugin"
 

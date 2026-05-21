@@ -2,7 +2,7 @@
 
 **Date:** 2026-03-21
 **Status:** Approved
-**Issue:** Make Understand-Anything codebase-aware and language-agnostic instead of TypeScript-heavy
+**Issue:** Make Thalix-Graph codebase-aware and language-agnostic instead of TypeScript-heavy
 
 ## Problem
 
@@ -20,7 +20,7 @@ The architecture (PluginRegistry, GraphBuilder, dashboard, search) is already la
 - **Languages (v1):** TypeScript, JavaScript, Python, Go, Java, Rust, C/C++, C#, Ruby, PHP, Swift, Kotlin
 - **Architecture:** Config-first with code escape hatch (hybrid)
 - **Prompt strategy:** Base prompt + per-language markdown snippet files in a `languages/` folder
-- **Config location:** Prompt snippets in `skills/understand/languages/`, tree-sitter configs in `packages/core/src/languages/`
+- **Config location:** Prompt snippets in `skills/thalix-graph/languages/`, tree-sitter configs in `packages/core/src/languages/`
 - **Multi-language projects:** Per-file language analysis + project-level multi-language summary
 - **Language detection:** Auto-detect from file extensions only (no manual override for v1)
 
@@ -141,7 +141,7 @@ class GenericTreeSitterPlugin implements AnalyzerPlugin {
 #### File Structure
 
 ```
-skills/understand/
+skills/thalix-graph/
 ├── file-analyzer-prompt.md            # Base prompt (language-neutral)
 ├── tour-builder-prompt.md
 ├── project-scanner-prompt.md

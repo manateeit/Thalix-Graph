@@ -2,7 +2,7 @@
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Make Understand-Anything language-agnostic by introducing a config-driven language framework, replacing the TS-only tree-sitter plugin, and creating language-aware prompts for 12 languages.
+**Goal:** Make Thalix-Graph language-agnostic by introducing a config-driven language framework, replacing the TS-only tree-sitter plugin, and creating language-aware prompts for 12 languages.
 
 **Architecture:** Config-first hybrid approach — each language defined by a `LanguageConfig` object (tree-sitter node mappings, concepts, extensions) plus a prompt snippet markdown file. A single `GenericTreeSitterPlugin` replaces the hardcoded TS-only plugin, driven by whichever config matches the file extension.
 
@@ -13,11 +13,11 @@
 ### Task 1: Create LanguageConfig types and Zod schema
 
 **Files:**
-- Create: `understand-anything-plugin/packages/core/src/languages/types.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/types.ts`
 
 **Step 1: Write the failing test**
 
-Create: `understand-anything-plugin/packages/core/src/languages/__tests__/types.test.ts`
+Create: `thalix-graph-plugin/packages/core/src/languages/__tests__/types.test.ts`
 
 ```typescript
 import { describe, it, expect } from "vitest";
@@ -78,12 +78,12 @@ describe("LanguageConfigSchema", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/languages/__tests__/types.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/languages/__tests__/types.test.ts`
 Expected: FAIL — module `../types.js` not found
 
 **Step 3: Write minimal implementation**
 
-Create: `understand-anything-plugin/packages/core/src/languages/types.ts`
+Create: `thalix-graph-plugin/packages/core/src/languages/types.ts`
 
 ```typescript
 import { z } from "zod/v4";
@@ -115,13 +115,13 @@ export type TreeSitterConfig = z.infer<typeof TreeSitterConfigSchema>;
 
 **Step 4: Run test to verify it passes**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/languages/__tests__/types.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/languages/__tests__/types.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/languages/
+git add thalix-graph-plugin/packages/core/src/languages/
 git commit -m "feat: add LanguageConfig types and Zod schema"
 ```
 
@@ -130,11 +130,11 @@ git commit -m "feat: add LanguageConfig types and Zod schema"
 ### Task 2: Create LanguageRegistry
 
 **Files:**
-- Create: `understand-anything-plugin/packages/core/src/languages/registry.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/registry.ts`
 
 **Step 1: Write the failing test**
 
-Create: `understand-anything-plugin/packages/core/src/languages/__tests__/registry.test.ts`
+Create: `thalix-graph-plugin/packages/core/src/languages/__tests__/registry.test.ts`
 
 ```typescript
 import { describe, it, expect } from "vitest";
@@ -221,13 +221,13 @@ describe("LanguageRegistry", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/languages/__tests__/registry.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/languages/__tests__/registry.test.ts`
 Expected: FAIL — module `../registry.js` not found
 
 **Step 3: Write minimal implementation**
 
 ```typescript
-// understand-anything-plugin/packages/core/src/languages/registry.ts
+// thalix-graph-plugin/packages/core/src/languages/registry.ts
 import { LanguageConfigSchema } from "./types.js";
 import type { LanguageConfig } from "./types.js";
 
@@ -264,13 +264,13 @@ export class LanguageRegistry {
 
 **Step 4: Run test to verify it passes**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/languages/__tests__/registry.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/languages/__tests__/registry.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/languages/
+git add thalix-graph-plugin/packages/core/src/languages/
 git commit -m "feat: add LanguageRegistry with Zod validation"
 ```
 
@@ -279,23 +279,23 @@ git commit -m "feat: add LanguageRegistry with Zod validation"
 ### Task 3: Create all 12 language configs
 
 **Files:**
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/typescript.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/javascript.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/python.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/go.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/java.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/rust.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/cpp.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/csharp.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/ruby.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/php.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/swift.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/kotlin.ts`
-- Create: `understand-anything-plugin/packages/core/src/languages/configs/index.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/typescript.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/javascript.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/python.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/go.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/java.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/rust.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/cpp.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/csharp.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/ruby.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/php.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/swift.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/kotlin.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/configs/index.ts`
 
 **Step 1: Write the failing test**
 
-Create: `understand-anything-plugin/packages/core/src/languages/__tests__/configs.test.ts`
+Create: `thalix-graph-plugin/packages/core/src/languages/__tests__/configs.test.ts`
 
 ```typescript
 import { describe, it, expect } from "vitest";
@@ -344,7 +344,7 @@ describe("builtin language configs", () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/languages/__tests__/configs.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/languages/__tests__/configs.test.ts`
 Expected: FAIL — module not found
 
 **Step 3: Write all config files**
@@ -721,13 +721,13 @@ export const builtinConfigs: LanguageConfig[] = [
 
 **Step 4: Run test to verify it passes**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/languages/__tests__/configs.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/languages/__tests__/configs.test.ts`
 Expected: PASS
 
 **Step 5: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/languages/configs/
+git add thalix-graph-plugin/packages/core/src/languages/configs/
 git commit -m "feat: add 12 builtin language configs"
 ```
 
@@ -736,13 +736,13 @@ git commit -m "feat: add 12 builtin language configs"
 ### Task 4: Create languages/index.ts barrel and export from core
 
 **Files:**
-- Create: `understand-anything-plugin/packages/core/src/languages/index.ts`
-- Modify: `understand-anything-plugin/packages/core/src/index.ts`
+- Create: `thalix-graph-plugin/packages/core/src/languages/index.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/index.ts`
 
 **Step 1: Create barrel export**
 
 ```typescript
-// understand-anything-plugin/packages/core/src/languages/index.ts
+// thalix-graph-plugin/packages/core/src/languages/index.ts
 export { LanguageRegistry } from "./registry.js";
 export { LanguageConfigSchema } from "./types.js";
 export type { LanguageConfig, TreeSitterConfig } from "./types.js";
@@ -751,7 +751,7 @@ export { builtinConfigs } from "./configs/index.js";
 
 **Step 2: Add export to core index.ts**
 
-Add to `understand-anything-plugin/packages/core/src/index.ts`:
+Add to `thalix-graph-plugin/packages/core/src/index.ts`:
 
 ```typescript
 // Languages
@@ -761,13 +761,13 @@ export type { LanguageConfig, TreeSitterConfig } from "./languages/index.js";
 
 **Step 3: Build and verify**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core build`
 Expected: Build succeeds with no errors
 
 **Step 4: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/languages/index.ts understand-anything-plugin/packages/core/src/index.ts
+git add thalix-graph-plugin/packages/core/src/languages/index.ts thalix-graph-plugin/packages/core/src/index.ts
 git commit -m "feat: export language types and registry from core"
 ```
 
@@ -776,13 +776,13 @@ git commit -m "feat: export language types and registry from core"
 ### Task 5: Install tree-sitter WASM grammar packages
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/package.json`
+- Modify: `thalix-graph-plugin/packages/core/package.json`
 
 **Step 1: Install new grammar packages**
 
 Run:
 ```bash
-cd understand-anything-plugin && pnpm --filter @understand-anything/core add \
+cd thalix-graph-plugin && pnpm --filter @thalix-graph/core add \
   tree-sitter-python \
   tree-sitter-go \
   tree-sitter-java \
@@ -798,7 +798,7 @@ cd understand-anything-plugin && pnpm --filter @understand-anything/core add \
 Note: Some grammar packages may not ship `.wasm` files. For those, we need to check availability and potentially build from source or use the `tree-sitter` CLI to generate WASM. Verify each package after install:
 
 ```bash
-cd understand-anything-plugin && for lang in python go java rust cpp c-sharp ruby php swift kotlin; do
+cd thalix-graph-plugin && for lang in python go java rust cpp c-sharp ruby php swift kotlin; do
   echo "=== tree-sitter-$lang ==="
   ls node_modules/tree-sitter-$lang/*.wasm 2>/dev/null || echo "NO WASM FOUND"
 done
@@ -808,13 +808,13 @@ For packages without pre-built WASM, use `tree-sitter build --wasm` to compile t
 
 **Step 2: Verify build still passes**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core build`
 Expected: PASS
 
 **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/package.json understand-anything-plugin/pnpm-lock.yaml
+git add thalix-graph-plugin/packages/core/package.json thalix-graph-plugin/pnpm-lock.yaml
 git commit -m "feat: add tree-sitter grammar packages for 10 new languages"
 ```
 
@@ -823,11 +823,11 @@ git commit -m "feat: add tree-sitter grammar packages for 10 new languages"
 ### Task 6: Build GenericTreeSitterPlugin
 
 **Files:**
-- Create: `understand-anything-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.ts`
+- Create: `thalix-graph-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.ts`
 
 **Step 1: Write the failing test**
 
-Create: `understand-anything-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.test.ts`
+Create: `thalix-graph-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.test.ts`
 
 ```typescript
 import { describe, it, expect, beforeAll } from "vitest";
@@ -944,12 +944,12 @@ from typing import Optional
 
 **Step 2: Run test to verify it fails**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/plugins/generic-tree-sitter-plugin.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/plugins/generic-tree-sitter-plugin.test.ts`
 Expected: FAIL — module not found
 
 **Step 3: Write implementation**
 
-Create `understand-anything-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.ts`:
+Create `thalix-graph-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.ts`:
 
 This file implements a `GenericTreeSitterPlugin` that:
 - Takes a `LanguageRegistry` in the constructor
@@ -967,7 +967,7 @@ Key implementation notes:
 
 **Step 4: Run test to verify it passes**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/plugins/generic-tree-sitter-plugin.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/plugins/generic-tree-sitter-plugin.test.ts`
 Expected: PASS
 
 **Step 5: Run old TreeSitterPlugin tests with new plugin to verify migration parity**
@@ -977,8 +977,8 @@ Ensure the existing `tree-sitter-plugin.test.ts` test cases also pass with `Gene
 **Step 6: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.ts
-git add understand-anything-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.test.ts
+git add thalix-graph-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.ts
+git add thalix-graph-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.test.ts
 git commit -m "feat: add GenericTreeSitterPlugin driven by LanguageConfig"
 ```
 
@@ -987,7 +987,7 @@ git commit -m "feat: add GenericTreeSitterPlugin driven by LanguageConfig"
 ### Task 7: Add per-language test fixtures for remaining languages
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.test.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.test.ts`
 
 **Step 1: Add test cases for Go, Java, Rust, C++, C#, Ruby, PHP, Swift, Kotlin**
 
@@ -1041,13 +1041,13 @@ Note: Some WASM grammars may not be available. For languages where the grammar f
 
 **Step 2: Run all tests**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/plugins/generic-tree-sitter-plugin.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/plugins/generic-tree-sitter-plugin.test.ts`
 Expected: PASS for all languages with available grammars
 
 **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.test.ts
+git add thalix-graph-plugin/packages/core/src/plugins/generic-tree-sitter-plugin.test.ts
 git commit -m "test: add per-language fixtures for GenericTreeSitterPlugin"
 ```
 
@@ -1056,19 +1056,19 @@ git commit -m "test: add per-language fixtures for GenericTreeSitterPlugin"
 ### Task 8: Replace TreeSitterPlugin with GenericTreeSitterPlugin
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/index.ts`
-- Modify: `understand-anything-plugin/packages/core/src/plugins/registry.ts`
-- Delete: `understand-anything-plugin/packages/core/src/plugins/tree-sitter-plugin.ts` (after confirming no other imports)
+- Modify: `thalix-graph-plugin/packages/core/src/index.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/plugins/registry.ts`
+- Delete: `thalix-graph-plugin/packages/core/src/plugins/tree-sitter-plugin.ts` (after confirming no other imports)
 
 **Step 1: Update core exports**
 
-In `understand-anything-plugin/packages/core/src/index.ts`:
+In `thalix-graph-plugin/packages/core/src/index.ts`:
 - Replace `export { TreeSitterPlugin }` with `export { GenericTreeSitterPlugin }`
 - Also export `GenericTreeSitterPlugin` as `TreeSitterPlugin` for backward compat if needed (check consumers)
 
 **Step 2: Update PluginRegistry extension map**
 
-In `understand-anything-plugin/packages/core/src/plugins/registry.ts`:
+In `thalix-graph-plugin/packages/core/src/plugins/registry.ts`:
 - The `EXTENSION_TO_LANGUAGE` map is already comprehensive (has py, go, rs, etc.)
 - No changes needed here — the registry just dispatches to whatever plugin is registered
 
@@ -1076,23 +1076,23 @@ In `understand-anything-plugin/packages/core/src/plugins/registry.ts`:
 
 Search for all imports of `TreeSitterPlugin` across the codebase:
 
-Run: `grep -r "TreeSitterPlugin" understand-anything-plugin/`
+Run: `grep -r "TreeSitterPlugin" thalix-graph-plugin/`
 
 Update each import to use `GenericTreeSitterPlugin`. The main consumers are:
-- `understand-anything-plugin/packages/core/src/index.ts`
+- `thalix-graph-plugin/packages/core/src/index.ts`
 - Any skill source files that instantiate the plugin
 
 **Step 4: Delete old TreeSitterPlugin**
 
 Once all imports are updated and tests pass:
 
-Run: `rm understand-anything-plugin/packages/core/src/plugins/tree-sitter-plugin.ts`
+Run: `rm thalix-graph-plugin/packages/core/src/plugins/tree-sitter-plugin.ts`
 
 Keep the old test file temporarily — rename it to verify parity.
 
 **Step 5: Run full test suite**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test`
 Expected: ALL PASS
 
 **Step 6: Commit**
@@ -1107,8 +1107,8 @@ git commit -m "refactor: replace TreeSitterPlugin with GenericTreeSitterPlugin"
 ### Task 9: Update language-lesson.ts to use LanguageRegistry
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/analyzer/language-lesson.ts`
-- Modify: `understand-anything-plugin/packages/core/src/__tests__/language-lesson.test.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/analyzer/language-lesson.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/__tests__/language-lesson.test.ts`
 
 **Step 1: Update the test**
 
@@ -1129,7 +1129,7 @@ it("detects concepts from language config", () => {
 
 **Step 2: Run test to verify it fails (or passes with old behavior)**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/__tests__/language-lesson.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/__tests__/language-lesson.test.ts`
 
 **Step 3: Update implementation**
 
@@ -1142,19 +1142,19 @@ In `language-lesson.ts`:
 
 **Step 4: Run test to verify it passes**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test -- --run src/__tests__/language-lesson.test.ts`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test -- --run src/__tests__/language-lesson.test.ts`
 Expected: PASS
 
 **Step 5: Run full test suite**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test`
 Expected: ALL PASS
 
 **Step 6: Commit**
 
 ```bash
-git add understand-anything-plugin/packages/core/src/analyzer/language-lesson.ts
-git add understand-anything-plugin/packages/core/src/__tests__/language-lesson.test.ts
+git add thalix-graph-plugin/packages/core/src/analyzer/language-lesson.ts
+git add thalix-graph-plugin/packages/core/src/__tests__/language-lesson.test.ts
 git commit -m "refactor: source language concepts from LanguageRegistry"
 ```
 
@@ -1163,18 +1163,18 @@ git commit -m "refactor: source language concepts from LanguageRegistry"
 ### Task 10: Create language prompt snippet files
 
 **Files:**
-- Create: `understand-anything-plugin/skills/understand/languages/typescript.md`
-- Create: `understand-anything-plugin/skills/understand/languages/javascript.md`
-- Create: `understand-anything-plugin/skills/understand/languages/python.md`
-- Create: `understand-anything-plugin/skills/understand/languages/go.md`
-- Create: `understand-anything-plugin/skills/understand/languages/java.md`
-- Create: `understand-anything-plugin/skills/understand/languages/rust.md`
-- Create: `understand-anything-plugin/skills/understand/languages/cpp.md`
-- Create: `understand-anything-plugin/skills/understand/languages/csharp.md`
-- Create: `understand-anything-plugin/skills/understand/languages/ruby.md`
-- Create: `understand-anything-plugin/skills/understand/languages/php.md`
-- Create: `understand-anything-plugin/skills/understand/languages/swift.md`
-- Create: `understand-anything-plugin/skills/understand/languages/kotlin.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/typescript.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/javascript.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/python.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/go.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/java.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/rust.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/cpp.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/csharp.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/ruby.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/php.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/swift.md`
+- Create: `thalix-graph-plugin/skills/thalix-graph/languages/kotlin.md`
 
 **Step 1: Create all 12 language markdown files**
 
@@ -1208,7 +1208,7 @@ Manually review each file for accuracy and completeness.
 **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/skills/understand/languages/
+git add thalix-graph-plugin/skills/thalix-graph/languages/
 git commit -m "feat: add language-specific prompt snippet files for 12 languages"
 ```
 
@@ -1217,9 +1217,9 @@ git commit -m "feat: add language-specific prompt snippet files for 12 languages
 ### Task 11: Make base prompts language-neutral with injection points
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/file-analyzer-prompt.md`
-- Modify: `understand-anything-plugin/skills/understand/tour-builder-prompt.md`
-- Modify: `understand-anything-plugin/skills/understand/project-scanner-prompt.md`
+- Modify: `thalix-graph-plugin/skills/thalix-graph/file-analyzer-prompt.md`
+- Modify: `thalix-graph-plugin/skills/thalix-graph/tour-builder-prompt.md`
+- Modify: `thalix-graph-plugin/skills/thalix-graph/project-scanner-prompt.md`
 
 **Step 1: Update file-analyzer-prompt.md**
 
@@ -1265,9 +1265,9 @@ Read each modified prompt to ensure it's coherent with injection points and no r
 **Step 5: Commit**
 
 ```bash
-git add understand-anything-plugin/skills/understand/file-analyzer-prompt.md
-git add understand-anything-plugin/skills/understand/tour-builder-prompt.md
-git add understand-anything-plugin/skills/understand/project-scanner-prompt.md
+git add thalix-graph-plugin/skills/thalix-graph/file-analyzer-prompt.md
+git add thalix-graph-plugin/skills/thalix-graph/tour-builder-prompt.md
+git add thalix-graph-plugin/skills/thalix-graph/project-scanner-prompt.md
 git commit -m "refactor: make agent prompts language-neutral with injection points"
 ```
 
@@ -1276,11 +1276,11 @@ git commit -m "refactor: make agent prompts language-neutral with injection poin
 ### Task 12: Implement prompt injection logic in skill source
 
 **Files:**
-- Modify: `understand-anything-plugin/skills/understand/SKILL.md` (the `/understand` skill definition)
+- Modify: `thalix-graph-plugin/skills/thalix-graph/SKILL.md` (the `/thalix-graph` skill definition)
 
 **Step 1: Update the skill orchestration**
 
-In the `/understand` skill (SKILL.md), update the agent dispatch logic:
+In the `/thalix-graph` skill (SKILL.md), update the agent dispatch logic:
 
 - **Phase 0 (Pre-flight):** After scanning files, detect languages present and load corresponding `languages/*.md` files
 - **Phase 2 (File Analyzer dispatch):** For each file batch, inject the matching language's `.md` content into the file-analyzer prompt's `{{LANGUAGE_CONTEXT}}` placeholder
@@ -1302,8 +1302,8 @@ Ensure the orchestration flow includes language detection and prompt injection s
 **Step 3: Commit**
 
 ```bash
-git add understand-anything-plugin/skills/understand/SKILL.md
-git commit -m "feat: add language detection and prompt injection to /understand skill"
+git add thalix-graph-plugin/skills/thalix-graph/SKILL.md
+git commit -m "feat: add language detection and prompt injection to /thalix-graph skill"
 ```
 
 ---
@@ -1311,7 +1311,7 @@ git commit -m "feat: add language detection and prompt injection to /understand 
 ### Task 13: Update old tree-sitter-plugin test to use GenericTreeSitterPlugin
 
 **Files:**
-- Modify or Delete: `understand-anything-plugin/packages/core/src/plugins/tree-sitter-plugin.test.ts`
+- Modify or Delete: `thalix-graph-plugin/packages/core/src/plugins/tree-sitter-plugin.test.ts`
 
 **Step 1: Migrate or delete**
 
@@ -1323,7 +1323,7 @@ Prefer deleting to avoid duplication.
 
 **Step 2: Run full test suite**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test`
 Expected: ALL PASS
 
 **Step 3: Commit**
@@ -1339,27 +1339,27 @@ git commit -m "test: migrate old tree-sitter-plugin tests to generic plugin"
 
 **Step 1: Build core**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core build`
 Expected: PASS
 
 **Step 2: Build skill package**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/skill build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/skill build`
 Expected: PASS
 
 **Step 3: Build dashboard**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 Expected: PASS (dashboard doesn't import language modules directly)
 
 **Step 4: Run lint**
 
-Run: `cd understand-anything-plugin && pnpm lint`
+Run: `cd thalix-graph-plugin && pnpm lint`
 Expected: PASS (or fix any lint issues)
 
 **Step 5: Run all tests**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test && pnpm --filter @understand-anything/skill test`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test && pnpm --filter @thalix-graph/skill test`
 Expected: ALL PASS
 
 **Step 6: Commit any fixes**

@@ -2,13 +2,13 @@
 
 **Date:** 2026-03-27
 **Status:** Draft
-**Goal:** Reduce total token cost of `/understand` by ~85-90% on large codebases (200+ files)
+**Goal:** Reduce total token cost of `/thalix-graph` by ~85-90% on large codebases (200+ files)
 
 ---
 
 ## Problem
 
-For large codebases, the `/understand` pipeline spends the vast majority of its tokens on **repeated context injection**. The same data is sent to every subagent independently, even when that data could be computed once and shared.
+For large codebases, the `/thalix-graph` pipeline spends the vast majority of its tokens on **repeated context injection**. The same data is sent to every subagent independently, even when that data could be computed once and shared.
 
 ### Token cost breakdown (500-file TypeScript+React project, baseline)
 
@@ -364,12 +364,12 @@ Estimates are for a 500-file TypeScript+React project. Actual savings scale with
 
 | File | Change |
 |---|---|
-| `skills/understand/project-scanner-prompt.md` | Add Step 8 (import resolution); add `importMap` to output schema |
-| `skills/understand/file-analyzer-prompt.md` | Replace `allProjectFiles` with `batchImportData` in input schema; update extraction script to use pre-resolved imports; add compact Language/Framework Quick Reference section; remove addendum injection steps |
-| `skills/understand/SKILL.md` | Phase 1: note importMap in scan result; Phase 2: remove addendum injection (steps 2+3), increase batch size 5-10→20-30, increase concurrency 3→5, replace `allProjectFiles` injection with `batchImportData` slice; Phase 4: slim node format in dispatch; Phase 5: file nodes only + slim edges + slim layers in dispatch; Phase 6: conditional reviewer — default inline script, `--review` flag for LLM reviewer |
-| `skills/understand/architecture-analyzer-prompt.md` | No change (addendums still injected here) |
-| `skills/understand/tour-builder-prompt.md` | Update input schema to reflect file-only nodes, imports+calls-only edges, slim layer format |
-| `skills/understand/graph-reviewer-prompt.md` | No change (only used when `--review` flag is passed) |
+| `skills/thalix-graph/project-scanner-prompt.md` | Add Step 8 (import resolution); add `importMap` to output schema |
+| `skills/thalix-graph/file-analyzer-prompt.md` | Replace `allProjectFiles` with `batchImportData` in input schema; update extraction script to use pre-resolved imports; add compact Language/Framework Quick Reference section; remove addendum injection steps |
+| `skills/thalix-graph/SKILL.md` | Phase 1: note importMap in scan result; Phase 2: remove addendum injection (steps 2+3), increase batch size 5-10→20-30, increase concurrency 3→5, replace `allProjectFiles` injection with `batchImportData` slice; Phase 4: slim node format in dispatch; Phase 5: file nodes only + slim edges + slim layers in dispatch; Phase 6: conditional reviewer — default inline script, `--review` flag for LLM reviewer |
+| `skills/thalix-graph/architecture-analyzer-prompt.md` | No change (addendums still injected here) |
+| `skills/thalix-graph/tour-builder-prompt.md` | Update input schema to reflect file-only nodes, imports+calls-only edges, slim layer format |
+| `skills/thalix-graph/graph-reviewer-prompt.md` | No change (only used when `--review` flag is passed) |
 
 ---
 

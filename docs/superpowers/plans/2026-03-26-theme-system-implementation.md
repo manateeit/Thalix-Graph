@@ -17,17 +17,17 @@
 This is a mechanical find-and-replace with no behavioral change. Must be done first so all subsequent tasks use the new naming.
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/index.css`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/CustomNode.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/NodeInfo.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/LearnPanel.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/ProjectOverview.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/SearchBar.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/LayerLegend.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/PersonaSelector.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/CodeViewer.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/App.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/index.css`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/CustomNode.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/NodeInfo.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/LearnPanel.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/ProjectOverview.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/SearchBar.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/LayerLegend.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/PersonaSelector.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/CodeViewer.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/App.tsx`
 
 **Step 1: Rename CSS variables in index.css**
 
@@ -57,12 +57,12 @@ Also replace any `var(--color-gold` with `var(--color-accent` in inline styles.
 
 **Step 3: Verify the build compiles**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 Expected: Build succeeds with no errors.
 
 **Step 4: Visually verify (optional)**
 
-Run: `cd understand-anything-plugin && pnpm dev:dashboard`
+Run: `cd thalix-graph-plugin && pnpm dev:dashboard`
 Expected: Dashboard looks identical — same gold accent, no visual changes.
 
 **Step 5: Commit**
@@ -79,10 +79,10 @@ git commit -m "refactor(dashboard): rename gold CSS variables to accent"
 Replace scattered hardcoded color values in components with CSS variables so they respond to theme changes.
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/index.css`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/GraphView.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/CustomNode.tsx`
-- Modify: `understand-anything-plugin/packages/dashboard/src/components/CodeViewer.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/index.css`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/GraphView.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/CustomNode.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/components/CodeViewer.tsx`
 
 **Step 1: Add new CSS variables to index.css @theme block**
 
@@ -211,7 +211,7 @@ Replace `shadow-[0_2px_8px_rgba(0,0,0,0.3)]` — this black shadow is fine for d
 
 **Step 9: Verify build**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 Expected: Build succeeds.
 
 **Step 10: Commit**
@@ -226,7 +226,7 @@ git commit -m "refactor(dashboard): consolidate hardcoded colors into CSS variab
 ### Task 3: Create theme type definitions
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/themes/types.ts`
+- Create: `thalix-graph-plugin/packages/dashboard/src/themes/types.ts`
 
 **Step 1: Write the types file**
 
@@ -278,7 +278,7 @@ git commit -m "feat(dashboard): add theme type definitions"
 ### Task 4: Create theme presets
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/themes/presets.ts`
+- Create: `thalix-graph-plugin/packages/dashboard/src/themes/presets.ts`
 
 **Step 1: Write the presets file**
 
@@ -442,7 +442,7 @@ git commit -m "feat(dashboard): add theme preset definitions"
 Pure functions with no React dependency. Handles CSS variable injection and accent derivation.
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/themes/theme-engine.ts`
+- Create: `thalix-graph-plugin/packages/dashboard/src/themes/theme-engine.ts`
 
 **Step 1: Write the theme engine**
 
@@ -519,7 +519,7 @@ git commit -m "feat(dashboard): add theme engine with CSS variable injection"
 React context + provider that manages theme state, persistence, and resolution.
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/themes/ThemeContext.tsx`
+- Create: `thalix-graph-plugin/packages/dashboard/src/themes/ThemeContext.tsx`
 
 **Step 1: Write the context**
 
@@ -629,7 +629,7 @@ export function useTheme(): ThemeContextValue {
 
 **Step 2: Create barrel export**
 
-Create: `understand-anything-plugin/packages/dashboard/src/themes/index.ts`
+Create: `thalix-graph-plugin/packages/dashboard/src/themes/index.ts`
 
 ```typescript
 export { ThemeProvider, useTheme } from "./ThemeContext.tsx";
@@ -651,7 +651,7 @@ git commit -m "feat(dashboard): add ThemeContext with localStorage persistence"
 ### Task 7: Extend AnalysisMeta with theme field
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/core/src/types.ts`
+- Modify: `thalix-graph-plugin/packages/core/src/types.ts`
 
 **Step 1: Add ThemeConfig type and extend AnalysisMeta**
 
@@ -678,12 +678,12 @@ export interface AnalysisMeta {
 
 **Step 2: Verify core builds**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core build`
 Expected: Build succeeds.
 
 **Step 3: Verify core tests pass**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test`
 Expected: All tests pass.
 
 **Step 4: Commit**
@@ -700,7 +700,7 @@ git commit -m "feat(core): add optional theme field to AnalysisMeta"
 The popover UI with preset selection and accent swatch row.
 
 **Files:**
-- Create: `understand-anything-plugin/packages/dashboard/src/components/ThemePicker.tsx`
+- Create: `thalix-graph-plugin/packages/dashboard/src/components/ThemePicker.tsx`
 
 **Step 1: Write the component**
 
@@ -864,7 +864,7 @@ git commit -m "feat(dashboard): add ThemePicker popover component"
 Wire everything together in the root component.
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/App.tsx`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/App.tsx`
 
 **Step 1: Add imports**
 
@@ -903,7 +903,7 @@ In the header bar (the `<header>` or top flex row), add `<ThemePicker />` after 
 
 **Step 5: Verify build**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 Expected: Build succeeds.
 
 **Step 6: Commit**
@@ -920,7 +920,7 @@ git commit -m "feat(dashboard): integrate ThemeProvider and ThemePicker into App
 Handle edge cases where CSS variables alone aren't sufficient for the light theme.
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/index.css`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/index.css`
 
 **Step 1: Add data-theme selectors for light theme overrides**
 
@@ -973,7 +973,7 @@ Note: Only add this if the WarningBanner looks broken on the light theme during 
 
 **Step 4: Verify build**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 Expected: Build succeeds.
 
 **Step 5: Commit**
@@ -990,7 +990,7 @@ git commit -m "feat(dashboard): add light theme CSS overrides"
 Now that the theme engine sets all CSS variables at runtime, the `@theme` block in index.css serves as the initial/fallback values before React mounts. Keep it but update it to use the accent naming.
 
 **Files:**
-- Modify: `understand-anything-plugin/packages/dashboard/src/index.css`
+- Modify: `thalix-graph-plugin/packages/dashboard/src/index.css`
 
 **Step 1: Update @theme block**
 
@@ -1072,7 +1072,7 @@ This ensures:
 
 **Step 2: Verify build**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 Expected: Build succeeds.
 
 **Step 3: Commit**
@@ -1090,27 +1090,27 @@ git commit -m "refactor(dashboard): align @theme defaults with theme engine vari
 
 **Step 1: Build core**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core build`
 Expected: Build succeeds.
 
 **Step 2: Build dashboard**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/dashboard build`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/dashboard build`
 Expected: Build succeeds.
 
 **Step 3: Run core tests**
 
-Run: `cd understand-anything-plugin && pnpm --filter @understand-anything/core test`
+Run: `cd thalix-graph-plugin && pnpm --filter @thalix-graph/core test`
 Expected: All tests pass.
 
 **Step 4: Run lint**
 
-Run: `cd understand-anything-plugin && pnpm lint`
+Run: `cd thalix-graph-plugin && pnpm lint`
 Expected: No lint errors.
 
 **Step 5: Start dev server and visually verify**
 
-Run: `cd understand-anything-plugin && pnpm dev:dashboard`
+Run: `cd thalix-graph-plugin && pnpm dev:dashboard`
 
 Verify:
 1. Dashboard loads with Dark Gold theme (default) — looks identical to current
